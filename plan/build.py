@@ -1948,6 +1948,43 @@ pump578['grade']='Plate V and VI · duplex pump room under coal · fitted bounda
 links.append(dict(id='X1865',name=gate578['label'],kind='door',width=gate578['w'],
                   spaces=['Hold014','Hold023'],points=[['Hold',gate578['s'],gate578['x'],'ER']],
                   grade='Plate V · passage swing at J · width and hinge fitted'))
+# 579. At E the narrower enclosure occupies only the starboard side
+# of the ship's centreline. Do not extend it into the upper coal.
+gate579,=[d for d in nav['leaves'] if d.get('gate579')=='X1866']
+front579,aft579,left579,right579=byid['Hold005']['returnBox']
+assert abs(right579-2.044)<.001 and len(links)==1865
+byid['Hold005']['returnBox'][3]=.285
+add('Hold',front579,aft579,.285,right579,'M','No. 6 auxiliary pump room')
+pump579=spaces[-1]
+pump579.pop('doors')
+assert pump579['id']=='Hold024'
+byid['Hold024']=pump579
+pump579['grade']='Wilding 20468 and Plate V · after pump in No. 6 · limits and equipment fitted'
+links.append(dict(id='X1866',name=gate579['label'],kind='door',width=gate579['w'],
+                  spaces=['Hold006','Hold024'],points=[['Hold',gate579['s'],gate579['x'],'ER']],
+                  grade='Plate V · swing beside E passage · width and hinge fitted'))
+# 581. Keep the second working stair outside the original X1249 sequence.
+flight581=next(row for row in nav['stairs'] if row[0]=='Engine gallery aft')
+name581,lo581,hi581,x581,a581,b581,w581=flight581
+grade581='1911 Plate VII · inclined flight projected · transverse fit and detail inferred'
+next(r for r in links if r['id']=='X1249')['grade']=grade581
+assert len(links)==1866
+links.append(dict(id='X1867',name=name581,kind='flight',width=w581,spaces=['Hold017'],
+                  points=[['Hold',a581,x581,lo581],['Hold',b581,x581,hi581]],grade=grade581))
+# 583. At H the pump room crosses the centreline below the coal.
+gate583,=[d for d in nav['leaves'] if d.get('gate583')=='X1868']
+front583,aft583,left583,right583=byid['Hold011']['returnBox']
+assert abs(right583-2.044)<.001 and len(links)==1867
+byid['Hold011']['returnBox'][3]=-.585
+add('Hold',front583,aft583,-.585,right583,'M','No. 3 auxiliary pump room')
+pump583=spaces[-1]
+pump583.pop('doors')
+assert pump583['id']=='Hold025'
+byid['Hold025']=pump583
+pump583['grade']='Plate V · No. 3 pump room below coal · second machine position unresolved'
+links.append(dict(id='X1868',name=gate583['label'],kind='door',width=gate583['w'],
+                  spaces=['Hold012','Hold025'],points=[['Hold',gate583['s'],gate583['x'],'ER']],
+                  grade='Plate V · passage swing at H · width and hinge fitted'))
 # 545. Preserve the cabin contour and step into the lane beside No. 5.
 # E071 is the portion of the stair threshold between the alley and lobby.
 cabin543=byid['E069']

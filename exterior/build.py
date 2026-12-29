@@ -505,6 +505,8 @@ import mirrors220
 routes['mirrors220']=mirrors220.plates
 import fixtures395
 fixtures395.write(out)
+# Append to preserve all existing numeric stair IDs.
+routes['stairs'].append(['Engine gallery aft','ER','EP',*q.plant['stairAft']])
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))
 colors={'port':(.21,.25,.26),'deck':(.63,.46,.30),'iron':(.055,.08,.10),'buff':(.66,.34,.13),
         'chalk':(.82,.82,.76),'glass':(.10,.20,.24),'hull':(.04,.065,.09),
@@ -615,7 +617,7 @@ for region in ('bridge','amidships','after','stern'):
         # The first Hold pump door extends the entire amidships moving
         # batch down to ER. Keep its frame and leaf together in the lower
         # file, whose actual bounds now also cover the firing floor.
-        if region=='amidships' and ob.name.startswith(('amidships.LowerLeaf.','amidships.FixedJamb.LowerLeaf.')):
+        if region in ('amidships','bridge') and ob.name.startswith((region+'.LowerLeaf.',region+'.FixedJamb.LowerLeaf.')):
             assert hi<=-6,ob.name
             key='lower'
         if region=='after' and ob.name.partition('.')[2].rsplit('.',1)[0] in engine507:

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img" aria-labelledby="title desc">
+<title id="title">Which downloads benefit from sharing?</title>
+<desc id="desc">Nine bytes saved within the bow. Sharing the rail foot saves 451 bytes over four regions. Adding one door template saves another 79 bytes over six regions.</desc>
+<rect width="900" height="440" fill="#f7f4ec"/>
+<g font-family="sans-serif" fill="#1b3945" font-size="19">
+<text x="35" y="48" font-size="26" font-weight="bold">Bow · one download</text>
+<text x="35" y="91">Prior best</text><text x="35" y="125" font-size="24">1,177,216 B</text>
+<text x="328" y="91">Combined trial</text><text x="328" y="125" font-size="24">1,177,207 B</text>
+<text x="625" y="116" font-weight="bold" fill="#86512b">9 B saved</text>
+<path d="M35 163H865" stroke="#7a9298"/>
+<text x="35" y="204" font-size="24" font-weight="bold">Additional savings after paying for a shared download</text>
+<text x="35" y="259">Rail · four files</text><path d="M249 233h451v36H249z" fill="#285d66"/>
+<text x="35" y="321">Rail + door · six files</text><path d="M249 295h451v36H249z" fill="#285d66"/><path d="M700 295h79v36H700z" fill="#99532a"/>
+<text x="718" y="259">451 B</text><text x="797" y="321">530 B</text>
+<text x="35" y="382">The door saves 241 B on the bow and 70 B in the well.</text>
+<text x="35" y="412">Its dictionary costs another 232 B, leaving a 79 B gain.</text>
+</g></svg>

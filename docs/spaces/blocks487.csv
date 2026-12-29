@@ -1,5 +1,5 @@
 file,original_br,encoded_br,saved_br,local_matches,local_trial_saved,combined_matches,combined_trial_saved,dependencies
 fine-after-high,1576973,696242,880731,25,-170,25,-170,
-fine-bridge-low,1722826,899947,822879,9,616,24,1910,fine-after-high fine-after-low fine-bridge-high
+fine-bridge-low,1725606,901154,824452,9,408,24,2362,fine-after-high fine-after-low fine-bridge-high
 fine-after-low,1326513,545321,781192,28,160,39,1889,fine-after-high
 fine-bridge-high,1431157,766909,664248,23,526,59,15073,fine-after-high fine-after-low

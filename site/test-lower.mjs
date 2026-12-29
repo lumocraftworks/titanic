@@ -15,7 +15,7 @@ try{
   await page.goto(process.argv[2]||pathToFileURL('dist/pages/research/lower.html').href)
   assert.deepEqual(errors,[])
   assert.equal(await page.locator('li').count(),34)
-  assert.equal(await page.locator('li a[href*="start="]').count(),rows.filter(r=>r.visit).length+10)
+  assert.equal(await page.locator('li a[href*="start="]').count(),rows.filter(r=>r.visit).length+11)
   assert.equal(await page.locator('li').filter({hasText:'Hold003'}).locator('a[href="../explore/?start=GRATE546"]').count(),1)
   for(const [study,start,n] of [[559,'HATCH559',1],[561,'PEAK561',2],[562,'FOREPEAKORLOP',2]]){
     const group=page.locator('li').filter({has:page.locator('a[href="./?s='+study+'"]')})

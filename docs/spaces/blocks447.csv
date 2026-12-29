@@ -1,7 +1,7 @@
 file,original_br,encoded_br,saved_br,local_matches,local_trial_saved,combined_matches,combined_trial_saved,dependencies
-after-deck-hold,1497025,656369,840656,16,170,16,170,
-amidships-deck-hold,1110828,391532,719296,6,-286,22,17,after-deck-hold
+after-deck-hold,1504296,659169,845127,16,-169,16,-169,
+amidships-deck-hold,1122948,396834,726114,6,-320,22,-159,after-deck-hold
 after-deck-engine,532760,167168,365592,0,0,0,0,
-bridge-deck-hold,423676,175458,248218,2,-61,26,908,after-deck-hold amidships-deck-hold
-bridge-deck-fit-fire5,206883,72861,134022,0,0,5,161,amidships-deck-hold bridge-deck-fit-fire3
-bridge-deck-fit-fire3,167952,65047,102905,0,0,2,-45,after-deck-hold amidships-deck-hold
+bridge-deck-hold,437836,182877,254959,2,-121,26,1047,after-deck-hold amidships-deck-hold
+bridge-deck-fit-fire5,206883,72861,134022,0,0,5,162,amidships-deck-hold bridge-deck-fit-fire3
+bridge-deck-fit-fire3,167952,65047,102905,0,0,2,7,after-deck-hold amidships-deck-hold

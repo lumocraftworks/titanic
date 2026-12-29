@@ -29,7 +29,9 @@ const load=key=>JSON.parse(readFileSync('docs/spaces/'+key+'.json'))
 const {spaces,links}=load('manifest'),graph=load('paths37')
 const link=id=>links.find(r=>r.id===id)
 const gallery=nav.stairs.findIndex(r=>r[0]==='Engine gallery')
-assert.deepEqual(nav.stairs[gallery],['Engine gallery','ER','EP',-1.365,122,125.78,1.14])
+const aft581=nav.stairs.findIndex(r=>r[0]==='Engine gallery aft')
+assert.deepEqual(nav.stairs[gallery],['Engine gallery','ER','EP',-1.365,126.3,128.8,1])
+assert.deepEqual(nav.stairs[aft581],['Engine gallery aft','ER','EP',1.365,131.4,133.9,1])
 assert.deepEqual(link('X1249').spaces,['Hold017'])
 assert.deepEqual(link('X1527').spaces,['Hold017','E063'])
 for(const id of ['X195','X196','X199','X200','X284'])assert.equal(link(id).kind,'proposed')
@@ -38,21 +40,17 @@ assert(root>=0)
 const joined=new Set([root])
 for(const i of joined)for(const j of graph[i].slice(4))joined.add(j)
 const samples=[]
-for(const [id,totals] of [['Orlop020',[324,68,12]],['Orlop021',[141,0,0]]]){
+for(const [id,totals] of [['Orlop020',[340,78,14,12]],['Orlop021',[123,0,0,0]]]){
  const {box:[a,b,l,r]}=spaces.find(o=>o.id===id)
- const counts=[0,0,0]
+ const counts=[0,0,0,0]
  for(const i of joined){
    const [X,S,k,,...next]=graph[i],x=X/10,s=S/10
    if(x<=l||x>=r||s<=a||s>=b)continue
-   const index=['ER','EP',gallery].indexOf(k)
+   const index=['ER','EP',gallery,aft581].indexOf(k)
    if(index<0)continue
    counts[index]++
-   if(clear(x,-s,k))samples.push({x,y:-s,level:k})
-   else{
-     // The 125.78 m stair end rounds to 125.8 in the decimetre graph.
-     assert(k===gallery&&s===125.8&&x===-1.4)
-     assert(next.some(j=>graph[j][2]==='EP'&&graph[j][1]===1259))
-   }
+   assert(clear(x,-s,k),JSON.stringify([x,s,k]))
+   samples.push({x,y:-s,level:k})
  }
  assert.deepEqual(counts,totals,id)
  const record=load('lower-access').find(o=>o.id===id)
@@ -74,7 +72,7 @@ for(const [id,totals] of [['Orlop020',[324,68,12]],['Orlop021',[141,0,0]]]){
    assert.equal(record.study,532)
  }
 }
-assert.equal(samples.length,544)
+assert.equal(samples.length,567)
 function surface(x,s,key,z){
  const hits=ray(x,s,-21.7,0,1,14)
  assert(hits.some(r=>name(r)===key&&Math.abs(r.point.y-z)<.002),JSON.stringify({x,s,key,z}))
@@ -129,8 +127,8 @@ const eyes=[p.seated,p.standing]
 let walks=0,poses=0
 for(const d of [-.10,0,.10]){
  const X=-1.365+d
- const circuit=[[X,121.55,'ER'],[X,126.23,'EP'],[X,131.96,'EP'],[1.365,131.96,'EP'],
-   [1.365,129.75,'EP'],[X,129.75,'EP'],[X,126.23,'EP']]
+ const circuit=[[X,121.55,'ER'],[X,129.30,'EP'],[X,131.96,'EP'],[1.365,131.96,'EP'],
+   [1.365,129.75,'EP'],[X,129.75,'EP'],[X,129.30,'EP']]
  for(const route of [circuit,[...circuit].reverse()])for(const speed of [1,3,6])for(const hz of [20,30,60]){
    const [a,b,k]=route[0],pos={x:a,y:-b,level:k}
    for(const [u,v,level] of route.slice(1)){

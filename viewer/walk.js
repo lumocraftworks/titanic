@@ -128,7 +128,7 @@ export const views=[
  ['Reciprocating engines · tank top',.44,-121.44,aft-.31,.38,'ER'],
  ['Engine gallery · cylinders',-.5,-126.89,aft-.75,.31,'EP'],
  ['Parsons turbine · condensers',-2.94,-142.04,aft-.556,.32,'ER'],
- ['Engine room · gallery stair',-1.365,-120.99,aft,.39,'ER'],
+ ['Engine room · gallery stair',-1.365,-125.25,aft,.49,'ER'],
  ['C-76 · port sidelight',-12.54,-(cabC+cabD)/2,-2.04,-.1,'C']
 ]
 export const shortcuts=['1','2','3','4','5','6','7','8','9','0','M','B','N','L','V','G','U','C','Y','J','K','I','X','Z','T','O','Q','-','=','/','[',']',',','.',';',"'",'~','B1','B2','G1','G2','G3','G4','G5','G6','G7','G8','E1','E2','E3','E4','E5','E6','S1','S2','S3','S4','S5','S6','S7','S8','S9','R1','R2','R3','R4','R5','R6','R7','R8','R9','R10','A1','A2','A3','A4','A5','A6','A7','A8','A9','A10','A11','A12','A13','A14','A15','R11','R12','R13','P1','P2','P3','P4','P5','P6','K1','K2','K3','K4','K5','K6','K7','K8','K9','D1','D2','D3','D4','C74','C76','CBATH','C78','C80','ENG','CYL','TUR','EST','W27']
@@ -1031,6 +1031,8 @@ export function zone(x,y,level='W'){
      s<split?'Forward shampoo room':'Aft shampoo room'
    return 'F Deck · '+label
  }
+ if(level==='ER'&&s>88.1414&&s<90.6864&&x>-.55&&x<2.004)return 'No. 3 auxiliary pump room · fitted'
+ if(level==='ER'&&s>36.0206&&s<38.5656&&x>.32&&x<2.004)return 'No. 6 auxiliary pump room · fitted'
  if(level==='ER'&&s>106.4294&&s<108.9744&&x>-.47&&x<2.004)return 'No. 2 auxiliary pump room · fitted'
  if(level==='ER'&&s<q.plant.limits[0]){
    const bank=nav.boilerBanks.find(([,a,b])=>s>=a&&s<=b)
@@ -1247,6 +1249,11 @@ for(const [key,[y,b,l]] of Object.entries(p.hatches_y_width_length_height)){
  const end=key.startsWith('C')?Math.min(0,y+l/2):y+l/2
  // The forecastle brackets and forward deflector extend beyond the coaming.
  const extra=key==='B.No1'?.48:0
+ if(extra){
+   // No. 1 projecting apron and local pairs of transverse brackets.
+   boxes.push([0,end+.35,3.32,.70])
+   for(const dy of [-.86,.86])boxes.push([0,y+dy,b+1.31,.18])
+ }
  boxes.push([0,(y-l/2+end+extra)/2,b+(extra?2*extra:.05),end-y+l/2+extra])
 }
 const rounds=[mast,[0,-q.foremast-.79-q.derrickHeel*q.mastRake,.145]]
@@ -1371,6 +1378,8 @@ export function clear(x,y,level='W'){
    // D-41 floors the lower end of the flight. Only the open stairwell
    // removes D Deck. Entry from D still requires crossing the top riser.
    if(level==='d'&&nav.stairs[i][0]==='Racquets D'&&s<nav.notch346[0])return false
+   // The control gallery remains plated over the first .87 m of each flight.
+   if(level==='EP'&&nav.stairs[i][0].startsWith('Engine gallery')&&s<u+.87)return false
    const t=flight(i,x,s)
    return Math.abs((cross?s:x)-X)<span(i,t)+.055&&t>0&&t<1
  })
@@ -1571,6 +1580,8 @@ export function ladder(pos){
  return {x:Math.sign(pos.x)*x,y:-(s+dir*(top?-.66:.6)),level:top?low:high}
 }
 export function guidance(pos){
+ if(pos.level==='ER'&&pos.y< -88.1414&&pos.y> -90.6864&&pos.x>-.55&&pos.x<3.55)return pos.x<2.004?'Auxiliary pump aft · forward ballast position under review':'No. 3 pump room to port · step aside for the outward swing'
+ if(pos.level==='ER'&&pos.y< -36.0206&&pos.y> -38.5656&&pos.x>.32&&pos.x<3.55)return pos.x<2.004?'No. 6 auxiliary pump · coal overhead · return to starboard':'No. 6 pump room to port · keep right as the door opens'
  if(pos.level==='ER'&&pos.y< -106.4294&&pos.y> -108.9744&&pos.x>-.47&&pos.x<3.55)return pos.x<2.004?'Auxiliary pump · return to the starboard passage':'No. 2 pump room to port · step aside for the outward swing'
  if(pos.level==='Peak')return 'Forepeak store · return by ladder to G · sealed tank below'
  if(pos.level==='g'&&pos.y>26.28)return 'G Deck · pass forward of the hatch · port for Orlop, starboard for F'
@@ -1752,7 +1763,12 @@ export function guidance(pos){
      if(s<122.4)return 'Walk aft to the cross passage · turn inboard toward the engines'
      return 'Go inboard to the central aisle · the wing platform layout is inferred'
    }
-   if(s<L)return 'Port stair to gallery · forward starboard to boilers · aft just starboard of centre to turbine'
+   if(s<L){
+     for(const [side,[x,foot]] of [['port',q.plant.stair],['starboard',q.plant.stairAft]]){
+       if(Math.abs(pos.x-x)<.65&&s>=foot-1.35&&s<=foot)return 'Climb aft on the '+side+' stair to the engine controls'
+     }
+     return 'Gallery stairs forward on port and aft on starboard · boilers forward · turbine aft'
+   }
    if(s<M)return 'Forward to reciprocating engines · follow the starboard aisle aft to the dynamos'
    if(s>nav.plantGates[8][2]&&pos.x<0)return 'Port access unresolved · select Shaft tunnel N to O for the starboard route'
    if(s>footStart)return 'Inspection only · P is sealed · return forward to the steering gear cutaway'
@@ -1761,7 +1777,7 @@ export function guidance(pos){
    return 'Forward through M to turbine room · aft through N to shaft tunnel'
  }
  if(pos.level==='EP'&&wing573(pos.x,-pos.y))return 'Inspection only · access unknown · leave via Viewpoints'
- if(pos.level==='EP')return -pos.y>158?'Descend the starboard stair aft to the generating sets':'Forward down the port stair to the engines'
+ if(pos.level==='EP')return -pos.y>158?'Descend the starboard stair aft to the generating sets':'Forward down the port stair · aft flight descends forward on starboard'
  if(pos.level==='C'&&s>=15.24&&s<157.85&&label.startsWith('C Deck · ')&&!/port suite study|cabin alley/.test(label)){
    if(label.endsWith('doctor bedroom'))return 'Through the doctor’s room to the starboard alley · forward to the after Grand'
    if(s>=136.2)return 'Follow the passage forward to the after Grand · continue forward for the other staircase'
@@ -2051,3 +2067,11 @@ shortcuts.push('CASING571')
 
 views.push(['No. 2 pump room · side door at J',3.15,-107.98,-Math.PI/2,-.18,'ER'])
 shortcuts.push('PUMP578')
+views.push(['No. 6 pump room · side door at E',3.15,-36.84,-Math.PI/2,-.18,'ER'])
+shortcuts.push('PUMP579')
+views.push(['No. 3 pump room · side door at H',3.15,-89.87,-Math.PI/2,-.18,'ER'])
+shortcuts.push('PUMP583')
+views.push(['No. 1 · Four bullseyes above the cargo grating',1.60,11.58,0,-.476,'W'])
+shortcuts.push('BULL580')
+views.push(['Engine room · after gallery stair',1.365,-130.85,Math.PI,.49,'ER'])
+shortcuts.push('EST581')

@@ -41,46 +41,17 @@ def install_hatches(q,p,routes,batches,deck,box):
                             points.append((u*(a-FT)+(FT+extra)*cos(t),
                                            v*(b-FT)+(FT+extra)*sin(t),z))
                 return points
+            if i==1:
+                from hood580 import cover
+                cover(d,f,a,b,H,deck,s)
+                continue
             if i==2:
                 from hatch546 import cover
                 cover(d,f,a,b,H)
                 continue
             d.sweep('iron',[rim(-.09,0),rim(H-.006,0)])
             d.sweep('port',[rim(H-.055,.035),rim(H,.035)],True)
-            if i==1:
-                steel(d,f,a,b)
-            else:
-                boards(d,f,a,b,count,i,side)
-
-def steel(d,f,a,b):
-    # Angled leading edge and apron over the forward brackets.
-    d.sweep('iron',[[(-a,-b,z),(a,-b,z),(a,y,z),(-a,y,z)]
-                    for y,z in [(b,H),(b-.32,H+.15)]])
-    d.girder('iron',(-a,b+.22,H-.32),(a,b+.22,H-.32),.04,.04,True)
-    d.sweep('iron',[[(x,y,z) for y,z in [(b,H),(b+.48,.08),(b+.44,.06),(b-.04,H)]]
-                    for x in [-a,a]],True)
-    z=H+.15
-    for sign in [-1,1]:
-        for y in [-1.04,.78]:
-            x=sign*1.32
-            d.rod('port',(x,y,z),(x,y,z+.045),.227,True,24)
-            d.rod('glass',(x,y,z+.044),(x,y,z+.051),.175,True,24)
-        x=sign*.52
-        d.box('port',x,-.13,z,.95,1.47,.04,True)
-        d.box('iron',x,-.13,z+.04,.88,1.4,.04,True)
-        for y in [-.6,.34]:
-            f.box('port',sign*.87,y,z+.08,.31,.073,.025,True)
-            f.rod('iron',(sign*1.01,y-.09,z+.09),(sign*1.01,y+.09,z+.09),.043,True)
-        for j in range(14):
-            for x,y in [(sign*(a-.09),-b+.15+j*(2*b-.62)/13),
-                        ((j-6.5)*(2*a-.6)/13,b-.41 if sign>0 else -b+.09)]:
-                f.rod('port',(x,y,z),(x,y,z+.04),.034,True,6)
-        for j in range(5):
-            y=(j-2)*.73
-            d.girder('iron',(sign*a,y,H-.04),(sign*(a+.38),y,.015),.06,.08,True)
-            f.box('port',sign*(a+.22),y,-.035,.48,.14,.075,True)
-    for j in range(-3,4):
-        d.girder('iron',(j*.62,b,H-.04),(j*.62,b+.45,.015),.055,.08,True)
+            boards(d,f,a,b,count,i,side)
 
 def boards(d,f,a,b,count,i,side):
     span=(2*b-.2)/(count+1)

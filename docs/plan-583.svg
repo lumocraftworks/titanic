@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 910" role="img" aria-labelledby="title desc">
+<title id="title">No. 3 pump room at H, machinery floor</title>
+<desc id="desc">Plan with an outward service door, a duplex pump aft and a dashed area forward for checking a second machine. No second machine is installed. A section shows the headroom available over the trial.</desc>
+<defs>
+<pattern id="coal" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#e4e4dc"/><path d="M0 20L20 0" stroke="#b5c1c2"/></pattern>
+<marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#00685c"/></marker>
+<style>text{font:18px system-ui,sans-serif;fill:#163748}.h{font-size:30px;font-weight:700}.b{font-weight:700}.s{font-size:15px}.rust{fill:#973e21}.sea{fill:#00685c}.wall{stroke:#163748;stroke-width:11;fill:none}.axis{stroke:#476476;stroke-width:1.5;stroke-dasharray:8 6}.walk{fill:none;stroke:#00685c;stroke-width:5;marker-end:url(#tip)}.dim{stroke:#294859;stroke-width:1.5;fill:none}.trial{fill:#f4e6d6;stroke:#973e21;stroke-width:2;stroke-dasharray:8 5}</style>
+</defs>
+<rect width="1200" height="910" fill="#fbf8f0"/>
+<text x="43" y="54" class="h">Room for two pumps beneath the coal?</text>
+<text x="43" y="89">583   /   No. 3 boiler room   ·   Fitted machinery floor at H   ·   Port above, bow to the right</text>
+<text x="45" y="140" class="b">Plan   ·   Hold025</text>
+<text x="575" y="140" text-anchor="end">Forward →</text>
+<rect x="48" y="162" width="454" height="408" fill="url(#coal)"/>
+<rect x="110" y="185" width="392" height="384" fill="#fff"/>
+<rect x="48" y="569" width="527" height="228" fill="#e0eee9"/>
+<path class="wall" d="M110 162V569H184M110 185H502V569H298M110 569H48M48 797H502"/>
+<path class="axis" d="M48 272H580"/>
+<text x="84" y="354" transform="rotate(-90 84 354)" text-anchor="middle">Bulkhead H</text>
+<text x="552" y="384" transform="rotate(-90 552 384)" text-anchor="middle">After firing floor</text>
+<rect x="140" y="212" width="108" height="191" rx="3" fill="#cfdee4" stroke="#2a4552" stroke-width="3"/>
+<g fill="#fff" stroke="#385460" stroke-width="7"><circle cx="194" cy="262" r="34"/><circle cx="194" cy="354" r="34"/></g>
+<text x="132" y="431" class="b">Duplex</text><text x="132" y="453" class="s">Fitted drive</text>
+<rect x="341" y="226" width="121" height="133" class="trial"/>
+<text x="401" y="268" class="rust b" text-anchor="middle">Empty</text>
+<text x="401" y="296" class="rust s" text-anchor="middle">0.90 m</text>
+<text x="401" y="318" class="rust s" text-anchor="middle">× 0.82 m</text>
+<text x="347" y="397" class="s">Trial position</text>
+<text x="347" y="420" class="s">Ballast and</text><text x="347" y="441" class="s">bilge pump</text>
+<path d="M184 569A114 114 0 0 0 298 683" fill="none" stroke="#973e21" stroke-dasharray="6 5" stroke-width="2"/>
+<path d="M298 569V682" stroke="#973e21" stroke-width="9"/>
+<text x="324" y="614" class="b rust">X1868</text><text x="324" y="637">Opens into the lane</text>
+<path class="walk" d="M567 685H422V738H241V685H83"/>
+<path class="walk" d="M241 738V482H303V320"/>
+<circle cx="241" cy="738" r="9" fill="#fff" stroke="#00685c" stroke-width="4"/>
+<text x="217" y="746" text-anchor="end" class="b sea">PUMP583</text>
+<text x="547" y="782" text-anchor="end">Protected passage   ·   Hold012</text>
+<path d="M71 817V828H219V817" class="dim"/>
+<text x="145" y="850" text-anchor="middle" class="s">1 metre</text>
+<path d="M620 134V845" stroke="#b5c2c3"/>
+<text x="662" y="140" class="b">Section   ·   Clearance trial</text>
+<rect x="725" y="181" width="322" height="145" fill="url(#coal)"/>
+<text x="886" y="255" class="b" text-anchor="middle">Coal   ·   Orlop014</text>
+<path d="M725 181V655H1047V181M725 326H1047" class="wall"/>
+<rect x="804" y="347" width="118" height="302" class="trial"/>
+<text x="863" y="502" text-anchor="middle" class="b rust">Trial only</text>
+<text x="863" y="531" text-anchor="middle" class="s">2.172 m</text>
+<path d="M865 340L905 308H1020" class="dim"/>
+<text x="1021" y="295" text-anchor="end" class="s">108 mm clear</text>
+<path d="M1072 331H1094M1083 331V649M1072 649H1094" class="dim"/>
+<text x="1114" y="491" class="b" transform="rotate(90 1114 491)" text-anchor="middle">2.28 m inside</text>
+<text x="882" y="693" text-anchor="middle">Firing floor at −21.35 m</text>
+<text x="669" y="755">The trial includes the lowest valve</text>
+<text x="669" y="781">and projects no pipe through the floor.</text>
+<text x="669" y="822" class="s">No equipment or collision barrier occupies the reserve.</text>
+<text x="43" y="889" class="s">Sources   ·   The Shipbuilder, June 1911, Plates V and VI   ·   Inquiry machinery report   ·   Halpern, note 5</text>
+</svg>

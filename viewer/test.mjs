@@ -29,7 +29,7 @@ for(const speed of [1,3,6]){
  walk(stairs,1,0,Math.PI,.1,speed)
  assert(Math.abs(deck.y+36+1.4*speed)<.001)
  // Cover centre + six feet + deflector projection + walker radius.
- const stop=13.75+6*.3048+.48+.26
+ const stop=13.75+6*.3048+.69+.26
  assert(blocked.y>=stop&&blocked.y<stop+.05)
  assert(Math.abs(stairs.y+.2+.14*speed)<.001)
 }
@@ -47,7 +47,7 @@ move(center,0,-8);assert(center.y>18.5&&center.y<18.58)
 assert(floor(0,-5)<-2.74)
 // Follow a continuous route from the bow, around the windlass, to C Deck.
 const route={x:p.bow_xy[0],y:p.bow_xy[1]}
-for(const [x,y] of [[-.57,28],[-.57,26],[-.47,23.65],[-.47,19],[0,19],[.5,19],[.5,16.42],[5.25,16.42],[5.25,13],[8.9,6.45],[10.42,5],[10.42,3],[p.stair_offset,3],[p.stair_offset,-6]]){
+for(const [x,y] of [[-.57,28],[-.57,26],[-.47,23.65],[-.47,19],[0,19],[.5,19],[.5,16.565],[5.25,16.565],[5.25,13],[8.9,6.45],[10.42,5],[10.42,3],[p.stair_offset,3],[p.stair_offset,-6]]){
  move(route,x-route.x,y-route.y)
  assert(Math.hypot(route.x-x,route.y-y)<.001)
 }

@@ -26,7 +26,12 @@ for line in json.loads((root/'output/paths34.json').read_text()):
 # Keep the common starting point for the two watch routes even though
 # the landing is a straight line between the port and starboard spirals.
 landing=json.loads((root/'exterior/controls.json').read_text())['crew37']['landing']
+# Keep the surveyed No. 6 firing-floor viewpoint at 27.9196 m. The
+# uninterrupted centre aisle otherwise loses this point during compression.
+boiler6=(0,279,'ER')
+assert boiler6 in graph
 for p in list(graph):
+    if p==boiler6:continue
     if p==(0,round(landing*10),'U'):continue
     if len(graph[p])!=2:continue
     a,b=graph[p]

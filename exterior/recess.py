@@ -54,6 +54,9 @@ def recesses(q,batches,deck):
     # Study 546. Only the C slab inside the No. 2 coaming is removed.
     # Keep D closed below, with no change to weather-deck collision.
     from hatch546 import rim,TRIM
+    # Study 580. Remove the forecastle deck solely within the coaming.
+    from hood580 import TRIM as trim580
+    cut([(x,y-q.hatchStations[0]) for x,y in rim(7*.3048,6*.3048,trim580)])
     slab=bpy.data.objects['C.Well']
     bpy.context.view_layer.objects.active=slab
     for mod in list(slab.modifiers):

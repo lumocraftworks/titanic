@@ -1571,8 +1571,8 @@ X1245,threshold,Communicating C-78,model · court plan · fit inferred,0.8,C077 
 X1246,threshold,Communicating C-80,model · court plan · fit inferred,0.8,C078 C079,1,C,104.8,-10.705,
 X1247,threshold,Private bath,model · court plan · fit inferred,0.75,C082 C083,1,C,96.275,-11.18,
 X1248,threshold,Private WC,model · court plan · fit inferred,0.72,C082 C084,1,C,97.51,-11.18,
-X1249,flight,Engine gallery,model · inspection route inferred,1.14,Hold017,1,Hold,122,-1.365,ER
-X1249,flight,Engine gallery,model · inspection route inferred,1.14,Hold017,2,Hold,125.78,-1.365,EP
+X1249,flight,Engine gallery,1911 Plate VII · inclined flight projected · transverse fit and detail inferred,1.0,Hold017,1,Hold,126.3,-1.365,ER
+X1249,flight,Engine gallery,1911 Plate VII · inclined flight projected · transverse fit and detail inferred,1.0,Hold017,2,Hold,128.8,-1.365,EP
 X1250,threshold,After stair threshold,model · D plan · extent inferred,0.9,D057 D067,1,D,201.24,-1.98,
 X1251,open edge,After stair open edge,model · D plan · extent inferred,1.6600000000000001,D057 D068,1,D,201.24,-3.57,
 X1252,threshold,After stair threshold,model · D plan · extent inferred,0.9,D057 D069,1,D,201.24,1.98,
@@ -2215,3 +2215,7 @@ X1863,ladder,Turbine inspection landing,Scott 5721 · ascent to working alley ·
 X1863,ladder,Turbine inspection landing,Scott 5721 · ascent to working alley · ladder and landing fitted · exit unresolved,0.68,Hold018 E064,2,E,143.23,-2.13,E
 X1864,door,E Deck · Fan store,"Plate IV · fan store to working alley · recess, size and hand fitted",0.765,E015 E067,1,E,150.06,-2.8,E
 X1865,door,Hold · No. 2 auxiliary pump room,Plate V · passage swing at J · width and hinge fitted,0.765,Hold014 Hold023,1,Hold,107.98,2.004,ER
+X1866,door,Hold · No. 6 auxiliary pump room,Plate V · swing beside E passage · width and hinge fitted,0.765,Hold006 Hold024,1,Hold,36.84,2.004,ER
+X1867,flight,Engine gallery aft,1911 Plate VII · inclined flight projected · transverse fit and detail inferred,1.0,Hold017,1,Hold,131.4,1.365,ER
+X1867,flight,Engine gallery aft,1911 Plate VII · inclined flight projected · transverse fit and detail inferred,1.0,Hold017,2,Hold,133.9,1.365,EP
+X1868,door,Hold · No. 3 auxiliary pump room,Plate V · passage swing at H · width and hinge fitted,0.765,Hold012 Hold025,1,Hold,89.87,2.004,ER

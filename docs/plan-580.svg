@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 630" width="1060" height="630" font-size="17" font-family="system-ui,sans-serif" fill="#162f3f">
+<title>Forecastle hatch No. 1. Four glazed lights at the after end</title>
+<desc>Plan viewed with the bow down. Two vent lids hinged on their inboard sides are below four circular lights. In elevation the four lights sit in a curved steel cover. A ray reaches the G cover through the C grating.</desc>
+<rect width="1060" height="630" fill="#faf7ed"/>
+<text x="45" y="45" font-size="28" font-weight="bold">No. 1 · the forecastle hatch cover</text>
+<text x="45" y="81">Plan · bow down · 14 ft × 12 ft</text><text x="554" y="81">View from aft · fitted crown 495 mm</text>
+<g fill="#abbec6" stroke="#466278" stroke-width="2">
+<path d="M124 452H408V526H124Z"/>
+<path d="M48 201H103V219H48ZM48 358H103V376H48ZM430 201H484V219H430ZM430 358H484V376H430Z"/>
+<rect x="73" y="119" width="386" height="331" rx="27" fill="#e2e8e6"/>
+<path d="M81 442Q266 356 451 442L432 450H100Z"/>
+<rect x="84" y="235" width="109" height="99" rx="6"/><rect x="339" y="235" width="109" height="99" rx="6"/>
+<path stroke-width="7" d="M167 255h47m-47 58h47M318 255h47m-47 58h47"/>
+<path d="M578 224V154Q771 64 964 154V224Z" fill="#e2e8e6"/>
+<path d="M553 224H994M578 169H964"/>
+</g>
+<g fill="#abe5df" stroke="#1b706c" stroke-width="4">
+<circle cx="121" cy="161" r="14"/><circle cx="202" cy="161" r="14"/><circle cx="330" cy="161" r="14"/><circle cx="411" cy="161" r="14"/>
+<path d="M613 139l26 -9M694 116l26 -4M822 112l26 4M903 130l26 9"/>
+</g>
+<g text-anchor="middle">
+<text x="266" y="107">Aft</text>
+<text x="266" y="291">Hinges</text>
+<text x="266" y="498">Sea deflector</text>
+<text x="266" y="555">Bow ↓</text>
+<text x="770" y="256">Half offsets · ±0.71 m and ±1.60 m</text>
+</g>
+<text x="554" y="311" font-weight="bold">Vertical probes through the panes</text>
+<g stroke-width="6" fill="none">
+<path stroke="#557388" d="M566 350h60m53 0h65M566 427h47m24 0h12m26 0h15m22 0h32M566 532h178"/>
+<path stroke="#1b706c" stroke-width="3" d="M644 329v95m-7 -10 7 10 7 -10M662 329v199m-7 -10 7 10 7 -10"/>
+</g>
+<text x="764" y="356">B · 772 through glass</text>
+<text x="764" y="433">C · 160 meet bars</text>
+<text x="764" y="538">G · 612 meet cover</text>
+<text x="45" y="603">Measured from Read, figure 7. Section schematic. No crew descent is established through the closed covers.</text>
+</svg>

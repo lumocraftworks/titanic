@@ -555,18 +555,18 @@ Hold002,Hold,No. 1 cargo hold,plan envelope,13.716,28,,,,X189 X331,unreviewed,S1
 Hold003,Hold,No. 2 cargo hold,plan envelope,15.5448,28,,,,X128 X332,unreviewed,S18,,,,individual boundaries and access,,
 Hold004,Hold,No. 3 cargo or coal hold,plan envelope,15.5448,28,X148 X263,,,X129 X333 X1858 X1859,unreviewed,S18,,,,individual boundaries and access,,
 Hold005,Hold,Transverse bunker 6,Plate V · coal both ends of room · face positions fitted,2.7432,28,X148 X180 X263 X1513 X1514,,,X264 X297 X1858 X1859,unreviewed,S18,,,,individual boundaries and access,,
-Hold006,Hold,Boiler room 6 and stokehold,plan envelope,11.066,28,X180 X1515 X1516,,,X216 X295 X296 X297,unreviewed,S18,,,,individual boundaries and access,,
+Hold006,Hold,Boiler room 6 and stokehold,plan envelope,11.066,28,X180 X1515 X1516,,,X216 X295 X296 X297 X1866,unreviewed,S18,,,,individual boundaries and access,,
 Hold007,Hold,Transverse bunker 5,Plate V · coal both ends of room · face positions fitted,2.7432,28,X150 X1503 X1504,,,X267 X300,unreviewed,S18,,,,individual boundaries and access,,
 Hold008,Hold,Boiler room 5 and stokehold,plan envelope,11.9804,28,X150 X1517 X1518,,,X220 X298 X299 X300,unreviewed,S18,,,,individual boundaries and access,,
 Hold009,Hold,Transverse bunker 4,Plate V · coal both ends of room · face positions fitted,2.7432,28,X152 X1505 X1506,,,X270 X303,unreviewed,S18,,,,individual boundaries and access,,
 Hold010,Hold,Boiler room 4 and stokehold,plan envelope,11.9804,28,X152 X1519 X1520,,,X224 X301 X302 X303,unreviewed,S18,,,,individual boundaries and access,,
 Hold011,Hold,Transverse bunker 3,Plate V · coal both ends of room · face positions fitted,2.7432,28,X155 X1507 X1508,,,X273 X306,unreviewed,S18,,,,individual boundaries and access,,
-Hold012,Hold,Boiler room 3 and stokehold,plan envelope,11.9804,28,X155 X1521 X1522,,,X228 X304 X305 X306,unreviewed,S18,,,,individual boundaries and access,,
+Hold012,Hold,Boiler room 3 and stokehold,plan envelope,11.9804,28,X155 X1521 X1522,,,X228 X304 X305 X306 X1868,unreviewed,S18,,,,individual boundaries and access,,
 Hold013,Hold,Transverse bunker 2,Plate V · coal both ends of room · face positions fitted,2.7432,28,X157 X1509 X1510,,,X276 X309,unreviewed,S18,,,,individual boundaries and access,,
 Hold014,Hold,Boiler room 2 and stokehold,plan envelope,12.8948,28,X157 X1523 X1524,,,X232 X307 X308 X309 X1865,unreviewed,S18,,,,individual boundaries and access,,
 Hold015,Hold,Transverse bunker 1,plan envelope,2.7432,28,X160 X1511 X1512,,,X279 X312,unreviewed,S18,,,,individual boundaries and access,,
 Hold016,Hold,Boiler room 1 and stokehold,plan envelope,8.2296,28,X160 X163 X1525 X1526,,,X236 X310 X311 X312,unreviewed,S18,,,,individual boundaries and access,,
-Hold017,Hold,Reciprocating engine room,plan envelope,21.0312,28,X163 X166 X1249 X1527,,,X196 X313,engine and turbine inspection,MACH SB51 SB53 S26,K–L 69 ft / L–M 57 ft,21.0312 / 17.3736 m,,"foundation offsets, pipe routes, gallery and exits",2026-12-15,2026-12-15
+Hold017,Hold,Reciprocating engine room,plan envelope,21.0312,28,X163 X166 X1527,,,X196 X313 X1249 X1867,engine and turbine inspection,MACH SB51 SB53 S26,K–L 69 ft / L–M 57 ft,21.0312 / 17.3736 m,,"foundation offsets, pipe routes, gallery and exits",2026-12-15,2026-12-15
 Hold018,Hold,Turbine room and condensers,plan envelope,17.3736,28,X166 X169,,,X200 X314 X1863,engine and turbine inspection,MACH SB51 SB53 S26,K–L 69 ft / L–M 57 ft,21.0312 / 17.3736 m,,"foundation offsets, pipe routes, gallery and exits",2026-12-15,2026-12-15
 Hold019,Hold,Electrical generating room,plan envelope,19.2024,28,X169 X173 X1541,,,X287 X315 X324 X325,unreviewed,S18,,,,individual boundaries and access,,
 Hold020,Hold,Shaft tunnel · port,plan envelope,33.8328,14,,,,X317 X325,unreviewed,S18,,,,individual boundaries and access,,
@@ -1197,3 +1197,5 @@ F104,F,Unassigned cell beside fans · port,Comparative F · no legible swing · 
 F105,F,Unassigned cell beside fans · starboard,Comparative F · no legible swing · access unresolved,1.8288,2.13,,,,,unreviewed,S18,,,,individual boundaries and access,,
 F106,F,Locker passage ahead of M,Comparative F · passage and lockers · projection fitted,1.36,12,,,,X170 X1851 X1852,unreviewed,S18,,,,individual boundaries and access,,
 Hold023,Hold,No. 2 auxiliary pump room,Plate V and VI · duplex pump room under coal · fitted boundaries,2.65,2.549,,,,X1865,unreviewed,S18,,,,individual boundaries and access,,
+Hold024,Hold,No. 6 auxiliary pump room,Wilding 20468 and Plate V · after pump in No. 6 · limits and equipment fitted,2.65,1.759,,,,X1866,unreviewed,S18,,,,individual boundaries and access,,
+Hold025,Hold,No. 3 auxiliary pump room,Plate V · No. 3 pump room below coal · second machine position unresolved,2.65,2.629,,,,X1868,unreviewed,S18,,,,individual boundaries and access,,

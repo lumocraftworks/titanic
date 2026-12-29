@@ -243,7 +243,7 @@ def connections(q,nav,layout):
          point('B',round(spiral['s']+delta,4),x),None,'model · comparative route · landings inferred')
     for row in nav['suiteDoors'][4:]:cabin(row)
     for name,lo,hi,x,a,b,w,*axis in nav['stairs']:
-        if lo=='ER':
+        if lo=='ER' and name!='Engine gallery aft':
             link('flight',name,['Hold',a,x,lo],['Hold',b,x,hi],w,'model · inspection route inferred')
     return links
 

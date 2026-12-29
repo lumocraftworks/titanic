@@ -1,4 +1,5 @@
-"""Dust-tight auxiliary pump compartment on the firing floor forward of J."""
+"""Dust-tight auxiliary pump compartments on the firing floor forward of J, H and E."""
+from collections import namedtuple
 from fittings import Parts
 from doors29 import leaves
 from skin import zone
@@ -10,12 +11,23 @@ L,R=-.47,2.004
 S,W,H=107.98,.80,2.28
 LABEL='Hold · No. 2 auxiliary pump room'
 
-def walls(nav,part,c,b,half,lane):
+# Plate V. No. 6 is narrower and further forward relative to its division.
+# The enclosure is to port of the lane but lies starboard of centre.
+Bay=namedtuple('Bay','a b left right door px station')
+J=Bay(A,B,L,R,S,.32,108.50)
+E=Bay(36.0206,38.5656,.32,2.004,36.84,1.14,38.04)
+
+# Plate V at H crosses the centreline and its door lies closer to the
+# division. Keep the second pump's service area clear without duplicating it.
+NO3=Bay(88.1414,90.6864,-.55,2.004,89.87,.24,90.19)
+
+def walls(nav,part,c,b,half,lane,number):
+    A,B,L,R,S,px,t={2:J,3:NO3,6:E}[number]
     assert abs(c+.035-A)<.00001 and abs(b-.07-B)<.00001 and abs(lane-.79-R)<.00001
     def panel(a,t,l,r,z=0,h=H):
         part('PumpRoom578',(l+r)/2,(a+t)/2).box('chalk',0,0,z,r-l,t-a,h)
         if z==0:nav['obstacles'].append(['ER',a,t,l,r])
-    # The forward plate and J itself form both ends. Fit the top below coal.
+    # The firing face and the watertight division form both ends. Fit the top below coal.
     panel(A,B,L-.07,L)
     panel(A,B,L,R-.04,H,.09)
     panel(c-.035,S-W/2,R-.04,R+.04)
@@ -24,7 +36,6 @@ def walls(nav,part,c,b,half,lane):
     panel(c-.035,B,R-.04,R+.04,H,5.63-H)
     nav['obstacles'].append(['ER',c+1.14,b,-half,L-.07])
     # Short passage side profile of a paired vertical drive on one bed.
-    px,t=.32,108.50
     d=part('Duplex578',px,t)
     nav['obstacles'].append(['ER',t-.43,t+.40,px-.666,px+.666])
     d.box('iron',0,0,0,1.29,.73,.119,True)
@@ -47,13 +58,27 @@ def walls(nav,part,c,b,half,lane):
 
 def append(q,nav,batches):
     assert len(nav['lowerRooms'])==371
-    nav['lowerRooms'].append(['ER',A,B,L,R,LABEL])
+    chamber(q,nav,batches,J,LABEL,'gate578','X1865')
+    chamber(q,nav,batches,E,'Hold · No. 6 auxiliary pump room','gate579','X1866')
+    chamber(q,nav,batches,NO3,'Hold · No. 3 auxiliary pump room','gate583','X1868')
+    # Allow the valve projecting beyond the nominal 820 mm footprint. A reservation, never a barrier.
+    nav['reserve583']=[.14,88.79,.90,.82]
+
+def chamber(q,nav,batches,bay,label,gate,key):
+    A,B,L,R,S=bay[:5]
+    nav['lowerRooms'].append(['ER',A,B,L,R,label])
     d=Parts(batches,'LowerLeaf',zone(S),(R,S,q.levels['ER']),(0,1))
     door(d,W-.035,1.96)
-    leaves[-1].update(kind='public',level='ER',label=LABEL,turn=1,gate578='X1865')
+    leaves[-1].update(kind='public',level='ER',label=label,turn=1,**{gate:key})
     nav['leaves'].append(leaves[-1])
     # Pass the outward swing on its starboard side, with all leaves open.
     line,=[p for p in nav['plantWalks'] if p[0][2]=='Pipe' and len(p)>10]
-    assert line[3][0]==line[4][0]==2.794 and line[3][1]<106<109<line[4][1]
-    line[4:4]=[[2.794,106.85,'ER'],[3.15,106.85,'ER'],[3.15,S,'ER'],[2.794,S,'ER']]
-    nav['lowerPaths'].append([[3.15,S,'ER'],[1.40,S,'ER'],[1.40,107.29,'ER'],[.36,107.29,'ER']])
+    start={J:106.85,E:35.70,NO3:88.65}[bay]
+    i,=[j for j in range(1,len(line)) if line[j-1][0]==line[j][0]==2.794
+        and line[j-1][1]<start and line[j][1]>S]
+    line[i:i]=[[2.794,start,'ER'],[3.15,start,'ER'],[3.15,S,'ER'],[2.794,S,'ER']]
+    path=[[3.15,S,'ER']]
+    if bay is J:path.extend([[1.40,S,'ER'],[1.40,107.29,'ER'],[.36,107.29,'ER']])
+    elif bay is NO3:path.extend([[1.42,S,'ER'],[1.42,89.45,'ER'],[.32,89.45,'ER']])
+    else:path.extend([[1.14,S,'ER'],[1.14,37.18,'ER']])
+    nav['lowerPaths'].append(path)

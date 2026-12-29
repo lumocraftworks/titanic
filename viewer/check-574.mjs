@@ -87,7 +87,8 @@ if(!process.argv.includes('--geometry574')){
      assert.deepEqual(room.returnBox,[c,b,2.044,3.544])
      assert.deepEqual(coal.returnBox.slice(0,2),[c,b])
      assert.deepEqual(coal.aftBox.slice(0,3),[c,b,3.544])
-     assert.equal(coal.returnBox[3],deck==='Hold'&&n===2?byId.get('Hold023').box[2]:2.044)
+     const pump={2:'Hold023',3:'Hold025',6:'Hold024'}[n]
+     assert.equal(coal.returnBox[3],deck==='Hold'&&pump?byId.get(pump).box[2]:2.044)
      assert(Math.abs(row(i+2).box[0]-b)<1e-5)
    }
    assert(!row(first+10).returnBox)

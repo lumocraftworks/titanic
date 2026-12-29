@@ -35,3 +35,5 @@ The **551 endpoint pairs** represent 242 distinct vertical lines. A ray along ev
 * At No. 2, both long sides give the same result. All 41 positions per side passed both endpoint tests at each approach distance. The lower cover begins near −16.43 m, followed by the ceiling at −16.39 m, D plating near −5.69 m and C well plating near −2.98 m at the centre of each side. The middle of the opening is over the protected passage. A ladder on one side alone would leave the opposite inspection isolated.
 
 Run `node viewer/check-541.mjs` against the exported ship and route graph. The check keeps the two ladder proposals distinct from the cargo mouths X121 and X122 and verifies the separate walks. The upper slab contacts are reported so a future casing correction can be measured independently. A yard drawing of hatch beams and ladders, a cargo-working photograph or an inventory identifying portable ladders by hold could narrow the search. Until then both covers stay closed.
+
+[Study 580](sprint580.md) revises the No. 1 hatch cover and the four lights above the cargo grating.

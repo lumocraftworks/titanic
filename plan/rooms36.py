@@ -47,6 +47,8 @@ for i,((level,a,b,l,r,label),door) in enumerate(zip(rooms,doors),1):
     if 160<=i<=165 or 366<=i<=370:
         key,_,size=next(q for q in nav['bays558'] if q[1]==i)
         basis=f'Plate IV · {key} · {size} printed places · class unresolved · geometry and furnishings inferred'
+    if i==374:basis='Plate V · No. 3 pump room · service access fitted · second pump under review'
+    if i==373:basis='Wilding 20468 and Plate V · No. 6 pump room · service access fitted'
     if i==372:basis='Plate V and VI · auxiliary pump room beneath coal · access fitted'
     if i==371:basis='Plate IV · fan store · independent alley swing · fitted recess and limits · no onward access'
     if 292<=i<=294:basis=WATCH

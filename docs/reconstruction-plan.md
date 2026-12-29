@@ -417,3 +417,10 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Port tunnel](sprint575.md) still needs a documented exit. The overhead passage and side-wall tests do not establish a landing.
 * [Mail hold](sprint577.md) now continues forward from the stair alongside No. 3. Keep the specie room separate pending a platform detail.
 * [Doors, passage trim and tables](sprint576.md) can share geometry within one aft file. Check the joint cost of the rails and moving leaves before introducing any shared download.
+
+## Studies 579–583
+
+* Enter the [No. 6](sprint579.md) and [No. 3](sprint583.md) pump rooms from their respective firing floors. The bunker above each room is still under review. Confirm the other pump locations individually, especially the side of the passage in No. 4.
+* Follow [both gallery stairs](sprint581.md) between the engine floor and the control platform. Resolve the refrigeration compartment entrances separately.
+* Inspect the [No. 1 cover](sprint580.md) above the grating. Its four lights do not establish a cargo access route.
+* Compare the [joint rail and door measurements](sprint582.md) against independent downloads before changing delivery.

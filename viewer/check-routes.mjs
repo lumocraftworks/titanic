@@ -478,7 +478,7 @@ for(const [key,from] of [
  const [,x,y]=views[shortcuts.indexOf(key)]
  roundTrip([...from,[x,-y]].map(([u,s])=>[u,s,'ER']))
 }
-roundTrip([[-1.365,121,'ER'],[-1.365,127,'EP'],[1.45,127,'EP'],[1.45,137.5,'EP']])
+roundTrip([[-1.365,121,'ER'],[-1.365,129.30,'EP'],[0,129.30,'EP'],[0,137.5,'EP'],[1.45,137.5,'EP']])
 // From the forward landing, change sides through the lounge. Walk
 // the port gallery past the crew crossing and both ways to the palm court.
 const publicWalk=points=>roundTrip(points.map(([x,s])=>[x,s,'A']))
@@ -648,7 +648,10 @@ if(process.argv.includes('--survey')){
  }
  for(const [name,x,y,,,level] of views)if(name!=='Whole ship')sample([x,-y,level])
  const {writeFileSync}=await import('node:fs')
- writeFileSync('output/paths34.json',JSON.stringify(traces.map(line=>line.filter((p,i)=>i%4===0||i===line.length-1))))
+ // ER cross aisles meet the longitudinal walk in decimetre cells.
+ // Four 27 mm strides can skip a whole cell after a pump-room detour.
+ // Keep real samples at most 81 mm apart on the boiler-room floor.
+ writeFileSync('output/paths34.json',JSON.stringify(traces.map(line=>line.filter((p,i)=>i%(p[2]==='ER'&&p[1]<120?3:4)===0||i===line.length-1))))
  writeFileSync('output/stations18.json',JSON.stringify([...stations.values()]))
  console.log(traces.length,'directed routes',stations.size,'camera stations')
 }

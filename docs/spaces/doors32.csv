@@ -1634,3 +1634,5 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1636,LowerLeaf,E Deck · Turbine casing to electrical store,-2.130,146.840,-10.307,X1862,E064 E065,Partial,"Plate IV casing door, station and width fitted"
 1637,LowerLeaf,E Deck · Fan store,-2.800,150.060,-10.255,X1864,E015 E067,Partial,"Plate IV fan store, single swing to working alley, recess and hand fitted"
 1638,LowerLeaf,Hold · No. 2 auxiliary pump room,2.004,107.980,-21.350,X1865,Hold014 Hold023,Partial,"Plate V swing at J and Plate VI pump room under coal, fitted size and hand"
+1639,LowerLeaf,Hold · No. 6 auxiliary pump room,2.004,36.840,-21.350,X1866,Hold006 Hold024,Partial,"Plate V swing and Wilding 20468, after pump in No. 6, size and hand fitted"
+1640,LowerLeaf,Hold · No. 3 auxiliary pump room,2.004,89.870,-21.350,X1868,Hold012 Hold025,Partial,"Plate V single swing at H, dust-tight auxiliary pump room, size and hand fitted"

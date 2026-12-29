@@ -358,6 +358,8 @@ for(const [l,r,s,z] of [[1132,1135,99.3,-.557],[1171,1174,103,-.572],[1208,1209,
  retire(l,'InnerLight',s,-13.299,z,.5,.895)
  retire(r,'InnerLight',s,13.299,z,.5,.895)
 }
+// 580. Move both pairs aft while preserving the outboard pair and the intervening hull IDs.
+for(const [id,x] of [[67,-1.60],[68,1.60],[77,-.71],[78,.71]])relocate(id,"shell.Hatch1.glass",-12.38,x)
 relocate(2047,'shell.GrandEnd.glass',65.873,-5.61)
 relocate(2048,'shell.GrandEnd.glass',65.873,-4.10)
 relocate(2049,'shell.Grand.Skylight.glass',60.095,0)

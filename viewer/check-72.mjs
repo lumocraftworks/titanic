@@ -41,12 +41,12 @@ for(const s of [129.75,130.87,131.96]){
  for(let x=-1.54;x<1.54;x+=.04)assert(clear(x,-s,'EP'))
 }
 const pos={x:-1.365,y:-121,level:'ER'}
-move(pos,0,-6)
+move(pos,0,-8.3)
 assert.equal(pos.level,'EP')
-for(const [x,s] of [[-1.365,131.96],[1.365,131.96],[1.365,129.75],[-1.365,129.75],[-1.365,127]]){
+for(const [x,s] of [[-1.365,131.96],[1.365,131.96],[1.365,129.75],[-1.365,129.75],[-1.365,129.30]]){
  move(pos,x-pos.x,-s-pos.y)
  assert(Math.hypot(pos.x-x,pos.y+s)<.001)
 }
-move(pos,0,6)
+move(pos,0,8.3)
 assert.equal(pos.level,'ER')
 console.log('Both inward dials, lever grips, stops, cross aisle and return stair passed')

@@ -183,38 +183,55 @@ def install(q,nav,batches):
             shaft(e,X-hand*2.336,(u+v)/2,11.46,v-u-2.41,.428,'port')
         for h in [3.91,4.89]:
             e.rod('buff',(X+hand*2.57,-first,h),(X+hand*2.57,-last,h),.136,True)
-    # Mid-level working gallery with a single provisional stair.
-    x,a,b,w=cfg['stair']
-    end=last+.5
-    nav['stairs'].append(['Engine gallery','ER','EP',x,a,b,w])
-    nav['areas'].append(['EP',b,end-.26,-2.14,2.14])
-    plate(plating,0,b,end,top-.133,4.64,.133)
+    # Plate VII (1911). Longitudinal projection only. Side and tread fittings reconstructed.
+    flights=[cfg['stair'],cfg['stairAft']]
+    start,end=125.78,last+.5
+    nav['areas'].append(['EP',start,end-.26,-2.14,2.14])
+    edge=start
+    for i,(x,a,b,w) in enumerate(flights):
+        if i==0:nav['stairs'].append(['Engine gallery','ER','EP',x,a,b,w])
+        cut=a+.87
+        plate(plating,0,edge,cut,top-.133,4.64,.133)
+        left,right=x-w/2-.045,x+w/2+.045
+        for lo,hi in [(-2.32,left),(right,2.32)]:
+            plate(plating,(lo+hi)/2,cut,b,top-.133,hi-lo,.133)
+        edge=b
+        for j in [-1,1]:
+            X=x+j*w/2
+            rail(plating,X,a-.22,a,bottom)
+            for h in [.5,1.027]:
+                plating.rod('buff',(X,-a,bottom+h),(X,-b,top+h),.029,True)
+            plating.girder('iron',(X,-a,bottom),(X,-b,top),.122,.169,True)
+            block(X,(a+b-.22)/2,.081,b-a+.22)
+            rail(plating,X+j*.063,cut,b,top)
+            block(X+j*.063,(cut+b)/2,.06,b-cut,'EP')
+        block(x,cut,w+.16,.06,'EP')
+        for h in [.51,1.025]:
+            plating.rod('buff',(left-.018,-cut,top+h),(right+.018,-cut,top+h),.025,True)
+        count=16
+        for j in range(count):
+            h=bottom+(top-bottom)*(j+1)/count
+            s=a+(b-a)*(j+.5)/count
+            plating.box('port',x,-s,h-.045,w,(b-a)/count+.01,.045,True)
+            if j%4==0:
+                for k in [-1,1]:
+                    plating.rod('iron',(x+k*w/2,-s,h-.148),(x+k*w/2,-s,h+.927),.019,True)
+    plate(plating,0,edge,end,top-.133,4.64,.133)
     for sign in [-1,1]:
-        plate(plating,sign*2.09,b,end,top-.367,.176,.266,'iron')
-        for u in [b+.29,129.42,133.49,end-.29]:
+        plate(plating,sign*2.09,start,end,top-.367,.176,.266,'iron')
+        for u in [start+.29,129.42,134.12,end-.29]:
             X=sign*2.09
             plating.box('port',X,-u,bottom,.155,.194,top-bottom-.216,True)
             plating.box('iron',X,-u,bottom,.34,.32,.14,True)
             block(X,u,.348,.324)
             for k in [-1,1]:
-                if b<u+k*1.04<end:
+                if start<u+k*1.04<end:
                     plating.girder('port',(X,-u,top-1.34),(X,-u-k*1.04,top-.28),.116,.112,True)
             if sign==1:plating.box('port',0,-u,top-.31,4.36,.157,.213,True)
-        rail(plating,sign*2.25,b,end,top)
-        rail(plating,x+sign*w/2,a-.42,a,bottom)
-        for j in [.5,1.027]:
-            plating.rod('buff',(x+sign*w/2,-a,bottom+j),(x+sign*w/2,-b,top+j),.029,True)
-        plating.girder('iron',(x+sign*w/2,-a,bottom),(x+sign*w/2,-b,top),.122,.169,True)
-        block(x+sign*w/2,(a+b-.42)/2,.081,b-a+.42)
-    for u,lo,hi in [(b,-2.28,x-w/2),(b,x+w/2,2.28),(end,-2.28,2.28)]:
-        for h in [.51,1.02]:plating.rod('buff',(lo,-u,top+h),(hi,-u,top+h),.026,True)
-        for X in [lo,hi,(lo+hi)/2]:plating.rod('iron',(X,-u,top),(X,-u,top+1.05),.024,True)
-    for i in range(18):
-        h=bottom+(top-bottom)*(i+1)/18
-        s=a+(b-a)*(i+.5)/18
-        plating.box('port',x,-s,h-.055,w,(b-a)/18+.01,.055,True)
-        if i%4==0:
-            for j in [-1,1]:plating.rod('iron',(x+j*w/2,-s,h-.148),(x+j*w/2,-s,h+.99),.019,True)
+        rail(plating,sign*2.25,start,end,top)
+    for u in [start,end]:
+        for h in [.51,1.02]:plating.rod('buff',(-2.28,-u,top+h),(2.28,-u,top+h),.026,True)
+        for X in [-2.28,0,2.28]:plating.rod('iron',(X,-u,top),(X,-u,top+1.05),.024,True)
     from return100 import exhaust,valves
     # Separate low pressure turbine, pear-shaped condensers and pump groups.
     t=part('Turbine')

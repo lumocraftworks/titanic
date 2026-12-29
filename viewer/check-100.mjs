@@ -37,7 +37,11 @@ for(const [name,x,s] of plant){
    assert(near(pos.x,dir>0?-inward*11.45:-inward*11.32))
  }
 }
-assert(clear(-1.18,-127.27,'ER'))
+// Study 581 moves this sample onto the forward flight. The floor
+// remains traversable in the neighbouring machinery aisle.
+const flight=nav.stairs.findIndex(([name])=>name==='Engine gallery')
+assert(flight>=0&&clear(-1.18,-127.27,flight))
+assert(!clear(-1.18,-127.27,'ER')&&clear(.45,-127.27,'ER'))
 assert(!clear(-12.68,-124.30,'ER'))
 const s=q.plant.turbine
 for(const hand of [-1,1])for(const side of [-1,1]){

@@ -3,7 +3,7 @@ Furnace92,118828,21968,25495
 Cabin,2077072,14669,59932
 ForwardLeaf,36568,14472,14472
 Shell / Fixed,67774,14320,14320
-LowerLeaf,147660,13486,15360
+LowerLeaf,149076,13959,15814
 Fixed,48230,12983,13742
 Dresser392,129049,12955,9620
 PassengerTable,23950,12733,14027
@@ -30,7 +30,9 @@ Seamen171,41928,4293,6589
 Boiler,21458,4277,4691
 Dresser195,71739,4269,5912
 PlantTurbine,38301,4134,4134
+FixedJamb.LowerLeaf,33613,4108,5210
 Accommodation.Sofa.B,45749,4105,5412
+Duplex578,20191,4067,4944
 LiftArch,23102,3893,3893
 GalleryFurniture,40785,3851,6898
 Salon.Settee,60656,3762,3762
@@ -39,7 +41,6 @@ Field132,29366,3708,3708
 Salon.Column,8716,3684,3138
 CrewLeaf,11084,3445,3445
 Ratlines,20296,3342,3342
-FixedJamb.LowerLeaf,33272,3315,4992
 SteamRange76,12920,3234,3710
 SecondFit364,24461,3229,4977
 Drive84,16627,3189,3369
@@ -62,7 +63,7 @@ Exercise.Cycle,22303,2515,2515
 RestaurantSideboard,6776,2513,2513
 FixedJamb.MidLeaf,11959,2446,2880
 SaloonGuide,32921,2424,4008
-Shell / LowerLeaf,9582,2397,2397
+Shell / LowerLeaf,9619,2416,2416
 Shell / Aerial,21237,2360,2360
 Detail.WinchBearings,6033,2355,2355
 CableEngine,23593,2317,2317
@@ -73,7 +74,6 @@ ShaftRun,22582,2251,2251
 Wardrobe43,31633,2241,5092
 Rollers,25664,2223,2223
 Accommodation.Basin.B,283632,2222,14667
-Detail.Hatch1,3918,2146,2146
 Crank113,14119,2098,2098
 LadderGuard366,6882,2081,2081
 Circulator,22907,2078,2078
@@ -150,10 +150,10 @@ Detail.Sockets.184,1793,1158,1158
 Detail.Carling,18767,1152,1462
 Detail.SteamBranch,13716,1152,1152
 Gallery55,4930,1151,1151
+PlantPlatforms,8271,1143,1143
 CrewLadder,2367,1140,1140
 Bearing122,9042,1128,1805
 Detail.Sockets.172,1837,1125,1125
-Duplex578,8043,1109,1109
 Thrust87,3948,1101,1101
 KitchenDresser,2241,1099,1099
 Shell / SteamWinch,5018,1076,1076
@@ -202,7 +202,6 @@ Shell / SuiteLight.pane,1213,820,820
 ServiceLeaf,7433,816,1094
 FeedTank,3914,811,811
 Detail.Sockets.6,1410,809,809
-PlantPlatforms,5753,804,804
 Suction197,24904,802,802
 ArchLining278,16902,798,1651
 A.Edge,28397,797,821
@@ -220,6 +219,7 @@ Detail.Sockets.-24,2157,748,748
 Field107,9817,740,740
 Shell / ForeRig,21995,739,739
 Parlour.Tub,1734,738,738
+Detail.Hatch1,3128,731,731
 Detail.Sockets.217,1293,731,731
 Detail.Sockets.1,1435,730,730
 Girders193,4532,730,730
@@ -469,7 +469,6 @@ Detail.Quadrant.Davit.05.1,3083,300,300
 Detail.Tackle.Davit.04.1,5533,299,299
 DockLead75,2165,299,299
 Detail.PipeClip.11,2288,298,298
-Hatch1,3720,298,298
 Second.SaloonPost,1569,298,298
 CourtLamp,4485,297,297
 Detail.Motor.Galley.Delivery,1690,297,297
@@ -1147,7 +1146,7 @@ Shell / AfterAccess,238,0,0
 Shell / AftJackstay,433,0,0
 Shell / AnchorWell,924,0,0
 Shell / Ash,369,0,0
-Shell / B.Forecastle,13085,0,0
+Shell / B.Forecastle,14391,0,0
 Shell / B.Front.pane,181,0,0
 Shell / B.Gangway,149,0,0
 Shell / B.Window.pane,1167,0,0
@@ -1241,7 +1240,7 @@ Shell / GymAft.pane,183,0,0
 Shell / GymEntry,147,0,0
 Shell / GymService.pane,318,0,0
 Shell / Halyard,496,0,0
-Shell / Hatch1,1154,0,0
+Shell / Hatch1,12457,0,0
 Shell / Hatch3,1022,0,0
 Shell / Hatch4,730,0,0
 Shell / Hatch5,551,0,0
@@ -1276,7 +1275,6 @@ Shell / PeakRoof562,7548,0,0
 Shell / PoolFlat,964,0,0
 Shell / port,321,0,0
 Shell / Port.Sirocco,3216,0,0
-Shell / PumpRoom578,641,0,0
 Shell / Reading,107,0,0
 Shell / Reading.Sirocco,3279,0,0
 Shell / Registry,3563,0,0
@@ -1332,6 +1330,7 @@ Shell / Refrigerator520,1156,-6,-6
 Baths.Dressing table,5690,-8,-8
 Detail.Stair.46,4783,-8,-8
 Detail.Stair.70,4791,-8,-8
+Hatch1,4022,-8,-8
 Detail.Quadrant.Davit.13.-1,3194,-9,-9
 Detail.Tackle.Davit.02.1,5820,-9,-9
 SuiteLeaf,2559,-10,-10
@@ -1375,6 +1374,7 @@ Butts,132187,-32,-73
 Detail.Craft.Detail.Stair.59,11714,-33,-33
 Detail.Sockets.-6,1393,-34,-34
 ThirdSide,3884,-36,-36
+Shell / BunkerEnd574,1244,-37,-37
 Baths.Couch,14977,-38,-38
 Detail.Controls.Cargo.4.P,31646,-38,-38
 TandemFrame331,2108,-38,-38
@@ -1481,7 +1481,6 @@ DiningFrame,3831,-205,-205
 Rack181,6448,-206,219
 PaintRack200,1033,-212,-212
 Second.DiningLight,2317,-214,-214
-Shell / BunkerEnd574,1094,-216,-216
 Shell / StoreFlight516,2024,-221,-221
 Detail.Stair.84,5692,-225,-225
 PantryPipes,6750,-233,-233
@@ -1633,6 +1632,7 @@ IceBath68,14445,-626,-626
 Returns.B,7928,-626,-626
 PassageServices,21992,-631,-631
 WashMount104,4745,-635,-635
+Shell / PumpRoom578,678,-636,-636
 Rivets.P.19,5747,-639,-639
 Rivets.P.10,6971,-648,-648
 Scuttles,452336,-650,-650
@@ -1805,5 +1805,5 @@ ThirdBerth59,170774,-9446,3363
 PermanentBerth496,49790,-10538,-9690
 A.Wire.Lower,67827,-11998,-11998
 RoomLeaf,155187,-13289,-18096
-Detail.DoorTrim.LowerLeaf,180746,-27424,-25311
+Detail.DoorTrim.LowerLeaf,182325,-27095,-24894
 CabinBunk63,275326,-52297,-43670

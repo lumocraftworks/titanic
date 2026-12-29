@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" font-size="18" font-family="sans-serif" fill="#15374c">
+<rect width="980" height="430" fill="#f9f7ef"/>
+<text x="32" y="35" font-weight="bold">581 · Aft →    |    Plate VII projection reversed to match station order</text>
+<path d="M55 85H925 M55 210H925" stroke="#15374c" stroke-width="4"/>
+<path d="M318 210L420 85M522 210L624 85" stroke="#007065" stroke-width="9"/>
+<text x="55" y="74">Control gallery</text><text x="55" y="198">Working floor</text>
+<text x="434" y="117">128.9</text><text x="635" y="117">133.7</text>
+<text x="253" y="191">126.3</text><text x="455" y="191">131.3</text>
+<text x="32" y="255" font-weight="bold">Fitted plan · sides inferred</text>
+<rect x="295" y="266" width="525" height="104" fill="#dfebee"/>
+<path d="M315 286h104M526 351h104" stroke="#994e26" stroke-width="25"/>
+<path d="M315 286h104l-10 -8m10 8 -10 8M526 351h104l-10 -8m10 8 -10 8" stroke="white" fill="none" stroke-width="3"/>
+<text x="54" y="293">Port · X1249</text><text x="54" y="357">Starboard · X1867</text>
+<text x="443" y="296">Controls</text>
+<path d="M55 318H925" stroke="#38425f" stroke-dasharray="7 5"/>
+<text x="54" y="405">K · 120.02 m</text><text x="350" y="405">Arrows point uphill</text><text x="787" y="405">L · 141.05 m</text></svg>

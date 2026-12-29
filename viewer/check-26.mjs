@@ -73,9 +73,9 @@ const steps=vertices('Platformsport')
 const heights=new Set()
 for(let i=0;i<steps.count;i++){
  if(Math.abs(Math.abs(steps.getX(i)-x)-w/2)>.001)continue
- const h=(steps.getY(i)-q.levels.ER)*18/(q.levels.EP-q.levels.ER)
+ const h=(steps.getY(i)-q.levels.ER)*16/(q.levels.EP-q.levels.ER)
  if(Math.abs(h-Math.round(h))<.001&&h>.5)heights.add(Math.round(h))
 }
-assert.equal(heights.size,18)
+assert.equal(heights.size,16)
 assert(vertices('Turbineport').count>1000)
-console.log('Shaft projections, eight exported cylinder rims, L doorway and 18 gallery treads passed')
+console.log('Shaft projections, eight exported cylinder rims, L doorway and 16 gallery treads passed')

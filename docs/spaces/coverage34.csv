@@ -46,16 +46,16 @@ Boat037,Boat,Forward Grand · after return,sampled,T,-4.2,62.249
 Boat038,Boat,Port first-class deck,sampled,T,-4.55,74.03
 Boat039,Boat,No. 2 funnel casing and fans,void,,,
 Boat040,Boat,Gymnasium,sampled,T,8.3,66.9
-Boat041,Boat,Gymnasium walk,sampled,T,8.9,62.2
-Boat042,Boat,Port walk · Reading room crown,sampled,T,-11.1,80.608
+Boat041,Boat,Gymnasium walk,sampled,T,8.9,62.173
+Boat042,Boat,Port walk · Reading room crown,sampled,T,-11.1,80.581
 Boat043,Boat,Reading room crown,void,,,
 Boat044,Boat,Starboard walk · Reading room crown,sampled,T,6.65,86.88
-Boat045,Boat,Port walk · Lounge crown forward,sampled,T,-11.1,88.274
+Boat045,Boat,Port walk · Lounge crown forward,sampled,T,-11.1,88.355
 Boat046,Boat,Lounge crown forward,void,,,
-Boat047,Boat,Starboard walk · Lounge crown forward,sampled,T,11.1,88.274
-Boat048,Boat,Port walk · Lounge bays and compass station,sampled,T,-11.1,91.081
+Boat047,Boat,Starboard walk · Lounge crown forward,sampled,T,11.1,88.355
+Boat048,Boat,Port walk · Lounge bays and compass station,sampled,T,-11.1,91.054
 Boat049,Boat,Lounge bays and compass station,void,,,
-Boat050,Boat,Starboard walk · Lounge bays and compass station,sampled,T,11.1,91.081
+Boat050,Boat,Starboard walk · Lounge bays and compass station,sampled,T,11.1,91.054
 Boat051,Boat,Port walk · Lounge crown aft,sampled,T,-9.87,104.8
 Boat052,Boat,Lounge crown aft,void,,,
 Boat053,Boat,Starboard walk · Lounge crown aft,sampled,T,9.87,104.8
@@ -566,7 +566,7 @@ Hold013,Hold,Transverse bunker 2,sampled,ER,2.794,92.128
 Hold014,Hold,Boiler room 2 and stokehold,sampled,ER,-7.9,94.56
 Hold015,Hold,Transverse bunker 1,sampled,ER,2.794,110.416
 Hold016,Hold,Boiler room 1 and stokehold,sampled,ER,-7.9,112.848
-Hold017,Hold,Reciprocating engine room,sampled,ER,-1.365,121.68
+Hold017,Hold,Reciprocating engine room,sampled,ER,-1.365,125.98
 Hold018,Hold,Turbine room and condensers,sampled,ER,1.219,141.261
 Hold019,Hold,Electrical generating room,sampled,ER,2.91,164.15
 Hold020,Hold,Shaft tunnel · port,sampled,ER,-4.5,178.3
@@ -1197,3 +1197,5 @@ F104,F,Unassigned cell beside fans · port,void,,,
 F105,F,Unassigned cell beside fans · starboard,void,,,
 F106,F,Locker passage ahead of M,sampled,l,-3.696,157.658
 Hold023,Hold,No. 2 auxiliary pump room,sampled,ER,1.858,107.98
+Hold024,Hold,No. 6 auxiliary pump room,sampled,ER,1.864,36.84
+Hold025,Hold,No. 3 auxiliary pump room,sampled,ER,1.872,89.87

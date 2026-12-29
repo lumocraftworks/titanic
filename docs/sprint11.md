@@ -52,3 +52,5 @@ The board and grating layout shows exposed construction. Canvas and heavy-weathe
 Run `node viewer/check-11.mjs` after the [rebuild](walkthrough.md). It compares 52 landing and promenade elevations with the exported shell within 8 mm, checks seven coaming footprints to 1 mm against nominal sizes, and tests the doors, overlapping decks, side clearances and trunks. These tolerances measure agreement between the files. Historical uncertainty is greater. Run `node viewer/check-routes.mjs --map` to regenerate the annotated routes.
 
 Desktop Chromium 160 reached both D landings and the library turn over the LAN. Chromium touch emulation reached the forward landing with the thumbstick. The desktop test also confirmed that returning to whole-ship view releases the local sections and that revisiting the bow loads its detail again. These runs used SwiftShader on the Mini. Physical phone performance remains untested.
+
+[Study 580](sprint580.md) revises the No. 1 hatch cover and the four lights above the cargo grating.

@@ -39165,7 +39165,7 @@
     35.9856,
     38.6356,
     -10.8603,
-    2.044
+    0.285
    ],
    "aftBox": [
     35.9856,
@@ -39254,7 +39254,8 @@
     "X296",
     "X297",
     "X1515",
-    "X1516"
+    "X1516",
+    "X1866"
    ],
    "grade": "plan envelope",
    "group": "D038",
@@ -39597,7 +39598,7 @@
     88.1064,
     90.7564,
     -13.8449,
-    2.044
+    -0.585
    ],
    "aftBox": [
     88.1064,
@@ -39686,7 +39687,8 @@
     "X305",
     "X306",
     "X1521",
-    "X1522"
+    "X1522",
+    "X1868"
    ],
    "grade": "plan envelope",
    "group": "D038",
@@ -40072,7 +40074,8 @@
     "X196",
     "X313",
     "X1249",
-    "X1527"
+    "X1527",
+    "X1867"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -68024,6 +68027,78 @@
     "X1865"
    ],
    "grade": "Plate V and VI · duplex pump room under coal · fitted boundaries"
+  },
+  {
+   "id": "Hold024",
+   "deck": "Hold",
+   "name": "No. 6 auxiliary pump room",
+   "kind": "M",
+   "box": [
+    35.9856,
+    38.6356,
+    0.285,
+    2.044
+   ],
+   "strip": [
+    [
+     35.9856,
+     0.285,
+     2.044,
+     -22.5
+    ],
+    [
+     37.3106,
+     0.285,
+     2.044,
+     -22.5
+    ],
+    [
+     38.6356,
+     0.285,
+     2.044,
+     -22.5
+    ]
+   ],
+   "access": [
+    "X1866"
+   ],
+   "grade": "Wilding 20468 and Plate V · after pump in No. 6 · limits and equipment fitted"
+  },
+  {
+   "id": "Hold025",
+   "deck": "Hold",
+   "name": "No. 3 auxiliary pump room",
+   "kind": "M",
+   "box": [
+    88.1064,
+    90.7564,
+    -0.585,
+    2.044
+   ],
+   "strip": [
+    [
+     88.1064,
+     -0.585,
+     2.044,
+     -22.5
+    ],
+    [
+     89.4314,
+     -0.585,
+     2.044,
+     -22.5
+    ],
+    [
+     90.7564,
+     -0.585,
+     2.044,
+     -22.5
+    ]
+   ],
+   "access": [
+    "X1868"
+   ],
+   "grade": "Plate V · No. 3 pump room below coal · second machine position unresolved"
   }
  ],
  "links": [
@@ -93031,19 +93106,19 @@
    "points": [
     [
      "Hold",
-     122,
+     126.3,
      -1.365,
      "ER"
     ],
     [
      "Hold",
-     125.78,
+     128.8,
      -1.365,
      "EP"
     ]
    ],
-   "width": 1.14,
-   "grade": "model · inspection route inferred",
+   "width": 1.0,
+   "grade": "1911 Plate VII · inclined flight projected · transverse fit and detail inferred",
    "spaces": [
     "Hold017"
    ]
@@ -104808,6 +104883,68 @@
     ]
    ],
    "grade": "Plate V · passage swing at J · width and hinge fitted"
+  },
+  {
+   "id": "X1866",
+   "name": "Hold · No. 6 auxiliary pump room",
+   "kind": "door",
+   "width": 0.765,
+   "spaces": [
+    "Hold006",
+    "Hold024"
+   ],
+   "points": [
+    [
+     "Hold",
+     36.84000015258789,
+     2.003999948501587,
+     "ER"
+    ]
+   ],
+   "grade": "Plate V · swing beside E passage · width and hinge fitted"
+  },
+  {
+   "id": "X1867",
+   "name": "Engine gallery aft",
+   "kind": "flight",
+   "width": 1.0,
+   "spaces": [
+    "Hold017"
+   ],
+   "points": [
+    [
+     "Hold",
+     131.4,
+     1.365,
+     "ER"
+    ],
+    [
+     "Hold",
+     133.9,
+     1.365,
+     "EP"
+    ]
+   ],
+   "grade": "1911 Plate VII · inclined flight projected · transverse fit and detail inferred"
+  },
+  {
+   "id": "X1868",
+   "name": "Hold · No. 3 auxiliary pump room",
+   "kind": "door",
+   "width": 0.765,
+   "spaces": [
+    "Hold012",
+    "Hold025"
+   ],
+   "points": [
+    [
+     "Hold",
+     89.87000274658203,
+     2.003999948501587,
+     "ER"
+    ]
+   ],
+   "grade": "Plate V · passage swing at H · width and hinge fitted"
   }
  ]
 }

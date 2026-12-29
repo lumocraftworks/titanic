@@ -65,8 +65,8 @@ E,port,-14.550,-6.922,-5.874,0.212,0.213,0.250,shell.Lights.glass,surface,5,,
 F,port,-14.550,-6.502,-8.684,0.187,0.187,0.220,shell.Lights.glass,surface,5,,
 G,port,-14.550,-6.097,-11.164,0.187,0.187,0.220,shell.Lights.glass,surface,5,,
 D,port,-14.550,-9.739,-3.344,0.255,0.255,0.300,shell.Lights.glass,surface,5,,
-B,port,-14.530,-1.320,1.522,0.350,0.007,,bow.Hatch1.glass,component,,foredeck,deck light
-B,starboard,-14.530,1.320,1.522,0.350,0.007,,bow.Hatch1.glass,component,,foredeck,deck light
+B,port,-12.380,-1.600,1.718,0.300,0.104,,shell.Hatch1.glass,component,,foredeck,deck light
+B,starboard,-12.380,1.600,1.718,0.300,0.104,,shell.Hatch1.glass,component,,foredeck,deck light
 G,starboard,-14.500,6.107,-11.166,0.195,0.196,0.230,shell.Lights.glass,surface,5,,
 F,starboard,-14.500,6.514,-8.686,0.195,0.195,0.230,shell.Lights.glass,surface,5,,
 E,starboard,-14.500,6.935,-5.876,0.212,0.213,0.250,shell.Lights.glass,surface,5,,
@@ -75,8 +75,8 @@ F,starboard,-13.850,6.671,-8.713,0.196,0.195,0.230,shell.Lights.glass,surface,5,
 C,starboard,-13.850,10.174,-0.083,0.255,0.255,0.300,shell.Lights.glass,surface,5,,
 F,port,-13.150,-6.807,-9.042,0.306,0.306,0.360,shell.Lights.glass,surface,5,,
 F,starboard,-13.100,6.818,-9.044,0.297,0.298,0.350,shell.Lights.glass,surface,5,,
-B,port,-12.710,-1.320,1.522,0.350,0.007,,bow.Hatch1.glass,component,,foredeck,deck light
-B,starboard,-12.710,1.320,1.522,0.350,0.007,,bow.Hatch1.glass,component,,foredeck,deck light
+B,port,-12.380,-0.710,1.942,0.300,0.046,,shell.Hatch1.glass,component,,foredeck,deck light
+B,starboard,-12.380,0.710,1.942,0.300,0.046,,shell.Hatch1.glass,component,,foredeck,deck light
 C,port,-12.350,-10.468,-0.174,0.255,0.255,0.300,shell.Lights.glass,surface,5,,
 D,port,-12.350,-10.161,-3.454,0.255,0.255,0.300,shell.Lights.glass,surface,5,,
 E,port,-12.350,-7.483,-5.974,0.213,0.213,0.250,shell.Lights.glass,surface,5,,

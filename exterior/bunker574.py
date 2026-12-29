@@ -17,9 +17,9 @@ def forward(nav,part,b,lane,half,number):
         wall(1.07,1.14,5.39,7.18)
         wall(-.035,1.14,7.18,7.25)
         wall(-.035,.035,7.25,half)
-        if hand<0 and number==2:
+        if hand<0 and number in (2,3,6):
             import pump578
-            pump578.walls(nav,part,c,b,half,lane)
+            pump578.walls(nav,part,c,b,half,lane,number)
             continue
         panel(c-.035,b-.07,*sorted([lane+hand*.75,lane+hand*.83]))
         # Closed bank, including the narrow part behind the ejector.

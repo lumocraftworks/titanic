@@ -85,8 +85,8 @@ for(const [n,k,a,b,,,f,r,,w] of nav.cargo37.slice(0,2)){
      }
    }
  }
- assert.deepEqual([total,feet,...counts],n===1?[120,120,33,87,65]:[184,142,122,122,122])
+ assert.deepEqual([total,feet,...counts],n===1?[120,120,33,26,65]:[184,142,122,122,122])
  console.log({hatch:n,total,feet,counts,axes:axes.size,weather,mid})
 }
-assert.equal(trials,551)
+assert.equal(trials,490)
 console.log(trials,'endpoint pairs blocked at the lower cargo cover')
