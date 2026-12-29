@@ -57,10 +57,10 @@
     "id": "Orlop007",
     "name": "Mail sorting and handling",
     "deck": "Orlop",
-    "survey": "No walking area",
-    "pending": true,
-    "next": "Locate protected transfer openings and distinguish them from personnel routes",
-    "visit": null
+    "survey": "Main route group",
+    "pending": false,
+    "next": "Confirm the hand of the mail stair and the boundary beside the specie room",
+    "visit": "MAIL518"
   },
   {
     "id": "Orlop008",
@@ -201,10 +201,10 @@
     "id": "Orlop024",
     "name": "Cold stores and refrigerating machinery",
     "deck": "Orlop",
-    "survey": "Separate route sample",
-    "pending": true,
+    "survey": "Main route group",
+    "pending": false,
     "next": "Check the starboard No. 4 trunk at N and resolve cold store access X201",
-    "visit": "COVER4S"
+    "visit": "CROSS519"
   },
   {
     "id": "Orlop025",

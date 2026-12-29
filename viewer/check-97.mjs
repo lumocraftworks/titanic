@@ -47,7 +47,7 @@ try{
    assert(path,id+' missing '+JSON.stringify(paths))
    const [[X,S]]=path
    const stops=[]
-   for(const leaf of [door,...doors.leaves.filter(o=>o.level===k&&(o.gate508||o.label.endsWith('Service division')||o.label===door.via192||(door.registered174&&o.label==='G Deck · Sea post office')))]){
+   for(const leaf of [door,...doors.leaves.filter(o=>o.level===k&&(o.gate512||o.gate508||o.label.endsWith('Service division')||o.label===door.via192||(door.registered174&&o.label==='G Deck · Sea post office')))]){
      const index=crossing(path,leaf)
      if(index<=0)continue
      const [u,v]=path[index-1],[U,V]=path[index]
@@ -109,7 +109,7 @@ try{
      }
      if(stops[i]){
        const {dir,leaf}=stops[i]
-       instructions.push('face '+bearing(dir.x,dir.z)+' and open '+(leaf.gate508?'J bulkhead':leaf===door?'room':door.via192?leaf.label.split(' · ').at(-1).toLowerCase():door.registered174?'post office':'service')+' door')
+       instructions.push('face '+bearing(dir.x,dir.z)+' and open '+(leaf.gate512?'L bulkhead':leaf.gate508?'J bulkhead':leaf===door?'room':door.via192?leaf.label.split(' · ').at(-1).toLowerCase():door.registered174?'post office':'service')+' door')
      }
    }
    assert(Number.isFinite(heading))

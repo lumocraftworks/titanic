@@ -52,11 +52,20 @@ useDoorCollision(sys.blocks)
 for(const {id,top} of escapes){
  if(top.level!=='E')continue
  for(const speed of [1,3,6]){
+   // Start each tour with L shut. As in main.js the guide must wait for
+   // the slide, without opening the door in the opposite passage.
+   const gates=sys.leaves.filter(d=>d.gate512)
+   for(const d of gates)sys.set(d,false)
+   sys.advance(1)
    const path=workingPassage(top),pos={...top}
    for(let frame=0;path.length&&frame<10000;frame++){
-     const result=stepRoute(pos,path,frame%2?.1:.016,speed)
+     const dt=frame%2?.1:.016
+     const result=stepRoute(pos,path,dt,speed,sys)
+     sys.advance(dt)
      assert(!result.blocked,JSON.stringify({id,pos,speed,next:path[0]}))
    }
+   assert.equal(path.length,0,id)
+   assert.deepEqual(gates.filter(d=>d.progress===1).map(d=>d.gate512),-top.y>148.1?['X167']:[],id)
    assert.equal(escapeAt(pos)?.row.id,'ESCAPESTAIR')
  }
 }

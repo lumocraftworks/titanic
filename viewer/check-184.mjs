@@ -22,6 +22,10 @@ assert(clear(5.99,-142.50,'E'))
 const gates=sys.leaves.filter(d=>d.level==='E'&&d.s>141.24&&d.s<146.76&&Math.abs(d.x-7.64)<.001)
 assert.equal(gates.length,2)
 let trips=0
+// Verify the cabin approaches with the intervening L sliding door open.
+const bulkheadL=sys.leaves.find(d=>d.gate512==='X168')
+assert(bulkheadL&&sys.set(bulkheadL,true))
+sys.advance(1)
 useDoorCollision(sys.blocks)
 try{
  for(const [i,column,old] of [[4,440,142.52],[5,182,145.47]]){

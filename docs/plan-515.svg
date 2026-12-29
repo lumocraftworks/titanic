@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 272" role="img" aria-labelledby="title desc">
+<title id="title">The closest pair of shared table parts</title>
+<desc id="desc">The best of 127 combinations still adds 104 bytes to a first visit across all three files.</desc>
+<rect width="740" height="272" rx="10" fill="#faf6eb"/>
+<g fill="#163a46" font-family="system-ui,sans-serif" font-size="18">
+<text x="28" y="39" font-size="23" font-weight="600">Dining tables · first visit</text>
+<text x="28" y="82">Common file</text><text x="28" y="147">Recoverable</text>
+<path fill="#204755" d="M172 55h518v42H172z"/>
+<path fill="#176958" d="M172 120h155v42H172z"/>
+<path fill="#376582" d="M327 120h316v42H327z"/>
+<g fill="white"><text x="192" y="83">1,151 bytes</text><text x="192" y="148">Aft 345</text><text x="350" y="148">Bridge 702</text></g>
+<path d="M643 112v70h47v-76" stroke="#9a4729" stroke-width="2" fill="none"/>
+<text x="691" y="210" text-anchor="end" fill="#883b21">104 bytes extra</text>
+<text x="28" y="245">Amidships keeps its local parts. All figures include compression.</text>
+</g></svg>

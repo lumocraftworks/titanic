@@ -1,4 +1,4 @@
-// B016, both hands. Check the streamed geometry against its frame, the deck
+// 510 and 514. Both hands of the forward and aft boarding pairs. Check the streamed geometry against its frame, the deck
 // and fixed trim, including the skirting that crossed the former opening.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -11,8 +11,8 @@ import {hinge,beyond,measure} from './fixture-audit.mjs'
 import {assets} from './sections.js'
 
 const sys=doorSystem(nav.leaves,[...nav.accommodation,...nav.suiteRooms],nav.obstacles),group=new Group()
-const list=sys.leaves.filter(d=>d.family==='LobbyLeaf')
-assert.equal(list.length,4)
+const list=sys.leaves.filter(d=>['LobbyLeaf','GrandLobby'].includes(d.family))
+for(const family of ['LobbyLeaf','GrandLobby'])assert.equal(list.filter(d=>d.family===family).length,4)
 const fixed=[],names=new Set()
 for(const pack of assets){
  const b=readFileSync('dist/form/'+pack+'.glb')
@@ -23,14 +23,14 @@ for(const pack of assets){
    const name=o.userData.name??'',g=o.geometry.clone().applyMatrix4(o.matrixWorld)
    g.computeBoundingBox()
    const {min,max}=g.boundingBox
-   if(min.z>62.90||max.z<60.82||min.y>.65||max.y< -1.68||min.x>9.15||max.x< -9.15)return
+   if(min.z>62.90||max.z<55.58||min.y>.90||max.y< -1.68||min.x>9.15||max.x< -9.15)return
    if(sys.bind(group,name,g,o.material))return
    const v=(g.index?g.toNonIndexed():g).attributes.position.array
    for(let i=0;i<v.length;i+=9){
      const x=Math.min(v[i],v[i+3],v[i+6]),X=Math.max(v[i],v[i+3],v[i+6])
      if(x>9.15||X< -9.15||x> -7.80&&X<7.80)continue
-     if(Math.min(v[i+2],v[i+5],v[i+8])>62.90||Math.max(v[i+2],v[i+5],v[i+8])<60.82)continue
-     if(Math.min(v[i+1],v[i+4],v[i+7])>.65||Math.max(v[i+1],v[i+4],v[i+7])< -1.68)continue
+     if(Math.min(v[i+2],v[i+5],v[i+8])>62.90||Math.max(v[i+2],v[i+5],v[i+8])<55.58)continue
+     if(Math.min(v[i+1],v[i+4],v[i+7])>.90||Math.max(v[i+1],v[i+4],v[i+7])< -1.68)continue
      names.add(name)
      fixed.push(...v.subarray(i,i+9))
    }
@@ -42,13 +42,17 @@ function mesh(v){
  g.boundsTree=new MeshBVH(g,{indirect:true})
  return g
 }
-for(const owner of ['shell.deck','shell.chalk','bridge.FixedJamb.LobbyLeaf.chalk','bridge.FixedJamb.LobbyLeaf.iron','bridge.Returns.B.port','bridge.Returns.B.chalk'])
+for(const owner of ['shell.deck','shell.chalk','bridge.FixedJamb.LobbyLeaf.chalk','bridge.FixedJamb.LobbyLeaf.iron',
+                    'bridge.FixedJamb.GrandLobby.chalk','bridge.FixedJamb.GrandLobby.iron','bridge.Entrance.B.deck','bridge.Entrance.B.buff','bridge.Returns.B.port','bridge.Returns.B.chalk'])
  assert(names.has(owner),owner)
+assert(!names.has('bridge.Entrance.B.iron'))
 const structure=mesh(fixed)
 let poses=0
 for(const d of list){
  const side=Math.sign(d.x)
- assert(d.turn===side*d.us&&d.roundLight&&d.w===.82)
+ const fore=d.family==='GrandLobby'
+ assert(d.turn===side*d.us&&d.roundLight&&Math.abs(d.w-(fore?.777:.82))<1e-7)
+ assert.equal(d.h,2.065)
  assert(Math.abs(d.hx-side*8.125)<.00001)
  const v=[]
  for(const {ranges,original} of group.userData.doors)for(const r of ranges)
@@ -68,7 +72,7 @@ for(const d of list){
  }
  assert.deepEqual([...pins].sort((a,b)=>a-b),[280,385,1040,1145,1805,1910])
  assert.equal(bevel.size,4)
- d.reserve=Math.abs(61.86-d.hs)-projection
+ d.reserve=Math.abs((fore?56.67:61.86)-d.hs)-projection
  assert(d.reserve>.00195,d.reserve)
  // The fixed triangle search covers the extrema of the panel arc.
  assert(radius<.84)
@@ -84,16 +88,20 @@ for(const d of list){
 // corner was 67.5 mm from this axis. Reproduce the crossing at 2.5°.
 const priorGap=t=>2*(.874-.872*Math.cos(t*Math.PI/180)-.0675*Math.sin(t*Math.PI/180))
 assert(priorGap(2)>0&&priorGap(2.5)<0)
-console.log('510 · leaf and frame sweeps',{poses,leastHalfGap:Math.min(...list.map(d=>d.reserve))})
+assert.equal(poses,1448)
+console.log('510 and 514 · leaf and frame sweeps',{poses,leastHalfGap:Math.min(...list.map(d=>d.reserve))})
 
-const [,X,Y,yaw,,K]=views[shortcuts.indexOf('BOARD510')]
-assert(X===-9.26&&Y===-61.86&&K==='B')
+const K='B'
 let trips=0
 useDoorCollision(sys.blocks)
 try{
- for(const h of [p.standing,p.seated]){
-   const pick=sys.target({x:X,z:-Y,y:floor(X,Y,K)+h},{x:Math.sin(yaw),z:-Math.cos(yaw)},K)
-   assert(list.includes(pick)&&pick.x<0)
+ for(const [id,s,family] of [['BOARD510',61.86,'LobbyLeaf'],['BOARD514',56.67,'GrandLobby']]){
+   const [,X,Y,yaw,,level]=views[shortcuts.indexOf(id)]
+   assert(X===-9.26&&Y===-s&&level===K)
+   for(const h of [p.standing,p.seated]){
+     const pick=sys.target({x:X,z:-Y,y:floor(X,Y,K)+h},{x:Math.sin(yaw),z:-Math.cos(yaw)},K)
+     assert(list.includes(pick)&&pick.family===family&&pick.x<0)
+   }
  }
  for(const side of [-1,1])for(const family of ['LobbyLeaf','GrandLobby']){
    const pair=sys.leaves.filter(d=>d.family===family&&Math.sign(d.x)===side)
@@ -119,4 +127,4 @@ try{
  }
 }finally{useDoorCollision(null)}
 assert.equal(trips,72)
-console.log('510 · forward and aft lobby pairs',{trips})
+console.log('510 and 514 · forward and aft lobby pairs',{trips})

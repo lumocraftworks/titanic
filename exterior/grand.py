@@ -200,8 +200,10 @@ def halls(q,routes,area,solid,box,face):
                         else:side_panel(side_start,centre-half)
                         head=2.12 if level=='B' and fore else 2.17
                         box('shell','chalk',x,centre,z+head,.135,2*half,h-head)
-                        for k in [-1,1]:
-                            box('shell','deck',x,centre+k*(half-.017),z,.203,.085,2.17)
+                        # 514. The B forward jambs come from the fitted lobby frames.
+                        if not (level=='B' and fore):
+                            for k in [-1,1]:
+                                box('shell','deck',x,centre+k*(half-.017),z,.203,.085,2.17)
                         side_start=centre+half
                     side_panel(side_start,limit)
                 # Return the side walls across both blocked boundaries. At the

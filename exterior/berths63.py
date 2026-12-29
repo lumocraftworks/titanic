@@ -93,6 +93,13 @@ def fit(w,a,b,l,r,name,door=0,reverse=False):
         if w.k=='g' and name=='Third-class room by court':
             from court131 import mount
             mount(w,t)
+        if w.k=='N' and name=='After third-class room':
+            # 513. Both stands are 160 mm from their partition axes.
+            # Follow the actual axis of each stand, including the aft wall.
+            from third104 import hardware
+            back=(b-t.origin.y if dx else r-t.origin.x)-.037
+            assert abs(back-.123)<.001
+            hardware(Parts(w.batches,'WashMount129',zone(s),t.origin,(dx,ds)),back)
         if w.k=='h' and name=='After third-class room':
             from third104 import fit as mount
             mount(w.nav,w.batches,w.deck,w.k,t.origin.x,s,'WashMount129')
@@ -163,7 +170,13 @@ def fit(w,a,b,l,r,name,door=0,reverse=False):
                   141.05:143.59,152.78:154.54,157.3:159.14}
             station=WASH.get(round(a,4),s)
             assert a+.684+.33<station<b-.684-.33
-        basin(outer-hand*.31,station,0,-w.hand*hand)
+        if w.k=='N' and name=='After third-class room' and abs(a-196.615)<.001:
+            # 513. The rail cannot clear 1925 between the two end stacks.
+            # Turn the same stand forward on the aft partition.
+            assert w.hand==1 and abs(b-198.94)<.001 and outer-2.075>5.80+.33
+            basin(5.80,b-.31,1,0)
+        else:
+            basin(outer-hand*.31,station,0,-w.hand*hand)
         if r-l>3.9 and not reverse:
             # Leave the surveyed forward detour through bay 152 unobstructed.
             aft_seat=w.k=='E' and second and abs(a-122.63)<.001

@@ -292,6 +292,8 @@ def build(q,nav,box,batches,deck,face):
     engineAccess(ctx)
     from cargo37 import build as cargo
     cargo(ctx)
+    from mail518 import build as mail_hold
+    mail_hold(ctx)
     from casing50 import fit as casing_fit
     casing_fit(ctx)
     from service52 import fit
@@ -466,7 +468,8 @@ def forward(ctx):
         w.piece(14.02,17.88,5.41,6.59,w.head,.04)
     w=Wing(ctx,'g',1,2.21)
     # Lower landing and passage between the court lining and sorting spaces.
-    w.slab(11.58,22.04,3.18,5.41)
+    from mail518 import post_office
+    post_office(w)
     w.side(3.18,11.58,22.04)
     w.end(11.58,3.18,3.45);w.end(11.58,4.37,5.41)
     w.opening(11.58,3.91,False,-1,'G Deck · Baggage service',.92)

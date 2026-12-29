@@ -47,6 +47,10 @@ const doors=doorSystem(nav.leaves,[],nav.obstacles)
 const leaves=doors.leaves.filter(d=>d.family==='LowerLeaf'&&d.level==='E'&&
   Math.abs(d.x+9.8354)<.001&&d.s>129&&d.s<151).sort((a,b)=>a.s-b.s)
 assert.deepEqual(leaves.map(d=>+d.s.toFixed(3)),[132.49,143.395,148.895])
+// Verify the cabin approaches with the intervening L sliding door open.
+const bulkheadL=doors.leaves.find(d=>d.gate512==='X167')
+assert(bulkheadL&&doors.set(bulkheadL,true))
+doors.advance(1)
 useDoorCollision(doors.blocks)
 try{
  for(const speed of [1,3,6]){

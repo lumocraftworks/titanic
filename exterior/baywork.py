@@ -48,13 +48,15 @@ def repeat(q,batches,deck,curve):
                     d.rod('iron',(a,z-.021,t),(a,z+.021,t),.014,True,6)
         def casing(level,x,s,width,height):
             d=part('Entrance.'+level,s)
+            # 514. Keep the forward B uprights beyond the frame and meet the bolts.
+            breadth,depth=(.084,.20) if level=='B' else (.20,.078)
             for k in [-1,1]:
                 u=s+k*(width/2+.045)
-                d.girder('deck',pt(level,x,u,0),pt(level,x,u,height+.086),.20,.078,True)
+                d.girder('deck',pt(level,x,u,0),pt(level,x,u,height+.086),breadth,depth,True)
                 for h in [.24,1.02,1.91]:
                     d.rod('buff',pt(level,x+.10,u,h),pt(level,x+.123,u,h),.017,True)
             rail(d,level,x,s-width/2-.108,s+width/2+.108,height+.05,.218,.086,'deck')
-            rail(d,level,x,s-width/2,s+width/2,.014,.21,.026,'iron')
+            if level!='B':rail(d,level,x,s-width/2,s+width/2,.014,.21,.026,'iron')
         # A. Use the opening register, including the wide break between groups.
         # Only join the existing sash stations. No safety wires through glass.
         windows=screen_stations()

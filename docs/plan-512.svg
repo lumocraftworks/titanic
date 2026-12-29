@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 670" role="img" aria-labelledby="title desc">
+<title id="title">Bulkhead L at E Deck</title>
+<desc id="desc">Two straight passages cross bulkhead L. The wider port sliding plate parks to the right and the starboard plate parks to the left, both toward the middle of the ship. Purple lines show secondary centres inboard of the modelled lanes.</desc>
+<defs>
+ <marker id="arrow" orient="auto" markerWidth="6" markerHeight="6" refX="5" refY="3"><path fill="#007469" d="M0 0L6 3 0 6Z"/></marker>
+</defs>
+<rect width="1080" height="670" fill="#faf8ef"/>
+<g font-family="system-ui,sans-serif" font-size="17" fill="#163c4c">
+ <text x="48" y="46" letter-spacing="3" font-size="15">512    /    E DECK    •    ENGINE ROOM CASING</text>
+ <text x="48" y="99" font-family="Georgia,serif" font-size="38">Two passages through bulkhead L</text>
+ <path d="M48 128H1032" stroke="#bdc3bc"/>
+ <g font-weight="600"><text x="52" y="171">Port  /  Working passage</text><text x="666" y="171">Starboard  /  Passenger alley</text></g>
+ <text x="540" y="172" text-anchor="middle">↑ Forward</text>
+ <!-- 100 px per metre. The centre strip of casing is omitted. -->
+ <g fill="#e9e6d8">
+  <path d="M48 195H107V438H48ZM366.08 195H489V438H366.08Z"/>
+  <path d="M592 195H737V438H592ZM871 195H1032V438H871Z"/>
+ </g>
+ <g stroke="#1e4050" fill="none" stroke-width="4">
+  <path d="M107 195V438M366.08 195V294M366.08 311V438M737 195V294M737 311V438M871 195V438"/>
+  <path d="M524 195l-8 10 8 10v203l-8 10 8 10M556 195l-8 10 8 10v203l-8 10 8 10" stroke-width="2"/>
+  <path d="M107 315H167.96M305.12 315H366.08M737 315H758.28M849.72 315H871" stroke-width="10"/>
+ </g>
+ <g fill="none">
+  <path d="M298.06 199V429M750.24 199V429" stroke="#835792" stroke-width="3" stroke-dasharray="6 6"/>
+  <path d="M236.54 199V423M804 199V423" stroke="#007469" stroke-width="3" stroke-dasharray="12 6" marker-end="url(#arrow)"/>
+  <path d="M164.36 303.5H308.72M754.68 303.5H853.32" stroke="#b04e23" stroke-width="2" stroke-dasharray="6 4"/>
+  <path d="M314.72 303.5H459.08M650.04 303.5H748.68" stroke="#b04e23" stroke-width="7"/>
+  <path d="M264 276H372" stroke="#007469" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M784 276H680" stroke="#007469" stroke-width="2.5" marker-end="url(#arrow)"/>
+ </g>
+ <text x="215" y="367" text-anchor="end">1.372 m</text><text x="804" y="367" text-anchor="middle" stroke="#faf8ef" stroke-width="5" paint-order="stroke">0.914 m</text>
+ <text x="428" y="349" text-anchor="middle">Pocket</text><text x="656" y="349" text-anchor="middle">Pocket</text>
+ <text x="52" y="473">Model centre 8.540 m to port</text>
+ <text x="52" y="502" fill="#835792">Published estimate 7.925 m</text>
+ <text x="614" y="473">Model centre 8.310 m to starboard</text>
+ <text x="614" y="502" fill="#835792">Published estimate 7.772 m</text>
+ <path d="M48 534H1032" stroke="#bdc3bc"/>
+ <path d="M52 568H108" stroke="#b04e23" stroke-width="7"/><text x="125" y="574">Open plate</text>
+ <path d="M288 568H344" stroke="#b04e23" stroke-width="2" stroke-dasharray="6 4"/><text x="359" y="574">Closed position</text>
+ <path d="M584 568H640" stroke="#007469" stroke-width="3" stroke-dasharray="12 6"/><text x="656" y="574">Walking line</text>
+ <text x="52" y="626">Plan detail at one scale. The middle of the casing is omitted. Parking directions are fitted.</text>
+</g></svg>

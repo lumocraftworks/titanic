@@ -3,7 +3,7 @@ import * as T from 'three'
 // Keep transforms independent of the lifetime of individual GLB sections.
 // Coordinates in the exported model are starboard, elevation, station aft.
 export function doorSystem(schedule,spaces=[],obstacles=[]){
- const partitions=obstacles.filter(([level,a,b,l,r])=>(level==='C'||level==='B'||level==='T'||level==='Bath'||level==='Racquet'||level==='V'||level==='U'||level==='d'||level==='j')&&Math.min(b-a,r-l)<.16)
+ const partitions=obstacles.filter(([level,a,b,l,r])=>(level==='C'||level==='B'||level==='T'||level==='Bath'||level==='Racquet'||level==='V'||level==='U'||level==='d'||level==='j'||level==='AftStore')&&Math.min(b-a,r-l)<.16)
  function behindWall(level,eye,dx,ds){
    for(const [deck,a,b,l,r] of partitions){
      if(deck!==level)continue
@@ -211,7 +211,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
  function prepare(pos,dx,dy){
    const length=Math.hypot(dx,dy)
    for(const d of rooms[pos.level]??[]){
-     if((!d.gate55&&d.study!==401&&d.gate488!=='X147'&&d.gate500!=='X175'&&d.gate504!=='X170'&&!d.gate508)||d.progress===1)continue
+     if((!d.gate55&&d.study!==401&&d.gate488!=='X147'&&d.gate500!=='X175'&&d.gate504!=='X170'&&!d.gate508&&!d.gate512&&!d.gate519)||d.progress===1)continue
      const a=d.hx-pos.x,b=d.hs+pos.y
      const den=dx*d.us+dy*d.ux
      if(Math.abs(den)<1e-8)continue

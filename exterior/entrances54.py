@@ -14,7 +14,7 @@ def fit(batches,deck):
     def leaf(k,x,s,centre,name,width,mirror,turn,label):
         hand=1 if x>0 else -1
         part=Parts(batches,name,zone(s),(x,s,deck(x,centre,'e' if k=='E' else k)),(0,hand))
-        paired_door(part,width,2.081 if k=='B' else 2.06,mirror,light=k=='B')
+        paired_door(part,width,2.065 if k=='B' else 2.06,mirror,light=k=='B')
         leaves[-1].update(kind='public',level=k,label=label,turn=turn,entrance54=centre)
     for hand in [-1,1]:
         for (s,r),x,end in [(FORWARD,8.6,'Forward'),(AFTER,9.05,'After')]:

@@ -64,15 +64,17 @@ def port_d(w,c):
     w.nav['obstacles'].append(['f',c+.046,c+.30,*w.bounds(right,right+WIDTH+RUNOUT+.08)])
     lateral(w.batches,w.deck,c,-D_CENTRE,'f','bridge','D bulkhead',333,'X149')
 
-def lateral(batches,deck,c,x,level,region,label,study,gate,face=1):
+def lateral(batches,deck,c,x,level,region,label,study,gate,face=1,opening_width=None):
     from doors29 import record,leaves
     narrow=study==327
     low=study==488
-    covered=study in (327,333,488,500,504,508)
+    covered=study in (327,333,488,500,504,508,512)
     width,height=(OUTER_WIDTH,OUTER_HEIGHT) if narrow else (WIDTH,HEIGHT)
+    if opening_width is not None:width=opening_width
     travel=width+RUNOUT
     if low:height=C_HEIGHT
     sign=1 if x>0 or low or study==500 else -1
+    if study==512:sign=-sign
     z=deck(x,c,level)
     # The viewer subtracts travel along the local x-axis. At C and N,
     # park inboard to clear both port cabin banks. Use the forward face
@@ -87,17 +89,20 @@ def lateral(batches,deck,c,x,level,region,label,study,gate,face=1):
     outer=width+.072
     d.box('iron',0,0,.019,outer,.044,height+(.012 if covered else -.006))
     # Plate ribs and the moving racks follow the door.
-    for j in range(-2,3):d.box('iron',j*(.171 if narrow else .209),side*.037,.173,.027,.034,height-.3462,True)
+    wide=width>WIDTH
+    ribs=3 if wide else 2
+    teeth=19 if wide else 11 if narrow else 13
+    for j in range(-ribs,ribs+1):d.box('iron',j*(.171 if narrow else .209),side*.037,.173,.027,.034,height-.3462,True)
     for h in [.115,height-.1162]:
         d.box('iron',0,side*.046,h-.024,outer,.049,.048,True)
-        for j in (range(-11,12) if narrow else range(-13,14)):d.box('iron',j*.036,side*.077,h-.016,.017,.017,.032,True)
+        for j in range(-teeth,teeth+1):d.box('iron',j*.036,side*.077,h-.016,.017,.017,.032,True)
     for u in [-(half-.1072),half-.1072]:
         d.rod('iron',(u,side*.026,.069),(u,side*.06,.069),.047,True,12)
         d.rod('buff',(u,side*.06,.069),(u,side*.07,.069),.016,True)
     f=Parts(batches,'SaloonGuide',region,(x,c,z),(-sign,0))
     if covered:
         f.box('iron',0,0,height+SILL,width,.15,.064)
-        depth=.032 if study in (333,488,500,504,508) else .014
+        depth=.032 if study in (333,488,500,504,508,512) else .014
         f.box('iron',-travel/2,side*OFFSET,-depth,outer+travel+.082,.12,SILL-COVER+depth)
         f.box('iron',-travel/2,side*OFFSET,SILL-COVER,outer+travel+.082,.12,COVER)
     else:f.box('iron',-travel/2,side*OFFSET,.004,outer+travel+.082,.12,.014)
@@ -109,14 +114,14 @@ def lateral(batches,deck,c,x,level,region,label,study,gate,face=1):
             bolt=.13+j*(.197 if narrow else .169 if low else .216)
             f.rod('buff',(u,-side*.074,bolt),(u,-side*.085,bolt),.013,True,6)
     U=-half-.048;V=side*.244
-    f.rod('iron',(U,V,.058),(U,V,2.14 if low else 2.19 if study==333 else 2.32 if study in (500,504) else 2.412),.017,True)
+    f.rod('iron',(U,V,.058),(U,V,2.14 if low else 2.19 if study==333 else 2.32 if study in (500,504,512) else 2.412),.017,True)
     for h in [.115,height-.1162]:
         f.rod('buff',(U,V,h-.032),(U,V,h+.032),.049,True,12)
     f.rod('buff',(U,V,.245),(U,V,.292),.033,True,6)
-    for h in ([2.05] if low else [2.10] if study in (333,500,504,508) else [2.10,2.31]):
+    for h in ([2.05] if low else [2.10] if study in (333,500,504,508,512) else [2.10,2.31]):
         f.box('iron',U-.115,side*.16,h,.04,.24,.043,True)
         f.box('iron',U-.055,V,h,.18,.055,.043,True)
-    a=half+(.045 if study in (500,504) else .061 if study in (333,488) else .094)
+    a=half+(.045 if study in (500,504,512) else .061 if study in (333,488) else .094)
     f.rod('iron',(a,-side*.092,.68),(a,-side*.092,1.11),.013,True)
     for j in [-1,1]:
         f.pipe('iron',[(a,-side*.092,1.11),(a+j*.04,-side*.092,1.14),(a+j*.04,-side*.092,1.19)],.012,True)

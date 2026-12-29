@@ -1,7 +1,7 @@
 """Partial cargo inspection spaces. Fitted ribs follow the control waterlines.
 Stations and elevations use fixed ship coordinates rather than promenade sheer.
 """
-import frame204, cold208, provision516
+import frame204, cold208, provision516, cross519
 from math import pi,sin,cos
 from fittings import Parts
 from skin import zone
@@ -47,7 +47,9 @@ def build(ctx):
                     wall([pt(inner,U,H),side(U,H),side(V,H),pt(inner,V,H)])
                 for h,j in zip(heights,heights[1:]):
                     wall([side(U,h),side(V,h),side(V,j),side(U,j)])
-                if inner:
+                if no==4:
+                    cross519.inner_wall(wall,pt,hand,U,V,inner,H)
+                elif inner:
                     h=q.crew37['height'] if k=='Cargo' else 0
                     wall([pt(inner,U,h),pt(inner,V,h),pt(inner,V,H),pt(inner,U,H)])
             for S in [a,b]:
@@ -71,7 +73,9 @@ def build(ctx):
                 for j in range(1,7):t.box('iron',x,-u-(v-u)*j/7,H-.064,2*r,.029,.025,True)
             nav['lowerPaths'].append([[hand*lane,S,k] for S in [a+.54,(a+b)/2,b-.54]])
         if not inner:nav['lowerPaths'].append([[-lane,a+.54,k],[lane,a+.54,k]])
-        if no==4:provision516.build(ctx,H,lane,(a+b)/2)
+        if no==4:
+            provision516.build(ctx,H,lane,(a+b)/2)
+            cross519.build(ctx,H,lane,(a+b)/2)
         if no==5:
             # Study 165. A local inspection loop, no crossing at N or O.
             nav['lowerPaths'].append([[-lane,b-.54,k],[lane,b-.54,k]])

@@ -1759,6 +1759,11 @@ links[169].update(spaces=['F106','F059'],points=[['F',158.422,-3.6957,'l']],widt
 for code,bank,x in [('X1851','F056',-6),('X1852','F058',6)]:
     links.append(dict(id=code,kind='open edge',name='Locker passage to '+byid[bank]['name'],
                       spaces=['F106',bank],points=[['F',157.39,x,'l']],width=.85,grade=cross['grade']))
+# Study 512. Keep L's machinery door independent of these two openings.
+for number,room,width in [(167,'E013',1.3716),(168,'E019',.9144)]:
+    gate=links[number-1]
+    assert gate['id']==f'X{number}' and gate['name']=='L bulkhead' and gate['spaces']==[room]
+    gate.update(width=width,grade='Inquiry · two doors · widths secondary · E passage centres and parking inferred')
 # Study 508. Match the two service returns to the saloon seam.
 for hand,number,saloon,approach,room in [(-1,161,45,49,48),(1,162,46,51,52)]:
     def side508(a,b,l,r):
@@ -1780,6 +1785,23 @@ _,low516,high516,x516,a516,b516,w516=flight516
 links.append(dict(id='X1855',kind='flight',name='Provisions orlop',spaces=['Orlop022','G046'],
                   points=[['Orlop',a516,x516,low516],['G',b516,x516,high516]],width=w516,
                   grade='model · 1911 Plate V · descent offset and slope inferred'))
+# Keep the old seed through adjacency generation. The preliminary x=4
+# lay exactly on the specie-room division and cannot justify an entry there.
+mail518=links[181]
+assert mail518['id']=='X182' and mail518['name']=='Mail handling'
+flight518,=[row for row in nav['stairs'] if row[0]=='Mail handling']
+_,low518,high518,x518,a518,b518,w518=flight518
+mail518.update(kind='flight',spaces=['G014','Orlop007'],
+               points=[['G',b518,x518,high518],['Orlop',a518,x518,low518]],
+               width=w518,grade='Boxhall 15374–76 · Plate V comparison · hand and dimensions inferred')
+# The fitted passage skirts the dynamo within N. The second door divides
+# the same starboard reservation and does not extend through bulkhead N.
+gates519=[d for d in nav['leaves'] if d.get('gate519')]
+assert len(gates519)==2 and len(links)==1855
+for leaf,rooms519 in zip(gates519,[['Orlop022','Orlop024'],['Orlop024']]):
+    links.append(dict(id=f'X{len(links)+1}',kind='door',name=leaf['label'],spaces=rooms519,
+                      points=[['Orlop',leaf['s'],leaf['x'],'AftStore']],width=leaf['w'],
+                      grade='1911 Plate V · store crossing · fit and swings inferred'))
 for o in spaces:o['access']=[]
 for link in links:index(link)
 for o in spaces:

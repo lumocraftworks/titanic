@@ -87,7 +87,9 @@ const [,camera,sight,,,level]=views[shortcuts.indexOf('COLD321')]
 eq(camera,-4*ft)
 assert(clear(camera,sight,level))
 assert.match(guidance({x:camera,y:sight,level}),/route closed/)
-assert(!clear(camera,-177.12,level))
+// Study 519 reaches the forward face, leaving N itself closed.
+assert(clear(camera,-177.12,level))
+assert(!clear(camera,-N,level))
 assert(clear(camera,-178.54,level))
 const data=readFileSync('dist/form/stern.glb')
 const {scene}=await new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),'')

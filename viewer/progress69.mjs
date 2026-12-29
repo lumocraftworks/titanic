@@ -255,6 +255,16 @@ export function progress(rows,atlas,csv,add){
    if(press498)components.push('S498 · cupboard swing checked against furniture')
    if(outer493)components.push(['R36-258','R36-270','R36-269'].includes(id)?'S496 · purpose unresolved, kept clear':'S496–497 · registered walls and lights, berth fit estimated')
    if(press494)components.push('S494 · entrance and cupboard swept together')
+   const mail518=['G014','Orlop007'].includes(id)
+   const stores519=['Orlop022','Orlop024'].includes(id)
+   const gate512=['E013','E019'].includes(id)
+   const lights513=['E075','E083'].includes(id)||/^R36-2(88|89|90|91)$/.test(id)
+   const lobby514=['B011','B014','B015'].includes(id)
+   if(mail518)components.push('S518 · mail hold descent · stair alignment fitted')
+   if(stores519)components.push('S519 · passage forward of N · fitted store partitions and swings')
+   if(gate512)components.push('S512 · lateral doors at L · widths from secondary analysis · centres fitted')
+   if(lights513)components.push('S513 · aft starboard lights · liner and washstand positions fitted')
+   if(lobby514)components.push('S514 · forward boarding pairs · fitted rebates and stops')
    const provision516=['G046','Orlop022'].includes(id)
    if(provision516)components.push('S516 · port provisions stair · Plate V · position and slope fitted')
    const gate508=['F045','F046','F048','F049','F051','F052'].includes(id)
@@ -400,6 +410,7 @@ export function progress(rows,atlas,csv,add){
      Orlop026:'Trace the access down from G independently of the after tunnel escape'
    }[id]
    if(id==='Orlop022')flags.push('S516 · use X1855 stair to G · hatch cover remains closed')
+   else if(id==='Orlop024')flags.push('S519 · return via X1857 and X1856 to port stair X1855 · closed hatch cover')
    else if(access318)flags.push('S318 · closed hatch cover · inspection only · no crew exit fitted')
    const shelter362=id==='D006'
    if(shelter362)components.push('Aft return and two glazed side lights · ownership inferred')
@@ -501,7 +512,7 @@ export function progress(rows,atlas,csv,add){
    if(id==='Hold017')components.push('S201 · feed and hotwell wings · plate VIII · service flats inferred')
    if(['B024','B025','BSTRIPP','BSTRIPS'].includes(id))components.push('S202 · narrow divisions · use unknown')
    if(['C132','C090'].includes(id))components.push('S203 · C-7 and C-8 · three-berth trial')
-   if(['Hold003','Hold004','Orlop022','Orlop024','Orlop025','Orlop026','Lower002'].includes(id))components.push(id==='Orlop022'?'S204 · hold frames and lining':'S204 · hold frames and lining · inspection only')
+   if(['Hold003','Hold004','Orlop022','Orlop024','Orlop025','Orlop026','Lower002'].includes(id))components.push(stores519?'S204 · hold frames and lining':'S204 · hold frames and lining · inspection only')
    if(id==='Hold017')components.push('S205 · control tanks by the hotwell pumps · working levels unknown')
    if(['B93','B94','B95','B96'].includes(id))components.push('S206 · door hands and alley steps · offsets fitted')
    if(['C134','C092'].includes(id))components.push('S207 · fore passage entrance · berth arrangement comparative')
@@ -544,6 +555,11 @@ export function progress(rows,atlas,csv,add){
    if(outer493)studies.push('S493','S496','S497')
    if(press498)studies.push('S498')
    if(press494)studies.push('S494')
+   if(mail518)studies.push('S518')
+   if(stores519)studies.push('S519')
+   if(gate512)studies.push('S512')
+   if(lights513)studies.push('S513')
+   if(lobby514)studies.push('S514')
    if(provision516)studies.push('S516')
    if(gate508)studies.push('S508')
    if(light509)studies.push('S509')
@@ -703,7 +719,7 @@ export function progress(rows,atlas,csv,add){
      ['B027','B029','B067','B068','B069'].includes(id)?'Check casing and duct limits in section. No passage established':
      ['A030','A032'].includes(id)?'Resolve bath partitions, service entries and fixtures':
      ['A026','A027','A028','A029'].includes(id)?'Check jamb positions and the L recesses against the next independent section':
-     access318?access318:review239?review239[3]:a?actions[route]:flags.some(f=>/review|No interior/.test(f))?'Inspect flagged geometry and threshold':'Review ceiling, walls, access and equipment'
+     id==='Orlop007'?'Confirm the hand of the mail stair and the boundary beside the specie room':access318?access318:review239?review239[3]:a?actions[route]:flags.some(f=>/review|No interior/.test(f))?'Inspect flagged geometry and threshold':'Review ceiling, walls, access and equipment'
    assert(next,key)
    const citations=peak370?['https://catalog.archives.gov/id/5722336','https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php']:
      hatch370?['https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf']:bank||core363||id==='D104'?['https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf',...(bank?['https://www.rmg.co.uk/collections/objects/rmgc-object-20504','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php']:['https://shiphistory.org/wp-content/uploads/2022/09/love_art_006.jpg'])]:
@@ -712,11 +728,14 @@ export function progress(rows,atlas,csv,add){
    if(watch452||annex452||landing452||wash454)citations.push('https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php','https://titanicverein.ch/wp-content/uploads/2012/12/planfdeck.pdf')
    if(id==='B016')citations.push('https://catalog.archives.gov/id/5722336')
    if(light509)citations.push('https://titanic-cad-plans.website/wp-content/uploads/2025/01/Titanic2-website.pdf','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php')
-   if(provision516)citations.push('https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n320/mode/1up')
+   if(lobby514)citations.push('https://catalog.archives.gov/id/5722336')
+   if(lights513)citations.push('https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf','https://titanic-cad-plans.website/titanic-plans/')
+   if(mail518)citations.push('https://www.titanicinquiry.org/BOTInq/BOTInq13Boxhall01.php')
+   if(provision516||mail518||stores519)citations.push('https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n320/mode/1up')
    if(gate508||gate504||linen505)citations.push('https://titanicverein.ch/wp-content/uploads/2012/12/planfdeck.pdf')
    if(linen505)citations.push('https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccomo.php')
    if(id==='Boat016')citations.push('https://catalog.archives.gov/id/5722336')
-   if(gate508||gate504||gate500)citations.push('https://www.titanicinquiry.org/BOTInq/BOTReport/botRepTitanic.php','https://www.encyclopedia-titanica.org/an-analysis-of-titanics-vertical-and-lateral-watertight-doors-20167.html')
+   if(gate512||gate508||gate504||gate500)citations.push('https://www.titanicinquiry.org/BOTInq/BOTReport/botRepTitanic.php','https://www.encyclopedia-titanica.org/an-analysis-of-titanics-vertical-and-lateral-watertight-doors-20167.html')
    if(tanks501)citations.push('https://titanic-cad-plans.website/titanic-plans/','https://titanicverein.ch/wp-content/uploads/2012/12/planedeck.pdf')
    if(id==='C079')citations.push('https://catalog.archives.gov/id/5722336')
    if(gate488)citations.push('https://www.titanicinquiry.org/BOTInq/BOTReport/botRepTitanic.php')

@@ -1,7 +1,7 @@
 trace,review,level,x,station,target_level,target_x,target_station,speeds
-1018,guided transition,F,-3.83,28.092,F,-3.83,27.64,1
-1018,guided transition,F,-3.83,28.086,F,-3.83,27.64,3
-1018,guided transition,F,-3.83,28.07,F,-3.83,27.64,6
-1022,guided transition,F,3.83,28.092,F,3.83,27.64,1
-1022,guided transition,F,3.83,28.086,F,3.83,27.64,3
-1022,guided transition,F,3.83,28.07,F,3.83,27.64,6
+1024,guided transition,F,-3.83,28.092,F,-3.83,27.64,1
+1024,guided transition,F,-3.83,28.086,F,-3.83,27.64,3
+1024,guided transition,F,-3.83,28.07,F,-3.83,27.64,6
+1028,guided transition,F,3.83,28.092,F,3.83,27.64,1
+1028,guided transition,F,3.83,28.086,F,3.83,27.64,3
+1028,guided transition,F,3.83,28.07,F,3.83,27.64,6

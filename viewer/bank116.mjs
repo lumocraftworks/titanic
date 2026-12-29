@@ -1,3 +1,4 @@
+import stern513 from '../exterior/ports513.json' with {type:'json'}
 import {crew509} from './marks509.mjs'
 import {linen505} from './marks505.mjs'
 import {marks497} from './marks497.mjs'
@@ -29,6 +30,7 @@ const registered=[
  ...marks461.map(([,k,s,,,,room])=>['E',k,s,300,room]),
  ...marks465.map(([,k,s,d,,,room])=>['F',k,s,d,room]),
  ...marks469.map(([,k,s,d,,,room,rise])=>['G',k,s,d,room,rise]),
+ ...stern513.map(([,k,s,d,,,room])=>['E',k,s,d,room]),
  ...crew509.map(([,k,s,d,,,room])=>['E',k,s,d,room]),
  ...linen505.map(([,k,s,d,,,room])=>['F',k,s,d,room]),
  ...marks497.map(([,k,s,d,,atlas,room,shift])=>[atlas[0],k,s,d,room,0,shift]),

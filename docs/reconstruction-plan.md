@@ -356,8 +356,14 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 
 * [Bulkhead J](sprint508.md) has two working F Deck service crossings. Find a dimensioned plan to resolve the width between their centres and check the E Deck continuation separately.
 * [Scotland Road](sprint509.md) has eleven clear port lights across five working compartments. Recheck the partitions and sightlines as furniture arrives.
-* [Boarding lobby](sprint510.md) has two outward-swinging aft pairs. Audit the forward pairs separately against the entrance plan.
+* [Boarding lobby](sprint510.md) has two outward-swinging aft pairs. See study 514 for the forward pairs.
 * [Fixture deliveries](sprint511.md) rank sharing by final compressed bytes. Recheck each exception after changes to the fittings or the encoder.
 
-* [Provisions below G Deck](sprint516.md) have a port descent beside the ice plant. Register the casing and transverse passage at N before extending this route to the starboard stores.
+* [Provisions below G Deck](sprint516.md) have a port descent beside the ice plant. See study 519 for the return around the casing.
 * [Machinery ladders](sprint517.md) cross seven upper spaces. Continue checking working platforms independently of through travel. Follow the original 34 reviews in the [lower-deck register](https://rmstitanic.app/research/lower.html).
+* [Mail handling](sprint518.md) now connects to G by X182. Keep the specie room and transfer into No. 3 separate until their openings are identified.
+* [Starboard cold stores](sprint519.md) return through X1857 and X1856 around the dynamo to the port stair. Check the refrigerator door through N independently.
+* [L bulkhead](sprint512.md) now has two operating lateral doors on E. Resolve the conflicting third opening before adding it.
+* [Five E Deck lights](sprint513.md) clear the starboard lining at standing height. Retain the partition conflict at 1907 and the seated viewing limits.
+* [Forward boarding pairs](sprint514.md) have independent stops and hinge axes. Check the fittings against close photographs.
+* [Dining table reuse](sprint515.md) favours separate files. Test local reconstruction alongside other parts before changing delivery.

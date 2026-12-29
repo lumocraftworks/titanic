@@ -616,13 +616,13 @@ A,port,55.728,-13.120,2.857,0.928,1.100,,shell.Sash.pane,component,4,sprint219,e
 A,starboard,55.728,13.120,2.857,0.928,1.100,,shell.Sash.pane,component,4,sprint219,enclosed promenade
 A,port,62.750,-8.685,2.711,0.800,1.560,,shell.GrandBay.glass,component,4,sprint274,forward staircase
 A,starboard,62.750,8.685,2.711,0.800,1.560,,shell.GrandBay.glass,component,4,sprint274,forward staircase
-B,port,56.279,-8.095,0.189,0.274,0.274,,shell.GrandLobby.pane,component,,sprint101,forward boarding pair
-B,starboard,56.279,8.095,0.189,0.274,0.274,,shell.GrandLobby.pane,component,,sprint101,forward boarding pair
+B,port,56.279,-8.095,0.173,0.274,0.274,,shell.GrandLobby.pane,component,,sprint101,forward boarding pair
+B,starboard,56.279,8.095,0.173,0.274,0.274,,shell.GrandLobby.pane,component,,sprint101,forward boarding pair
 T+,port,56.440,-7.735,5.656,0.762,1.626,,shell.GrandEntrance.glass,component,,sprint18,entrance or gym
 F,starboard,56.450,13.947,-11.043,0.323,0.323,0.380,shell.Lights.glass,surface,5,,
 E,starboard,56.450,13.990,-8.233,0.323,0.323,0.380,shell.Lights.glass,surface,5,,
-B,port,57.061,-8.095,0.189,0.274,0.274,,shell.GrandLobby.pane,component,,sprint101,forward boarding pair
-B,starboard,57.061,8.095,0.189,0.274,0.274,,shell.GrandLobby.pane,component,,sprint101,forward boarding pair
+B,port,57.061,-8.095,0.173,0.274,0.274,,shell.GrandLobby.pane,component,,sprint101,forward boarding pair
+B,starboard,57.061,8.095,0.173,0.274,0.274,,shell.GrandLobby.pane,component,,sprint101,forward boarding pair
 A,port,57.100,-13.120,2.832,0.928,1.100,,shell.Sash.pane,component,4,sprint219,enclosed promenade
 A,starboard,57.100,13.120,2.832,0.928,1.100,,shell.Sash.pane,component,4,sprint219,enclosed promenade
 B,port,57.100,-13.380,0.008,0.780,1.104,,shell.Utley.glass,B bay,,,

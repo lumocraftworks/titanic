@@ -16,6 +16,8 @@ original = [f'Orlop{i:03}' for i in range(1, 28) if i != 23] + [
     'Hold001', 'Hold002', 'Hold003', 'Hold004', 'Hold020', 'Hold022', 'Lower001', 'Lower002']
 visits = dict(zip(('Lower002','Hold003','Hold004','Orlop022','Orlop024','Orlop025','Orlop026'),
                   ('COVER1','COVER2','COVER3','COVER4P','COVER4S','COVER5','COVER6')))
+visits['Orlop024'] = 'CROSS519'
+visits['Orlop007'] = 'MAIL518'
 visits['Orlop022'] = 'PROVISION516'
 visits['Hold020'] = 'SHAFT122'
 visits['Orlop020'] = 'ENGINEEXIT'

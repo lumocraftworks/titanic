@@ -124,3 +124,5 @@ def install(q,nav,box,batches,deck,face,skin,register,sheer,absolute):
     port_m(ctx)
     from j508 import install as pair_j
     pair_j(ctx)
+    from l512 import install as pair_l
+    pair_l(ctx)

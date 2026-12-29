@@ -1,6 +1,6 @@
 # Study 318 · Inspecting seven closed cargo covers
 
-Search **COVER** in Viewpoints and select a number. Look up at the underside, walk outboard beneath the rim and return to the aisle. All seven are inspection areas. Use Viewpoints to leave. The covers remain shut and there is no crew exit through them.
+Search **COVER** in Viewpoints and select a number. Look up at the underside, walk outboard beneath the rim and return to the aisle. All seven are inspection areas. At No. 4, use the [port stair](sprint516.md) from either side via the [provision passage](sprint519.md). The covers remain shut and there is no crew exit through them.
 
 ## What the evidence establishes
 
@@ -30,4 +30,4 @@ The two B Deck mouths start at 175.90. Adding 6½ feet gives 177.8812. Bulkhead 
 
 ## Verification
 
-Run `node viewer/check-318.mjs` on the exported ship. The seven new approaches each passed in both directions at three speeds. The test checks a 7 × 7 grid at 80 mm spacing under each lower panel. All 343 pairs found a floor and a solid overhead cover. Minimum sampled clearance was 2.268 m. Fourteen seated and standing sight lines reached the cover area. The graph still has no passage out of those seven inspection areas to another level. None earns main route credit.
+Run `node viewer/check-318.mjs` on the exported ship. The seven new approaches each passed in both directions at three speeds. The test checks a 7 × 7 grid at 80 mm spacing under each lower panel. All 343 pairs found a floor and a solid overhead cover. Minimum sampled clearance was 2.268 m. Fourteen seated and standing sight lines reached the cover area. At the time of this study, the graph had no passage out of those seven inspection areas to another level. The later links at No. 4 use the provision stair.

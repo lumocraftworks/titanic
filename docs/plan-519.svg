@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 645" role="img" aria-labelledby="title desc">
+<title id="title">Fitted Orlop passage forward of bulkhead N</title>
+<desc id="desc">Bow up. The route turns behind both generator heads, passes forward of an unidentified rectangle and reaches two hinged doors to starboard. Amber dashed marks compare the 1911 openings with the model. The route stops short of bulkhead N.</desc>
+<defs>
+ <marker id="arrow" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0 0L5 3 0 6Z" fill="#00776e"/></marker>
+ <pattern id="metal" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 6L6-1M1 8L8 1" stroke="#9aa7a5" stroke-width="2"/></pattern>
+</defs>
+<rect width="1060" height="645" fill="#faf7ef"/>
+<g fill="#193845" font-family="system-ui,sans-serif" font-size="16">
+ <text x="42" y="46" font-size="25" font-weight="650">519   /   From provisions to the refrigerated store</text>
+ <text x="42" y="76">Orlop   ·   View from above   ·   Forward ↑</text>
+ <path d="M42 97H1018M42 511H1018" stroke="#a1aba8"/>
+ <g font-weight="650">
+  <text x="42" y="127">PORT</text>
+  <text x="530" y="127" text-anchor="middle">AIR SPACE OVER DYNAMOS</text>
+  <text x="1018" y="127" text-anchor="end">STARBOARD</text>
+ </g>
+ <!-- Coordinates in metres relative to centre line and station 173.5. -->
+ <g transform="translate(530 156) scale(72)">
+  <path fill="#dcebe6" d="M-6.78 0H-4V2.72H-2.8V.64H2.8V2.72H4V0H6.78V3.99H-6.78Z"/>
+  <path fill="url(#metal)" d="M-3.67 0h.68v2.623h-.68zM2.99 0h.68v2.623h-.68z"/>
+  <path fill="#a7b6b4" stroke="#425960" stroke-width=".025" d="M-.16 1.98h1.90v1.51h-1.90zM-2.86 3.49h.81v.5h-.81z"/>
+  <path fill="none" stroke="#193845" stroke-width=".065" d="M-4 0V2.72H-2.8V.64H2.8V2.72H4M-6.78 3.99H6.78M4 0V2.85M4 3.85V3.99M4 1.02H4.96M5.96 1.02H6.78"/>
+  <path stroke="#193845" stroke-width=".032" fill="none" d="M4 2.89A.92 .92 0 0 1 4.92 3.81H4M5 1.02A.92 .92 0 0 0 5.92 1.94V1.02"/>
+  <path stroke="#a15b19" stroke-dasharray=".075 .048" stroke-width=".053" fill="none" d="M4.09 2.1V3.27M5.65 1.42H6.73M-2.95 3.93V3.17H-2.15V3.93"/>
+  <path d="M-5.46 .02V3.105H-1.42V1.28H2.26V3.35H5.46V.04" stroke="#00776e" stroke-width=".06" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+  <path d="M-6.78 4.1244H6.78" stroke="#193845" stroke-width=".045"/>
+ </g>
+ <g font-weight="600" font-size="15">
+  <text x="42" y="178">From G</text>
+  <text x="42" y="198">Deck stair</text>
+  <text x="1018" y="178" text-anchor="end">Cold</text>
+  <text x="1018" y="198" text-anchor="end">store</text>
+  <text x="587" y="350" text-anchor="middle">Use</text>
+  <text x="587" y="370" text-anchor="middle">unknown</text>
+  <text x="530" y="482" text-anchor="middle">N   ·   Station 177.6244 m   ·   No crossing</text>
+  <text x="777" y="423">X1856</text>
+  <text x="867" y="214">X1857</text>
+ </g>
+ <path d="M42 487v-9m0 4.5h144m-72-4.5v9m72 0v-9" fill="none" stroke="#193845" stroke-width="2"/>
+ <text x="198" y="488">2 m</text>
+ <path d="M42 544h44" stroke="#00776e" stroke-width="5"/>
+ <text x="97" y="549">Fitted walk</text>
+ <rect x="248" y="532" width="41" height="21" fill="url(#metal)"/>
+ <text x="300" y="549">Generator heads</text>
+ <path d="M509 544h48" stroke="#a15b19" stroke-dasharray="6 4" stroke-width="4"/>
+ <text x="569" y="549">1911 comparison marks</text>
+ <text x="42" y="587">The walk turns aft of the generators. Their highest points rise 144 mm above the fitted Orlop floor.</text>
+ <text x="42" y="614">Two unlabelled areas stay clear of traffic. The smaller one is shortened to leave room for the port turn.</text>
+</g>
+</svg>

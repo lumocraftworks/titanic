@@ -106,9 +106,17 @@ def passage(q,routes,area,solid,box,face):
             lining(x,48.70,v)
             return
         alley_only=alley_only or (abs(x-7.52)<.001 and v<=48.70)
-        wall(u,v,x-.041,x+.041)
-        for h,H,w,mat in [(0,.114,.076,'iron'),(.945,.055,.109,'deck')]:
-            block(mat,x-w,x if alley_only else x+w,u,v,h,H)
+        # 512. Leave the inboard pocket shut to walkers. Cut the rail and lining,
+        # keeping the surrounding supports on their original pitch.
+        pocket=(abs(x+7.2446)<.001 or abs(x-7.64)<.001) and u<140.884 and v>141.147
+        if pocket:
+            routes['obstacles'].append(['E',u,v,x-.041,x+.041])
+            block('chalk',x-.041,x+.041,140.906,141.073,2.19,.434)
+        for first,last in ([(u,140.906),(141.073,v)] if pocket else [(u,v)]):
+            if pocket:block('chalk',x-.041,x+.041,first,last,0,2.624)
+            else:wall(first,last,x-.041,x+.041)
+            for h,H,w,mat in [(0,.114,.076,'iron'),(.945,.055,.109,'deck')]:
+                block(mat,x-w,x if alley_only else x+w,first,last,h,H)
         for i in range(int((v-u)/3.65)):
             s=u+(i+.5)*3.65
             for m,z,width,length,h in [('chalk',0,.174,.075,2.624),('iron',.912,.249,.081,.039)]:

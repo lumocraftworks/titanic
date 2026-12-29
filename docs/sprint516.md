@@ -25,7 +25,7 @@ The flight runs from station 159.51 to 161.81 m, 10.28 m to port. The model floo
 
 ## Limits of the connection
 
-X1855 links G046 to Orlop022. This changes the [earlier inspection guidance](sprint318.md) for **No. 4 port only**. From the port cover, return forward along the aisle to station 162.35 m, turn outboard and climb forward to G. All seven cargo covers remain shut. The [starboard store](https://rmstitanic.app/explore/?start=HOLD4S) still requires Viewpoints to leave. Neither the proposed goods transfer X327 nor the [refrigerator door at N](sprint321.md) is counted as a crew entrance here.
+X1855 links G046 to Orlop022. This changes the [earlier inspection guidance](sprint318.md) for **No. 4 port only**. From the port cover, return forward along the aisle to station 162.35 m, turn outboard and climb forward to G. All seven cargo covers remain shut. The [later transverse passage](sprint519.md) brings the starboard store to this same stair. Neither the proposed goods transfer X327 nor the [refrigerator door at N](sprint321.md) is counted as a crew entrance here.
 
 ## Check the exported flight
 

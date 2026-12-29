@@ -215,8 +215,11 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['HOLD1','No. 1 · Lower cargo inspection',1.1,-20.31,Math.PI,-.06,'ForeLower'],
  ['HOLD2','No. 2 · Cargo inspection beside tunnel',-1.63,-7.9,Math.PI,.17,'Cargo'],
  ['HOLD3','No. 3 · Reserve bunker inspection',1.63,20.91,0,.13,'Cargo'],
+ ['MAIL518','G Deck · Post office down to mail hold',4.88,18.97,0,-.66,'g'],
  ['PROVISION516','G Deck · Port stair to Orlop provisions',-10.28,159.1,Math.PI,-.98,'i'],
  ['RETURN516','Orlop · Port stair up to G Deck',-10.28,162.35,0,.46,'AftStore'],
+ ['CROSS519','Orlop · Starboard provision vestibule',2.26,176.85,Math.PI/2,-.18,'AftStore'],
+ ['COLD519','Orlop · Refrigerated store',5.46,173.14,Math.PI,-.18,'AftStore'],
  ['HOLD4P','No. 4 · Port provisions',-5.46,159.31,Math.PI,-.08,'AftStore'],
  ['HOLD4S','No. 4 · Refrigerating stores',5.46,159.31,Math.PI,-.08,'AftStore'],
  ['HOLD5','No. 5 · Refrigerated cargo',1.8,178.92,Math.PI,-.08,'AftStore'],
@@ -542,7 +545,11 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['GWASH458','G Deck · Port wash place',-3.945,-9.50,0,-.79,'g'],
  ['GWASH458S','G Deck · Starboard wash place',3.945,-9.50,0,-.79,'g'],
  ['FPORT508','F Deck · Port pantry approach',-6.91,107.80,Math.PI,-.29,'m'],
+ ['EPORT512','E Deck · L bulkhead port',-8.54,139.145,Math.PI,-.28,'E'],
+ ['ESTBD512','E Deck · L bulkhead starboard',8.31,139.145,Math.PI,-.28,'E'],
+ ['ESTERN513','E Deck · Aft starboard cabin light',5.15,197.65,Math.PI/2,-.005433023,'N'],
  ['EPORT509','E Deck · Port cabin light',-7.46,23.55,-Math.PI/2,.008991257,'E'],
+ ['BOARD514','B Deck · Forward boarding pair',-9.26,56.67,Math.PI/2,-.18,'B'],
  ['BOARD510','B Deck · Port boarding pair',-9.26,61.86,Math.PI/2,-.18,'B'],
  ['FM504','F Deck · Bulkhead M door',-3.6957,159.21,0,-.15,'l'],
  ['FTURN504','F Deck · Transverse passage by M',-3.6957,157.39,Math.PI/2,-.12,'l'],
@@ -823,7 +830,7 @@ export function floor(x,y,level='W'){
    const [,lo,hi,,u,end,,cross]=nav.stairs[level]
    const fraction=clamp(flight(level,x,s),0,1)
    // The lower landing is fixed. Apply sheer and camber only at the G end.
-   if(lo==='AftStore'&&hi==='i')return q.levels[lo]+fraction*(floor(nav.stairs[level][3],-end,hi)-q.levels[lo])
+   if((lo==='AftStore'&&hi==='i')||(lo==='Mail'&&hi==='g'))return q.levels[lo]+fraction*(floor(nav.stairs[level][3],-end,hi)-q.levels[lo])
    const name=nav.stairs[level][0]
    const staff=lo==='f'&&hi==='E'&&u>=q.forwardGrade[1]
    const top=staff||name.startsWith('Engineers ')?interp(q.passage.profile,cross?nav.stairs[level][3]:end)
@@ -833,7 +840,7 @@ export function floor(x,y,level='W'){
    return lo==='ER'?h:base+h
  }
  if(level==='ER'&&s>footStart)return q.levels.ER+footRise*footFraction(s)
- if(level==='ER'||level==='EP'||['Pipe','AftStore','ForeLower','Cargo','Bunker'].includes(level))return q.levels[level]
+ if(level==='ER'||level==='EP'||['Mail','Pipe','AftStore','ForeLower','Cargo','Bunker'].includes(level))return q.levels[level]
  if(level==='A'&&x< -3.3&&x> -8.65&&s>=q.publicA.forward[2]&&s<q.publicA.forward[3])
    return base+q.levels.A+q.publicA.alcoveStep*clamp((q.publicA.forward[3]-s)/.42,0,1)
  if(level==='U'&&s>nav.shelter362[0]&&s<=nav.shelter362[1])
@@ -860,6 +867,8 @@ const branchEnds=Object.entries({...nav.branchReturns,...nav.bathSteps423})
 branchEnds.push(['first-class cabin alley',nav.postalEntry396],
                 ['Starboard maids and valets station',nav.staffReturn396])
 export function zone(x,y,level='W'){
+ if(level==='Mail')return 'Orlop · Mail hold · partial fit'
+ if(level==='g'&&x>4.38&&x<5.34&&-y>=18.34&&-y<=19.40)return 'G Deck · Mail hold landing'
  const s=-y,ax=Math.abs(x)
  if(level==='A'&&s>22.1&&s<55.92&&ax<9.53){
    const room=houseRoom(x,s)??nav.house289.service.find(([,a,b,l,r])=>s>a&&s<b&&x>l&&x<r)
@@ -911,7 +920,11 @@ export function zone(x,y,level='W'){
    if(s>=-11.73)return 'E Deck · Firemen’s spiral landing · inferred'
  }
  if(level==='n'&&ax>=2.9&&s>=177.78&&s<=193.91)return 'G Deck · Third-class cabin passage · layout inferred'
- if(level==='AftStore'&&x<0&&s<q.cargo37[3][3])return 'Orlop · Port provisions'
+ if(level==='AftStore'&&s<q.cargo37[3][3]){
+   if(ax<4)return 'Orlop · Provision passage'
+   if(x<0)return 'Orlop · Port provisions'
+   return s>174.52?'Orlop · Starboard provision vestibule':'Orlop · Refrigerated store'
+ }
  if(['Cargo','ForeLower','AftStore'].includes(level))return 'Cargo inspection · No. '+q.cargo37.find(([n,k,a,b])=>k===level&&s>=a&&s<=b)?.[0]
  if(level==='A'&&x< -6.54&&x> -8.6&&s>63.69&&s<65.8)return 'A Deck · Port Grand vestibule'
  if(level==='E'&&Math.abs(s-nav.escape51[2])<.4&&x< -1.45&&x> -3.1)return 'E Deck · Engine ladder'
@@ -1310,7 +1323,7 @@ export function clear(x,y,level='W'){
      const radius=nav.stairs[level][1]==='d'&&t<.26?.53:.15
      if(Math.abs(x)<pad+radius)return false
    }
-   const rail=nav.stairs[level][0]==='Provisions orlop'?.10:nav.stairs[level][0].startsWith('Baths') ? .045 : 0
+   const rail=nav.stairs[level][0]==='Mail handling'?.06:nav.stairs[level][0]==='Provisions orlop'?.10:nav.stairs[level][0].startsWith('Baths') ? .045 : 0
    return Math.abs((cross?s:x)-X)<=span(level,t)-pad-rail&&t>=0&&t<=1
  }
  if(!usable(x,s,level))return false
@@ -1508,6 +1521,8 @@ export function ladder(pos){
  return {x:Math.sign(pos.x)*x,y:-(s+dir*(top?-.66:.6)),level:top?low:high}
 }
 export function guidance(pos){
+ if(pos.level==='Mail')return 'Return up the inclined ladder to the post office · cargo cover closed'
+ if(pos.level==='g'&&zone(pos.x,pos.y,pos.level)==='G Deck · Mail hold landing')return 'Forward down to the Orlop · turn outboard for the F Deck stair'
  const s=-pos.y,a=Math.abs(pos.x)
  const label=zone(pos.x,pos.y,pos.level)
  if(label==='A Deck · lounge deck pantry')return 'Starboard to the promenade · inboard to the stewards’ stair'
@@ -1525,7 +1540,9 @@ export function guidance(pos){
  if(pos.level==='N'&&s<203.65)
    return 'Port door to Scotland Road · face aft on an inner flight for F Deck'
  if(pos.level==='i'&&pos.x< -9.72&&s>=158.71&&s<159.52)return 'Face aft to descend to provisions · adjacent stair climbs to F'
- if(pos.level==='AftStore'&&pos.x<0&&s<q.cargo37[3][3]){
+ if(pos.level==='AftStore'&&s<q.cargo37[3][3]){
+   if(a<4)return 'Pass forward of the casing · port to the G Deck stair · starboard to cold stores'
+   if(pos.x>0)return s>174.52?'Port through the vestibule door for the G Deck stair · no exit through hatch':'Aft through the store door and turn to port for the G Deck stair · no exit through hatch'
    if(s>162.7)return 'Forward to the port stair · no exit through hatch'
    if(pos.x> -9.72)return 'Turn outboard at the foot of the stair · no exit through hatch'
    return 'Face forward to climb to G Deck · turn inboard for stores'

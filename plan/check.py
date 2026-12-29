@@ -57,7 +57,7 @@ for key,other in [('X153','F080'),('X154','F033')]:
     assert other not in outside
 print('Separate without bulkhead doors',sorted(outside))
 types=Counter(l['kind'] for l in links.values())
-assert types['bulkhead']==32 and types['flight']==121 and types['ladder']==24,types
+assert types['bulkhead']==32 and types['flight']==122 and types['ladder']==24,types
 points=sum(len(v['points']) for v in links.values())
 for filename,count in [('access',points),('spaces',len(rooms))]:
     with (root/(filename+'.csv')).open() as f:assert len(list(csv.DictReader(f)))==count

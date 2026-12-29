@@ -85,7 +85,6 @@ X146,2,Boat,161.5,0,lift,Second class · no A stop,B043 Boat075,inferred,,Check 
 X151,1,F,38.6356,-5.03,closed boundary,E bulkhead · solid division,F013 F021,closed · no opening in printed inquiry · former marker only,,Closed division confirmed · exclude from route suggestions
 X156,1,F,73.3828,-5.78,closed boundary,G bulkhead · solid division,F030 F039,closed · no opening in printed inquiry · former marker only,,Closed division confirmed · exclude from route suggestions
 X174,1,Orlop,177.6244,0,bulkhead,N bulkhead,Orlop023 Orlop025,count documented · position inferred,,Check watertight door schedule
-X182,2,Orlop,12,4,proposed,Mail handling,G013 Orlop006 Orlop007,inferred,,Confirm opening on plan
 X183,1,E,128,5,proposed,Emergency engine access,E063 D029,inferred,,Confirm opening on plan
 X183,2,D,128,5,proposed,Emergency engine access,E063 D029,inferred,,Confirm opening on plan
 X184,1,D,128,5,proposed,Emergency engine access,D029 C318,inferred,,Confirm opening on plan

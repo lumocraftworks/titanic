@@ -77,8 +77,8 @@ def glazed_leaf(d,w,h):
     """One aperture, one pane. Local y is normal to the two door faces."""
     z=h-.43
     half=.20
-    if d.name=='LobbyLeaf':
-        # 510. Bevel the meeting stile 1:24 on the inboard face.
+    if d.name in ('LobbyLeaf','GrandLobby'):
+        # 510 and 514. Bevel the meeting stile 1:24 on the inboard face.
         # paired_door reflects the entire assembly at the other jamb.
         def board(left,a,b):
             def end(x,cut):
@@ -132,8 +132,8 @@ def door(d,w,h,light=False,*,reverse=False,sill=.16):
             if d.name=='A.Door':
                 leaf.update(kind='public',level='A',label='Starboard gallery' if d.origin.x>0 else 'Port Grand vestibule')
             if d.name.startswith('Gym'):leaf.update(kind='gym',label='Gymnasium' if d.name=='GymEntry' else 'Forward gym compartment')
-            if d.name=='LobbyLeaf':
-                # Exhibit 14b has both B lobby pairs opening outboard.
+            if d.name in ('LobbyLeaf','GrandLobby'):
+                # The forward and aft B lobby pairs open outboard on exhibit 14b.
                 leaf['hingeX']=d.origin.x+d.left.x*.065
             else:leaf['turn']*=-1
             # The room side now needs a grip as well as the gallery face.
@@ -149,21 +149,25 @@ def door(d,w,h,light=False,*,reverse=False,sill=.16):
         fixed.box('iron',0,.038,0,.58,.073,.004,True)
         fixed.box('chalk',-(w/2+.0235),.038,0,.023,.073,h+.06,True)
         fixed.box('chalk',0,.038,h+.028,.58,.073,.079,True)
-    elif d.name=='LobbyLeaf':
-        fixed.box('iron',-.0255,0,0,.875,.10,.010,True)
-        fixed.box('chalk',-.0255,0,h+.026,.875,.10,.012,True)
-        fixed.box('chalk',-(w/2+.0405),0,.010,.025,.10,h+.016,True)
+    elif d.name in ('LobbyLeaf','GrandLobby'):
+        # Each half frame stops at the centre of the 4 mm meeting joint.
+        span=.875 if d.name=='LobbyLeaf' else .84
+        margin=span-w-.002
+        centre=(.002-margin)/2
+        fixed.box('iron',centre,0,0,span,.10,.010,True)
+        fixed.box('chalk',centre,0,h+.026,span,.10,.012,True)
+        fixed.box('chalk',-(w/2+(margin+.028)/2),0,.010,margin-.028,.10,h+.016,True)
         fixed.box('chalk',-(w/2+.011),-.032,.010,.034,.036,h+.016,True)
     else:
         fixed.box('iron',0,.075,0,w+sill,.18,.035,True)
     for j in [-1,1]:
-        if d.name not in ('ChartLocker','LobbyLeaf') and (d.name not in ('ThirdSide','GrandEntry','GrandLobby') or j<0):
+        if d.name not in ('ChartLocker','LobbyLeaf','GrandLobby') and (d.name not in ('ThirdSide','GrandEntry') or j<0):
             fixed.box('chalk',j*(w/2+.025),.057,0,.066,.13,h+.06,True)
         d.box('deck',j*(w/2-.052),.079,.067,.066,.033,h-.13,True)
-    if d.name not in ('ChartLocker','LobbyLeaf'):fixed.box('chalk',0,.064,h,w+.14,.162,.079,True)
+    if d.name not in ('ChartLocker','LobbyLeaf','GrandLobby'):fixed.box('chalk',0,.064,h,w+.14,.162,.079,True)
     for z in [.066,.75,h-.118]:
         d.box('deck',0,.079,z,w-.09,.04,.058,True)
-    pivot=.065 if d.name=='LobbyLeaf' else .105
+    pivot=.065 if d.name in ('LobbyLeaf','GrandLobby') else .105
     for z in [.28,1.04,h-.26]:
         d.rod('iron',(-w*.5,pivot,z),(-w*.5,pivot,z+.105),.017,True,6)
     reach=.101 if d.name in ('QuarterLeaf','OfficersDoor','LampRoom','LeisureLeaf','ThirdSide','ThirdRear','ThirdFront','GrandEntry','AfterAccess','ForwardLeaf','MidLeaf','CrewLeaf','EndLeaf','WatchLeaf','PantryLeaf','ServiceLeaf','B.FrontDoor','LowerLeaf') else .154

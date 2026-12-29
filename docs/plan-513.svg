@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 666" role="img" aria-labelledby="title desc">
+<title id="title">E Deck aft · Five starboard lights</title>
+<desc id="desc">Four provisional rooms share the same inboard alley. A washstand in the second room now backs against the aft partition so light 1925 can open. The two narrower rooms retain their longitudinal bunks.</desc>
+<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#00766d"/></marker></defs>
+<rect width="100%" height="100%" fill="#faf8ef"/>
+<g font-family="system-ui,sans-serif" fill="#193845">
+<text x="46.00" y="47.00" font-size="26" text-anchor="start" font-weight="700" fill="#193845">513   /   Five lights across four starboard rooms</text>
+<text x="46.00" y="77.00" font-size="16" text-anchor="start" font-weight="400" fill="#193845">E Deck aft   ·   Forward to the left   ·   Starboard down   ·   Room and light numbers identify model features</text>
+<path d="M46.00 98.00L1054.00 98.00" stroke="#7a8d94" stroke-width="1" />
+<rect x="48.00" y="119.00" width="28.00" height="13.00" fill="#dfceb0" />
+<text x="88.00" y="131.00" font-size="16" text-anchor="start" font-weight="400" fill="#193845">Berth stack</text>
+<rect x="243.00" y="119.00" width="28.00" height="13.00" fill="#8acfc2" />
+<text x="283.00" y="131.00" font-size="16" text-anchor="start" font-weight="400" fill="#193845">Washstand</text>
+<rect x="430.00" y="119.00" width="28.00" height="13.00" fill="none" stroke="#ae4b2b" stroke-width="2" stroke-dasharray="6 3"/>
+<text x="470.00" y="131.00" font-size="16" text-anchor="start" font-weight="400" fill="#193845">Former stand</text>
+<rect x="646.00" y="119.00" width="28.00" height="13.00" fill="#00766d" />
+<text x="686.00" y="131.00" font-size="16" text-anchor="start" font-weight="400" fill="#193845">Standing sightline</text>
+<rect x="879.00" y="119.00" width="28.00" height="13.00" fill="#193845" />
+<text x="919.00" y="131.00" font-size="16" text-anchor="start" font-weight="400" fill="#193845">Room lining</text>
+<text x="171.06" y="181.00" font-size="17" text-anchor="middle" font-weight="650" fill="#193845">R36-288</text>
+<path d="M49.00 214.00L49.00 586.75" stroke="#193845" stroke-width="4" />
+<path d="M293.13 214.00L293.13 586.75" stroke="#193845" stroke-width="4" />
+<path d="M49.00 586.75L293.13 586.75" stroke="#193845" stroke-width="4" />
+<path d="M49.00 214.00L127.75 214.00" stroke="#193845" stroke-width="4" />
+<path d="M214.37 214.00L293.13 214.00" stroke="#193845" stroke-width="4" />
+<rect x="53.62" y="368.87" width="67.20" height="204.75" fill="#dfceb0" />
+<rect x="221.31" y="368.87" width="67.20" height="204.75" fill="#dfceb0" />
+<rect x="136.41" y="527.95" width="69.30" height="52.50" fill="#8acfc2" />
+<text x="415.19" y="181.00" font-size="17" text-anchor="middle" font-weight="650" fill="#193845">R36-289</text>
+<path d="M293.13 214.00L293.13 586.75" stroke="#193845" stroke-width="4" />
+<path d="M537.25 214.00L537.25 586.75" stroke="#193845" stroke-width="4" />
+<path d="M293.13 586.75L537.25 586.75" stroke="#193845" stroke-width="4" />
+<path d="M293.13 214.00L371.88 214.00" stroke="#193845" stroke-width="4" />
+<path d="M458.50 214.00L537.25 214.00" stroke="#193845" stroke-width="4" />
+<rect x="297.75" y="368.87" width="67.20" height="204.75" fill="#dfceb0" />
+<rect x="465.43" y="368.87" width="67.20" height="204.75" fill="#dfceb0" />
+<rect x="380.54" y="527.95" width="69.30" height="52.50" fill="none" stroke="#ae4b2b" stroke-width="2" stroke-dasharray="6 3"/>
+<rect x="478.45" y="282.25" width="52.50" height="69.30" fill="#8acfc2" />
+<text x="669.55" y="181.00" font-size="17" text-anchor="middle" font-weight="650" fill="#193845">R36-290</text>
+<path d="M545.65 214.00L545.65 450.25" stroke="#193845" stroke-width="4" />
+<path d="M793.45 214.00L793.45 450.25" stroke="#193845" stroke-width="4" />
+<path d="M545.65 450.25L793.45 450.25" stroke="#193845" stroke-width="4" />
+<path d="M545.65 214.00L626.24 214.00" stroke="#193845" stroke-width="4" />
+<path d="M712.86 214.00L793.45 214.00" stroke="#193845" stroke-width="4" />
+<rect x="567.18" y="381.47" width="204.75" height="61.95" fill="#dfceb0" />
+<text x="917.35" y="181.00" font-size="17" text-anchor="middle" font-weight="650" fill="#193845">R36-291</text>
+<path d="M793.45 214.00L793.45 450.25" stroke="#193845" stroke-width="4" />
+<path d="M1041.25 214.00L1041.25 450.25" stroke="#193845" stroke-width="4" />
+<path d="M793.45 450.25L1041.25 450.25" stroke="#193845" stroke-width="4" />
+<path d="M793.45 214.00L874.04 214.00" stroke="#193845" stroke-width="4" />
+<path d="M960.66 214.00L1041.25 214.00" stroke="#193845" stroke-width="4" />
+<rect x="814.98" y="381.47" width="204.75" height="61.95" fill="#dfceb0" />
+<path d="M216.47 586.75L240.63 586.75" stroke="#00766d" stroke-width="9" />
+<path d="M211.75 248.65L228.55 578.75" stroke="#00766d" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="228.55" y="614.75" font-size="16" text-anchor="middle" font-weight="650" fill="#00766d">1915</text>
+<path d="M389.73 586.75L413.88 586.75" stroke="#00766d" stroke-width="9" />
+<path d="M401.80 248.65L401.80 578.75" stroke="#00766d" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="401.80" y="614.75" font-size="16" text-anchor="middle" font-weight="650" fill="#00766d">1925</text>
+<path d="M568.22 450.25L592.38 450.25" stroke="#00766d" stroke-width="9" />
+<path d="M580.30 248.65L580.30 442.25" stroke="#00766d" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="580.30" y="478.25" font-size="16" text-anchor="middle" font-weight="650" fill="#00766d">1933</text>
+<path d="M746.73 450.25L770.88 450.25" stroke="#00766d" stroke-width="9" />
+<path d="M758.80 248.65L758.80 442.25" stroke="#00766d" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="758.80" y="478.25" font-size="16" text-anchor="middle" font-weight="650" fill="#00766d">1944</text>
+<path d="M909.47 450.25L933.63 450.25" stroke="#00766d" stroke-width="9" />
+<path d="M921.55 248.65L921.55 442.25" stroke="#00766d" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="921.55" y="478.25" font-size="16" text-anchor="middle" font-weight="650" fill="#00766d">1953</text>
+<text x="585.00" y="528.00" font-size="16" text-anchor="start" font-weight="400" fill="#193845">The projected sightlines cross the bunks in plan.</text>
+<text x="585.00" y="554.00" font-size="16" text-anchor="start" font-weight="400" fill="#193845">The standing eye can see over the bedding.</text>
+<path d="M585.00 590.00L690.00 590.00" stroke="#193845" stroke-width="3" />
+<text x="700.00" y="596.00" font-size="15" text-anchor="start" font-weight="400" fill="#193845">1 m</text>
+<text x="48.00" y="642.00" font-size="16" text-anchor="start" font-weight="400" fill="#193845">The five exterior centres stay fixed. Shaded footprints and the stand rotation are reconstruction choices.</text>
+</g>
+</svg>

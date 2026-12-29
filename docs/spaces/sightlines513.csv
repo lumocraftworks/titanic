@@ -1,0 +1,6 @@
+id,side,station_m,atlas,room,diameter_mm,lining_x,glass_x,mouth_aft_mm,eye_x,eye_station,aim_aft_mm,aim_up_mm,standing_samples,seated_samples
+1915,starboard,196.00,E075,R36-288,300,8.333,10.508,0,5.15,195.840,0,0,201,0
+1925,starboard,197.65,E075,R36-289,300,8.333,10.198,0,5.15,197.650,0,0,201,0
+1933,starboard,199.35,E083,R36-290,300,7.033,9.864,0,5.15,199.350,0,0,201,0
+1944,starboard,201.05,E083,R36-290,300,7.033,9.506,0,5.15,201.050,0,0,201,0
+1953,starboard,202.60,E083,R36-291,300,7.033,9.153,0,5.15,202.600,0,0,201,0

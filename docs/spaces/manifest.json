@@ -34590,7 +34590,6 @@
     ]
    ],
    "access": [
-    "X182",
     "X890",
     "X1080",
     "X1211"
@@ -34667,6 +34666,7 @@
    ],
    "access": [
     "X181",
+    "X182",
     "X1080",
     "X1081"
    ],
@@ -41373,7 +41373,6 @@
     ]
    ],
    "access": [
-    "X182",
     "X292"
    ],
    "grade": "plan envelope",
@@ -42520,7 +42519,8 @@
     "X124",
     "X327",
     "X334",
-    "X1855"
+    "X1855",
+    "X1856"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -42730,7 +42730,9 @@
    "access": [
     "X125",
     "X201",
-    "X335"
+    "X335",
+    "X1856",
+    "X1857"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -72194,8 +72196,8 @@
      "E"
     ]
    ],
-   "width": null,
-   "grade": "count documented · passage centre inferred",
+   "width": 1.3716,
+   "grade": "Inquiry · two doors · widths secondary · E passage centres and parking inferred",
    "spaces": [
     "E013"
    ]
@@ -72212,8 +72214,8 @@
      "E"
     ]
    ],
-   "width": null,
-   "grade": "count documented · passage centre inferred",
+   "width": 0.9144,
+   "grade": "Inquiry · two doors · widths secondary · E passage centres and parking inferred",
    "spaces": [
     "E019"
    ]
@@ -72466,25 +72468,26 @@
   },
   {
    "id": "X182",
-   "kind": "proposed",
+   "kind": "flight",
    "name": "Mail handling",
    "points": [
     [
      "G",
-     12,
-     4
+     18.34,
+     4.88,
+     "g"
     ],
     [
      "Orlop",
-     12,
-     4
+     15.9,
+     4.88,
+     "Mail"
     ]
    ],
-   "width": null,
-   "grade": "inferred",
+   "width": 0.84,
+   "grade": "Boxhall 15374–76 · Plate V comparison · hand and dimensions inferred",
    "spaces": [
-    "G013",
-    "Orlop006",
+    "G014",
     "Orlop007"
    ]
   },
@@ -104569,6 +104572,43 @@
    ],
    "width": 1.12,
    "grade": "model · 1911 Plate V · descent offset and slope inferred"
+  },
+  {
+   "id": "X1856",
+   "kind": "door",
+   "name": "Orlop · Starboard provision vestibule",
+   "spaces": [
+    "Orlop022",
+    "Orlop024"
+   ],
+   "points": [
+    [
+     "Orlop",
+     176.85000610351562,
+     4.0,
+     "AftStore"
+    ]
+   ],
+   "width": 0.92,
+   "grade": "1911 Plate V · store crossing · fit and swings inferred"
+  },
+  {
+   "id": "X1857",
+   "kind": "door",
+   "name": "Orlop · Refrigerated store",
+   "spaces": [
+    "Orlop024"
+   ],
+   "points": [
+    [
+     "Orlop",
+     174.52000427246094,
+     5.460000038146973,
+     "AftStore"
+    ]
+   ],
+   "width": 0.92,
+   "grade": "1911 Plate V · store crossing · fit and swings inferred"
   }
  ]
 }

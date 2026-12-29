@@ -1615,3 +1615,7 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1617,SaloonSlide,M bulkhead,-3.696,158.545,-12.717,X170,F106 F059,Partial,"Inquiry F at M, port offset and width secondary, parking estimated"
 1618,SaloonSlide,J bulkhead,-6.910,109.625,-13.233,X161,F045 F049,Partial,"Inquiry F at J, service passage offset fitted, hand and parking inferred"
 1619,SaloonSlide,J bulkhead,6.910,109.625,-13.233,X162,F046 F051,Partial,"Inquiry F at J, service passage offset fitted, hand and parking inferred"
+1620,SaloonSlide,L bulkhead,-8.540,140.995,-10.426,X167,E013,Partial,"Clear centre line, passage or furnishing unconfirmed"
+1621,SaloonSlide,L bulkhead,8.310,140.995,-10.425,X168,E019,Partial,"Clear centre line, passage or furnishing unconfirmed"
+1622,LowerLeaf,Orlop · Starboard provision vestibule,4.000,176.850,-18.450,X1856,Orlop022 Orlop024,Partial,"Plate V · provision store passage, position and hand fitted"
+1623,LowerLeaf,Orlop · Refrigerated store,5.460,174.520,-18.450,X1857,Orlop024,Partial,"Plate V · provision store passage, position and hand fitted"

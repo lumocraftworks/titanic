@@ -1,3 +1,4 @@
+import stern513 from '../exterior/ports513.json' with {type:'json'}
 import {crew509} from './marks509.mjs'
 import {linen505} from './marks505.mjs'
 import {marks497} from './marks497.mjs'
@@ -120,8 +121,10 @@ const afterE=marks485.filter(([id])=>![1827,1889,1899].includes(id)).map(([id,,,
 const spurs=marks489.map(([id,,,,,,room])=>[id,room])
 const linen=linen505.map(([id,,,,,,room])=>[id,room])
 const crew=crew509.map(([id,,,,,,room])=>[id,room])
-const resolved=new Map([...crew,...linen,...spurs,...afterE,...fitted,...watches,...firemen,...lowerCrew,...sanitary,...cabins,...gForward,...court,...stern])
-assert.equal(resolved.size,136)
+// Two more apertures lie outside the original 2.25 m survey.
+const after513=stern513.filter(([id])=>![1933,1944].includes(id)).map(([id,,,,,,room])=>[id,room])
+const resolved=new Map([...after513,...crew,...linen,...spurs,...afterE,...fitted,...watches,...firemen,...lowerCrew,...sanitary,...cabins,...gForward,...court,...stern])
+assert.equal(resolved.size,139)
 assert.equal(baseline.length,223)
 assert.deepEqual(now,baseline.filter(([id])=>!resolved.has(+id)).map(row=>{
  if(row[0]==='151'){
@@ -136,7 +139,7 @@ assert.deepEqual(now,baseline.filter(([id])=>!resolved.has(+id)).map(row=>{
  assert.equal(row[4],'E007')
  return [...row.slice(0,4),'E121',...row.slice(5)]
 }))
-assert.equal(now.length,87)
+assert.equal(now.length,84)
 const output=['id,deck,side,station,atlas,depth,face,material,normal_x,same_face,method,matching_envelopes,study433']
 const counts={E:0,F:0,G:0}
 let rays=0
@@ -151,7 +154,7 @@ for(const row of baseline){
  if(!room)continue
  assert.deepEqual([deck,side,atlas,+wall,...matches],['E','starboard','E043',12.387,'R36-'+room])
 }
-assert.deepEqual(counts,{E:10,F:21,G:11})
+assert.deepEqual(counts,{E:7,F:21,G:11})
 const result=output.join('\n')+'\n'
 assert.equal(readFileSync(path,'utf8'),result)
 const live=['id,station_m,atlas,owner,standing_x,standing_aim_mm,seated_x,seated_aim_mm,seated_result']

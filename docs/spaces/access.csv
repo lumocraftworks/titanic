@@ -348,8 +348,8 @@ X163,bulkhead,K bulkhead,model · published offset · raised opening inferred,0.
 X164,bulkhead,K bulkhead,count documented · passage centre inferred,,E011,1,E,120.0172,-5.78,E
 X165,bulkhead,K bulkhead,count documented · passage centre inferred,,E017,1,E,120.0172,6.85,E
 X166,bulkhead,L bulkhead,model · published offset · raised opening inferred,0.8382000000000001,Hold017 Hold018,1,Hold,141.0484,1.2192,ER
-X167,bulkhead,L bulkhead,count documented · passage centre inferred,,E013,1,E,141.0484,-8.54,E
-X168,bulkhead,L bulkhead,count documented · passage centre inferred,,E019,1,E,141.0484,8.31,E
+X167,bulkhead,L bulkhead,Inquiry · two doors · widths secondary · E passage centres and parking inferred,1.3716,E013,1,E,141.0484,-8.54,E
+X168,bulkhead,L bulkhead,Inquiry · two doors · widths secondary · E passage centres and parking inferred,0.9144,E019,1,E,141.0484,8.31,E
 X169,bulkhead,M bulkhead,model · published offset · raised opening inferred,0.8382000000000001,Hold018 Hold019,1,Hold,158.422,3.3528,ER
 X170,bulkhead,M bulkhead,Inquiry · single lateral door · port offset and size secondary · parking fitted,0.9144,F106 F059,1,F,158.422,-3.6957,l
 X171,bulkhead,M bulkhead,count documented · passage centre inferred,,E015,1,E,158.422,-5.78,E
@@ -364,8 +364,8 @@ X179,bulkhead,O bulkhead,count documented · passage centre inferred,,E070,1,E,1
 X180,bulkhead,D second tunnel closure,model · documented pair · fit inferred,0.96,Hold005 Hold006,1,Hold,24.9196,0,Pipe
 X181,flight,Mail stair,model · comparative plate · fit inferred,1.12,F010 G014,1,F,14.02,6,f
 X181,flight,Mail stair,model · comparative plate · fit inferred,1.12,F010 G014,2,G,16.96,6,g
-X182,proposed,Mail handling,inferred,,G013 Orlop006 Orlop007,1,G,12,4,
-X182,proposed,Mail handling,inferred,,G013 Orlop006 Orlop007,2,Orlop,12,4,
+X182,flight,Mail handling,Boxhall 15374–76 · Plate V comparison · hand and dimensions inferred,0.84,G014 Orlop007,1,G,18.34,4.88,g
+X182,flight,Mail handling,Boxhall 15374–76 · Plate V comparison · hand and dimensions inferred,0.84,G014 Orlop007,2,Orlop,15.9,4.88,Mail
 X183,proposed,Emergency engine access,inferred,,E063 D029,1,E,128,5,
 X183,proposed,Emergency engine access,inferred,,E063 D029,2,D,128,5,
 X184,proposed,Emergency engine access,inferred,,D029 C318,1,D,128,5,
@@ -2204,3 +2204,5 @@ X1853,door,Third-class galley · forward,Comparative F · galley side doors · s
 X1854,door,Third-class galley · aft,Comparative F · galley side doors · swings inferred,0.86,F051 F052,1,F,114.02,5.24,m
 X1855,flight,Provisions orlop,model · 1911 Plate V · descent offset and slope inferred,1.12,Orlop022 G046,1,Orlop,161.81,-10.28,AftStore
 X1855,flight,Provisions orlop,model · 1911 Plate V · descent offset and slope inferred,1.12,Orlop022 G046,2,G,159.51,-10.28,i
+X1856,door,Orlop · Starboard provision vestibule,1911 Plate V · store crossing · fit and swings inferred,0.92,Orlop022 Orlop024,1,Orlop,176.85,4.0,AftStore
+X1857,door,Orlop · Refrigerated store,1911 Plate V · store crossing · fit and swings inferred,0.92,Orlop024,1,Orlop,174.52,5.46,AftStore

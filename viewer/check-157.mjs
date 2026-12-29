@@ -91,6 +91,8 @@ console.log(rays,'cold-store casing and opening rays,',trips,'door transfers pas
 const provisions=nav.lowerPaths.find(p=>p[0][2]==='E'&&p.at(-1)[2]==='i'&&p.at(-1)[1]===159.1)
 assert.deepEqual([...new Set(provisions.map(p=>p[2]))],['E','l','i'])
 const crew=sys.leaves.find(d=>d.level==='E'&&d.family==='LowerLeaf'&&Math.abs(d.s-77.81)<.001)
+const portL=sys.leaves.find(d=>d.gate512==='X167')
+assert(portL)
 let through=0
 useDoorCollision(sys.blocks)
 try{
@@ -103,7 +105,8 @@ try{
      function follow(steps){
        const points=steps.slice()
        for(let i=0;i<7000&&points.length;i++){
-         const result=stepRoute(pos,points,1/60,speed)
+         const result=stepRoute(pos,points,1/60,speed,sys)
+         sys.advance(1/60)
          assert(!result.to&&!result.blocked,JSON.stringify([id,speed,pos,points[0]]))
        }
        assert.equal(points.length,0)
@@ -119,10 +122,17 @@ try{
        assert(!clear(d.x,-d.s,d.level))
      }
      pass(crew,route[0])
+     assert.equal(portL.progress,0)
      follow(route.slice(1))
+     assert.equal(portL.progress,1)
+     sys.set(portL,false)
+     sys.advance(1)
      pass(store,[x+into*1.15,s,'i'])
      pass(store,route.at(-1))
      follow(route.slice(0,-1).reverse())
+     assert.equal(portL.progress,1)
+     sys.set(portL,false)
+     sys.advance(1)
      pass(crew,[-8.2254,crew.s,'E'])
      through++
    }

@@ -11,8 +11,11 @@ const mid=args.includes('--amidships')
 const saloon=args.includes('--saloon'),cabin=args.includes('--cabins')
 const branch=args.includes('--branch')
 const lower=args.includes('--lower'),fire=args.includes('--fire')
+const cold519=args.includes('--cold519'),cross519=!cold519&&args.includes('--cross519'),store519=cross519||cold519
+const mail518=args.includes('--mail518')
 const provision=args.includes('--provision516')
-const board=args.includes('--board510'),portJ=args.includes('--port508'),gateJ=portJ||args.includes('--gate508')
+const portL=args.includes('--port512'),gateL=portL||args.includes('--stbd512')
+const boardFore=args.includes('--board514'),board=boardFore||args.includes('--board510'),portJ=args.includes('--port508'),gateJ=portJ||args.includes('--gate508')
 const gateM=args.includes('--gate504'),turnM=args.includes('--turn504'),engine=args.includes('--engine507')
 const gateN=args.includes('--gate500'),windowE=args.includes('--light501'),grille=args.includes('--grille502')
 const forwardFire=args.includes('--fires499'),portCell=args.includes('--door496'),c45=args.includes('--door498')
@@ -26,8 +29,8 @@ const linen=args.includes('--linen'),stairCabin=args.includes('--stair-cabin')
 const court=args.includes('--court'),spur=args.includes('--spur')
 const core=args.includes('--core'),gCross=core||args.includes('--g-crossing'),crossing=gCross||args.includes('--crossing')
 const inner=args.includes('--inner492'),press=args.includes('--press494')
-const level=provision?'i':board?'B':gateJ?'m':gateM||turnM?'l':gateN?'l':windowE?'E':grille?'C':portCell?'f':c45?'C':inner?'f':press?'C':grip?'d':gate||sideLight?'f':linen?'C':stairCabin||court||spur||gCross?'g':crossing?'f':stern?'h':fore?'W':hands?'g':third?'f':fire||machinery?'ER':saloon?'d':cabin?'C':bridge||mid?'B':aft?'l':'E'
-url.searchParams.set('start',provision?'PROVISION516':board?'BOARD510':portJ?'FPORT508':gateJ?'FGALLEY':gateM?'FM504':turnM?'FTURN504':gateN?'NPORT500':windowE?'EPORT501':grille?'GRILLE502':portCell?'FD496':c45?'DOOR498':inner?'FINNER492':press?'PRESS494':gate?'CPORT488':grip?'DGRIP490':sideLight?'FSPUR489':linen?'LINEN486':stairCabin?'GCAB484':spur?'GHATCH480':court?'GCLEAR478':core?'GCORE472':gCross?'GCROSS468':crossing?'FCROSS464':stern?'FSTERN':seamen?'ESEAMEN460':fore?'3':hands?'GWATCH456':third?'FWATCH452':watches?'EWATCH448':branch?'EBRANCH413':lower?'LANE426':fire?'BOILER3':saloon?'SALOON418':cabin?'CPORT':mid?'BMID':bridge?'BGRAND':aft?'FROOMS':'GRANDE')
+const level=store519?'AftStore':gateL?'E':mail518?'g':provision?'i':board?'B':gateJ?'m':gateM||turnM?'l':gateN?'l':windowE?'E':grille?'C':portCell?'f':c45?'C':inner?'f':press?'C':grip?'d':gate||sideLight?'f':linen?'C':stairCabin||court||spur||gCross?'g':crossing?'f':stern?'h':fore?'W':hands?'g':third?'f':fire||machinery?'ER':saloon?'d':cabin?'C':bridge||mid?'B':aft?'l':'E'
+url.searchParams.set('start',cold519?'COLD519':cross519?'CROSS519':portL?'EPORT512':gateL?'ESTBD512':mail518?'MAIL518':provision?'PROVISION516':boardFore?'BOARD514':board?'BOARD510':portJ?'FPORT508':gateJ?'FGALLEY':gateM?'FM504':turnM?'FTURN504':gateN?'NPORT500':windowE?'EPORT501':grille?'GRILLE502':portCell?'FD496':c45?'DOOR498':inner?'FINNER492':press?'PRESS494':gate?'CPORT488':grip?'DGRIP490':sideLight?'FSPUR489':linen?'LINEN486':stairCabin?'GCAB484':spur?'GHATCH480':court?'GCLEAR478':core?'GCORE472':gCross?'GCROSS468':crossing?'FCROSS464':stern?'FSTERN':seamen?'ESEAMEN460':fore?'3':hands?'GWATCH456':third?'FWATCH452':watches?'EWATCH448':branch?'EBRANCH413':lower?'LANE426':fire?'BOILER3':saloon?'SALOON418':cabin?'CPORT':mid?'BMID':bridge?'BGRAND':aft?'FROOMS':'GRANDE')
 const fault=args.includes('--fault'),fineFault=args.includes('--fine-fault')
 if(fineFault)assert(stern&&!fault,'Use --stern with --fine-fault')
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
@@ -77,7 +80,7 @@ try{
    await page.goto(url.href)
    await page.locator('#notice').waitFor({state:'hidden'})
    await page.keyboard.press('p')
-   if((bridge||mid||watches||third||fore||hands||stern||seamen||crossing||court||spur||linen||stairCabin||inner||press||gate||grip||sideLight||forwardFire||portCell||c45||gateN||windowE||grille||gateM||turnM||engine||gateJ||board||provision)&&compact)await page.keyboard.press('Space')
+   if((bridge||mid||watches||third||fore||hands||stern||seamen||crossing||court||spur||linen||stairCabin||inner||press||gate||grip||sideLight||forwardFire||portCell||c45||gateN||windowE||grille||gateM||turnM||engine||gateL||gateJ||board||provision||mail518||store519)&&compact)await page.keyboard.press('Space')
    if(speed===1)await page.click('#speed')
    const stats=page.locator('#stats')
    await page.waitForFunction(v=>JSON.parse(document.getElementById('stats').dataset.stream||'{}').speed===v,speed)
@@ -100,13 +103,13 @@ try{
    // The F Deck aisle traverses three furniture boundaries in both directions.
    // Open the two real port baize doors on approach. Holding forward at
    // either closed leaf correctly stops the walker short of the boundary.
-   if(third||hands||seamen||court||linen||stairCabin||inner||press||gate||grip||portCell||c45||gateN||grille||gateM||gateJ||board){
-     const label=board?'Boarding lobby':gateJ?'J bulkhead':gateM?'M bulkhead':gateN?'N bulkhead':grille?'C-80':portCell?'F Deck · Forward compartment beside D':c45?'C-45':inner?'F Deck · Third-class cabin beside casing':press?'Starboard wardrobe 57 fore':gate?'C bulkhead':grip?'D-42':linen?'Starboard linen press':stairCabin?'G Deck · Third-class cabin beside stair':court?'G Deck · Third-class room by court':seamen?'E Deck · Seamen’s quarters':hands?'G Deck · Leading firemen':'F Deck · Firemen’s third watch'
+   if(store519||third||hands||seamen||court||linen||stairCabin||inner||press||gate||grip||portCell||c45||gateN||grille||gateM||gateL||gateJ||board){
+     const label=cold519?'Orlop · Refrigerated store':cross519?'Orlop · Starboard provision vestibule':boardFore?'Forward Grand · boarding lobby':board?'Boarding lobby':gateL?'L bulkhead':gateJ?'J bulkhead':gateM?'M bulkhead':gateN?'N bulkhead':grille?'C-80':portCell?'F Deck · Forward compartment beside D':c45?'C-45':inner?'F Deck · Third-class cabin beside casing':press?'Starboard wardrobe 57 fore':gate?'C bulkhead':grip?'D-42':linen?'Starboard linen press':stairCabin?'G Deck · Third-class cabin beside stair':court?'G Deck · Third-class room by court':seamen?'E Deck · Seamen’s quarters':hands?'G Deck · Leading firemen':'F Deck · Firemen’s third watch'
      const button=page.locator('#doorAction')
      await button.filter({hasText:'Open · '+label}).click({timeout:20000})
      await button.filter({hasText:'Close · '+label}).waitFor({timeout:15000})
    }
-   const route=provision?[['w',162.25],['s',159.23]]:board?[['w',-7.12],['s',-9.00]]:gateJ?[['w',110.03],['s',109.15]]:gateM?[['w',157.49],['s',159.08]]:turnM?[['w',5.86],['s',-3.45]]:gateN?[['w',178.51],['s',176.72]]:windowE?[['w',10.25],['s',8.45]]:grille?[['w',-9.30],['s',-7.94]]:portCell?[['w',-7.03],['s',-5.68]]:c45?[['w',4.05],['s',5.54]]:inner?[['w',29.23],['s',28.21]]:press?[['w',73.57],['s',72.85]]:gate?[['w',7.55],['s',5.95]]:grip?[['w',-4.48],['s',-5.99]]:sideLight?[['w',-10.53],['s',-7.35]]:linen?[['w',6.42],['s',7.52]]:stairCabin?[['w',-2.24],['s',-.51]]:spur?[['w',8.05],['s',5.75]]:court?[['w',15.8],['s',14.30]]:core?[['w',-4.20],['s',3.78]]:crossing?[['w',-4.15],['s',4.10]]:stern?[['w',196],['s',202]]:seamen?[['w',-3.8],['s',-4.9]]:fore?[['w',4.75],['s',-2.7]]:third||hands?[['w',-16.85],['s',-11.35]]:watches?[['w',-15],['s',-11.7]]:machinery?[['w',threshold]]:branch?[['d',46],['a',19.95]]:lower?[['w',175],['s',151]]:fire?[['w',79.38],['s',77.75]]:saloon?[['w',98],['s',77]]:cabin?[['w',73],['s',60]]:mid?[['a',76],['d',117],['a',89]]:bridge?[['s',26],['w',48.6,'Baize door · port'],['w',62.6,'Forward baize door · port'],['w',67],['s',46]]:aft?[['w',175],['s',160]]:[['d',68],['a',61]]
+   const route=cold519?[['w',175.8],['s',173.36]]:cross519?[['w',5.26],['s',2.43]]:gateL?[['w',142.4],['s',139.3]]:mail518?[['w',15.02],['s',18.78]]:provision?[['w',162.25],['s',159.23]]:board?[['w',-7.12],['s',-9.00]]:gateJ?[['w',110.03],['s',109.15]]:gateM?[['w',157.49],['s',159.08]]:turnM?[['w',5.86],['s',-3.45]]:gateN?[['w',178.51],['s',176.72]]:windowE?[['w',10.25],['s',8.45]]:grille?[['w',-9.30],['s',-7.94]]:portCell?[['w',-7.03],['s',-5.68]]:c45?[['w',4.05],['s',5.54]]:inner?[['w',29.23],['s',28.21]]:press?[['w',73.57],['s',72.85]]:gate?[['w',7.55],['s',5.95]]:grip?[['w',-4.48],['s',-5.99]]:sideLight?[['w',-10.53],['s',-7.35]]:linen?[['w',6.42],['s',7.52]]:stairCabin?[['w',-2.24],['s',-.51]]:spur?[['w',8.05],['s',5.75]]:court?[['w',15.8],['s',14.30]]:core?[['w',-4.20],['s',3.78]]:crossing?[['w',-4.15],['s',4.10]]:stern?[['w',196],['s',202]]:seamen?[['w',-3.8],['s',-4.9]]:fore?[['w',4.75],['s',-2.7]]:third||hands?[['w',-16.85],['s',-11.35]]:watches?[['w',-15],['s',-11.7]]:machinery?[['w',threshold]]:branch?[['d',46],['a',19.95]]:lower?[['w',175],['s',151]]:fire?[['w',79.38],['s',77.75]]:saloon?[['w',98],['s',77]]:cabin?[['w',73],['s',60]]:mid?[['a',76],['d',117],['a',89]]:bridge?[['s',26],['w',48.6,'Baize door · port'],['w',62.6,'Forward baize door · port'],['w',67],['s',46]]:aft?[['w',175],['s',160]]:[['d',68],['a',61]]
    for(const [key,end,door] of route){
      if(bridge||mid)console.log('B Deck',key,end,door||'')
      await page.keyboard.down(key)
@@ -114,7 +117,7 @@ try{
        await page.waitForFunction(([sign,s,axis])=>{
          const frame=document.getElementById('stats').walkFrames.at(-1)
          return frame.ready&&sign*(frame[axis]-s)>=0
-       },[(['w','d'].includes(key)?1:-1)*(watches||third||hands||stern||crossing||linen||stairCabin||sideLight||portCell||c45||grille||gateM?-1:1),end,crossing||spur||linen||grip||sideLight||portCell||c45||windowE||grille||turnM||board?'x':'station'])
+       },[(['w','d'].includes(key)?1:-1)*(watches||third||hands||stern||crossing||linen||stairCabin||sideLight||portCell||c45||grille||gateM||mail518?-1:1),end,crossing||spur||linen||grip||sideLight||portCell||c45||windowE||grille||turnM||board||cross519?'x':'station'])
      }finally{await page.keyboard.up(key)}
      if(door){
        const button=page.locator('#doorAction')
@@ -143,6 +146,17 @@ try{
      if(turnM)assert(frames.some(f=>f.ready&&f.x>=route[0][1])&&state.point.x<=route[1][1])
      console.log(gateM?'M door':turnM?'M passage':'N door',compact?'compact':'desktop','no engine request')
    }
+   if(store519){
+     const axis=cross519?'x':'station'
+     assert(frames.some(f=>f.ready&&f[axis]>=route[0][1])&&state.point[axis]<=route[1][1])
+     console.log(cross519?'Provision vestibule':'Cold store',compact?'compact':'desktop',frames.length,'samples')
+   }
+   if(mail518){
+     assert(frames.some(f=>f.ready&&f.level==='Mail'&&f.station<=15.02))
+     assert(frames.some(f=>f.ready&&typeof f.level==='number'&&f.station>15.90&&f.station<18.34))
+     assert(state.point.level==='g'&&state.point.station>=18.78)
+     console.log('Mail hold stair',compact?'compact':'desktop',frames.length,'samples')
+   }
    if(provision){
      assert(frames.some(f=>f.ready&&f.level==='AftStore'&&f.station>=162.25))
      assert(frames.some(f=>f.ready&&typeof f.level==='number'&&f.station>159.51&&f.station<161.81))
@@ -150,9 +164,9 @@ try{
      assert.deepEqual(state.failures,[])
      console.log('Port provisions stair',compact?'compact':'desktop',frames.length,'samples')
    }
-   if(inner||press||gateN||gateJ){
+   if(inner||press||gateN||gateL||gateJ){
      assert(frames.some(f=>f.ready&&f.station>=route[0][1])&&state.point.station<=route[1][1])
-     console.log(gateJ?'J bulkhead':gateN?'N bulkhead':inner?'F inboard':'C wardrobe',compact?'compact':'desktop',frames.length,'samples')
+     console.log(gateL?'L bulkhead':gateJ?'J bulkhead':gateN?'N bulkhead':inner?'F inboard':'C wardrobe',compact?'compact':'desktop',frames.length,'samples')
    }
    if(grip||sideLight||portCell||c45||windowE||grille||board){
      const sign=grip||windowE||board?1:-1
@@ -244,7 +258,7 @@ try{
      peakPending:peak('pending'),longestWaitMs:peak('wait'),processedBytes:state.processedBytes,
      totalWaitMs:state.totalWaitMs,evictions:state.unloaded,failures:state.failures}))
    for(const f of frames){
-     const onStair=provision&&(f.level==='AftStore'||(typeof f.level==='number'&&f.station>=159.51&&f.station<=161.81))
+     const onStair=mail518&&(f.level==='Mail'||(typeof f.level==='number'&&f.station>=15.90&&f.station<=18.34))||provision&&(f.level==='AftStore'||(typeof f.level==='number'&&f.station>=159.51&&f.station<=161.81))
      assert(!f.lost&&(f.level===level||onStair)&&f.pending<=2,JSON.stringify(f))
      assert.deepEqual(f.missing,f.uncovered)
      assert.equal(f.ready,!f.blocked)

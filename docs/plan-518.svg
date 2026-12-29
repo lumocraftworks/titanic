@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 666" role="img" aria-labelledby="title desc">
+<title id="title">Mail stair between the G Deck post office and Orlop</title>
+<desc id="desc">The fitted lower flight returns forward from a common landing with the F flight. The 1911 drawing suggests a different location of the upper flight. A section distinguishes the fitted floor from No. 3 cargo below.</desc>
+<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#00766d"/></marker></defs>
+<rect width="100%" height="100%" fill="#faf8ef"/>
+<g font-family="system-ui,sans-serif" fill="#193845">
+<text x="43.00" y="47.00" font-size="26" text-anchor="start" font-weight="700" fill="#193845">518   /   A second flight below the post office</text>
+<text x="43.00" y="77.00" font-size="16" text-anchor="start" font-weight="400" fill="#193845">Starboard side   ·   Forward to the left   ·   Model metres   ·   The stair hand remains uncertain</text>
+<path d="M43.00 98.00L1057.00 98.00" stroke="#7a8d94" stroke-width="1" />
+<path d="M547.00 115.00L547.00 595.00" stroke="#7a8d94" stroke-width="1" />
+<text x="43.00" y="134.00" font-size="17" text-anchor="start" font-weight="650" fill="#193845">PLAN   ·   G DECK</text>
+<text x="578.00" y="134.00" font-size="17" text-anchor="start" font-weight="650" fill="#193845">SECTION   ·   MAIL HOLD</text>
+<path d="M294.49 241.83L454.95 241.83" stroke="#ae4b2b" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M294.49 339.81L454.95 339.81" stroke="#ae4b2b" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="140.42" y="349.04" width="208.74" height="79.52" fill="#d8e7e8" stroke="#416975" stroke-width="1.5"/>
+<path d="M157.82 349.04L157.82 428.56" stroke="#7a8d94" stroke-width="1" />
+<path d="M175.21 349.04L175.21 428.56" stroke="#7a8d94" stroke-width="1" />
+<path d="M192.60 349.04L192.60 428.56" stroke="#7a8d94" stroke-width="1" />
+<path d="M210.00 349.04L210.00 428.56" stroke="#7a8d94" stroke-width="1" />
+<path d="M227.40 349.04L227.40 428.56" stroke="#7a8d94" stroke-width="1" />
+<path d="M244.79 349.04L244.79 428.56" stroke="#7a8d94" stroke-width="1" />
+<path d="M262.18 349.04L262.18 428.56" stroke="#7a8d94" stroke-width="1" />
+<path d="M279.58 349.04L279.58 428.56" stroke="#7a8d94" stroke-width="1" />
+<path d="M296.98 349.04L296.98 428.56" stroke="#7a8d94" stroke-width="1" />
+<path d="M314.37 349.04L314.37 428.56" stroke="#7a8d94" stroke-width="1" />
+<path d="M331.76 349.04L331.76 428.56" stroke="#7a8d94" stroke-width="1" />
+<text x="132.42" y="393.80" font-size="16" text-anchor="end" font-weight="600" fill="#193845">From F</text>
+<rect x="273.90" y="279.46" width="173.24" height="59.64" fill="#d8e7e8" stroke="#416975" stroke-width="1.5"/>
+<path d="M288.34 279.46L288.34 339.10" stroke="#7a8d94" stroke-width="1" />
+<path d="M302.77 279.46L302.77 339.10" stroke="#7a8d94" stroke-width="1" />
+<path d="M317.21 279.46L317.21 339.10" stroke="#7a8d94" stroke-width="1" />
+<path d="M331.65 279.46L331.65 339.10" stroke="#7a8d94" stroke-width="1" />
+<path d="M346.08 279.46L346.08 339.10" stroke="#7a8d94" stroke-width="1" />
+<path d="M360.52 279.46L360.52 339.10" stroke="#7a8d94" stroke-width="1" />
+<path d="M374.96 279.46L374.96 339.10" stroke="#7a8d94" stroke-width="1" />
+<path d="M389.39 279.46L389.39 339.10" stroke="#7a8d94" stroke-width="1" />
+<path d="M403.83 279.46L403.83 339.10" stroke="#7a8d94" stroke-width="1" />
+<path d="M418.27 279.46L418.27 339.10" stroke="#7a8d94" stroke-width="1" />
+<path d="M432.70 279.46L432.70 339.10" stroke="#7a8d94" stroke-width="1" />
+<text x="265.90" y="314.28" font-size="16" text-anchor="end" font-weight="600" fill="#193845">To Orlop</text>
+<rect x="278.16" y="261.71" width="179.63" height="97.98" fill="none" stroke="#ae4b2b" stroke-width="2" stroke-dasharray="6 3"/>
+<path d="M87.88 388.80L469.15 388.80" stroke="#00766d" stroke-width="3" />
+<path d="M469.15 388.80L469.15 309.28" stroke="#00766d" stroke-width="3" />
+<path d="M469.15 309.28L259.70 309.28" stroke="#00766d" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="469.15" y="454.80" font-size="15" text-anchor="middle" font-weight="550" fill="#00766d">Landing</text>
+<text x="61.00" y="201.00" font-size="15" text-anchor="start" font-weight="400" fill="#193845">Inboard mail passage</text>
+<path d="M64.00 484.00L98.00 484.00" stroke="#ae4b2b" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="110.00" y="490.00" font-size="15" text-anchor="start" font-weight="400" fill="#193845">1911 G axes and Orlop symbol outline</text>
+<path d="M64.00 518.00L98.00 518.00" stroke="#00766d" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="110.00" y="524.00" font-size="15" text-anchor="start" font-weight="400" fill="#193845">Fitted walk via the landing at 18.65 m</text>
+<path d="M64.00 559.00L135.00 559.00" stroke="#193845" stroke-width="3" />
+<text x="147.00" y="565.00" font-size="15" text-anchor="start" font-weight="400" fill="#193845">1 m</text>
+<path d="M591.00 493.00L1042.00 493.00" stroke="#193845" stroke-width="6" />
+<path d="M591.00 503.08L1042.00 503.08" stroke="#7a8d94" stroke-width="2" />
+<path d="M591.00 209.86L667.08 209.98" stroke="#193845" stroke-width="7" />
+<path d="M950.44 217.26L1042.00 219.72" stroke="#193845" stroke-width="7" />
+<text x="595.00" y="173.00" font-size="16" text-anchor="start" font-weight="550" fill="#193845">G Deck at the stair head   ·   −13.838 m</text>
+<path d="M677.16 470.02L677.16 493.00" stroke="#00766d" stroke-width="2" />
+<path d="M677.16 470.02L699.93 470.02" stroke="#00766d" stroke-width="4" />
+<path d="M699.93 447.05L699.93 470.02" stroke="#00766d" stroke-width="2" />
+<path d="M699.93 447.05L722.71 447.05" stroke="#00766d" stroke-width="4" />
+<path d="M722.71 424.07L722.71 447.05" stroke="#00766d" stroke-width="2" />
+<path d="M722.71 424.07L745.48 424.07" stroke="#00766d" stroke-width="4" />
+<path d="M745.48 401.09L745.48 424.07" stroke="#00766d" stroke-width="2" />
+<path d="M745.48 401.09L768.25 401.09" stroke="#00766d" stroke-width="4" />
+<path d="M768.25 378.11L768.25 401.09" stroke="#00766d" stroke-width="2" />
+<path d="M768.25 378.11L791.03 378.11" stroke="#00766d" stroke-width="4" />
+<path d="M791.03 355.14L791.03 378.11" stroke="#00766d" stroke-width="2" />
+<path d="M791.03 355.14L813.80 355.14" stroke="#00766d" stroke-width="4" />
+<path d="M813.80 332.16L813.80 355.14" stroke="#00766d" stroke-width="2" />
+<path d="M813.80 332.16L836.57 332.16" stroke="#00766d" stroke-width="4" />
+<path d="M836.57 309.18L836.57 332.16" stroke="#00766d" stroke-width="2" />
+<path d="M836.57 309.18L859.35 309.18" stroke="#00766d" stroke-width="4" />
+<path d="M859.35 286.21L859.35 309.18" stroke="#00766d" stroke-width="2" />
+<path d="M859.35 286.21L882.12 286.21" stroke="#00766d" stroke-width="4" />
+<path d="M882.12 263.23L882.12 286.21" stroke="#00766d" stroke-width="2" />
+<path d="M882.12 263.23L904.89 263.23" stroke="#00766d" stroke-width="4" />
+<path d="M904.89 240.25L904.89 263.23" stroke="#00766d" stroke-width="2" />
+<path d="M904.89 240.25L927.67 240.25" stroke="#00766d" stroke-width="4" />
+<path d="M927.67 217.27L927.67 240.25" stroke="#00766d" stroke-width="2" />
+<path d="M927.67 217.27L950.44 217.27" stroke="#00766d" stroke-width="4" />
+<text x="838.00" y="396.00" font-size="17" text-anchor="start" font-weight="650" fill="#193845">12 rises</text>
+<text x="838.00" y="423.00" font-size="16" text-anchor="start" font-weight="400" fill="#193845">205 mm each</text>
+<text x="598.00" y="537.00" font-size="16" text-anchor="start" font-weight="550" fill="#193845">Mail floor   −16.300 m</text>
+<text x="598.00" y="563.00" font-size="16" text-anchor="start" font-weight="400" fill="#193845">No. 3 cargo roof   −16.390 m</text>
+<path d="M43.00 606.00L1057.00 606.00" stroke="#7a8d94" stroke-width="1" />
+<text x="43.00" y="638.00" font-size="16" text-anchor="start" font-weight="400" fill="#193845">The paired flights and their landing are a trial fit. The route ends inside the mail hold above the closed cargo roof.</text>
+</g>
+</svg>

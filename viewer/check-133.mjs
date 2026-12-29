@@ -31,7 +31,12 @@ try{
     const s=atlas.bulkheads[name]
     const link=atlas.links.find(row=>row.id==='X'+id)
     assert.equal(link.kind,'bulkhead')
-    assert.equal(link.width,null)
+    if(name==='L'){
+      assert.equal(link.width,id===167?1.3716:.9144)
+      const d=sys.leaves.find(o=>o.gate512===link.id)
+      assert(d&&!clear(x,-s,'E')&&sys.set(d,true))
+      sys.advance(1)
+    }else assert.equal(link.width,null)
     assert.match(link.grade,/inferred/)
     assert.deepEqual(link.points,[['E',s,x,'E']])
     assert.equal(link.spaces.length,1)

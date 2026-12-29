@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 719" role="img" aria-labelledby="title desc">
+<title id="title">The forward boarding pairs at the Grand Staircase</title>
+<desc id="desc">The upper plan shows both port leaves opening upward, toward the side of the ship. The starboard pair opens downward. The detailed section shows how the moving leaf pivots at its barrel rather than the wall centre.</desc>
+<defs>
+ <g id="port" fill="none" stroke="#007469">
+  <path d="M-101.27 -8.45V-109.46M101.27 -8.45V-109.46" stroke-width="8"/>
+  <path d="M-101.27 -109.46A101.01 101.01 0 0 1 -.26 -8.45M.26 -8.45A101.01 101.01 0 0 1 101.27 -109.46" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M-180 0H-109.2M109.2 0H180" stroke="#1e4050" stroke-width="14"/>
+  <path d="M-109.2 0H-101.27M101.27 0H109.2" stroke="#a74b24" stroke-width="12"/>
+  <circle cx="-101.27" cy="-8.45" r="4.5" stroke-width="2" fill="#faf8ef"/>
+  <circle cx="101.27" cy="-8.45" r="4.5" stroke-width="2" fill="#faf8ef"/>
+ </g>
+</defs>
+<rect width="1100" height="719" fill="#faf8ef"/>
+<g font-family="system-ui,sans-serif" font-size="17" fill="#163c4c">
+ <text x="48" y="46" letter-spacing="3" font-size="15">514    /    B DECK    •    FIRST-CLASS ENTRANCE</text>
+ <text x="48" y="99" font-family="Georgia,serif" font-size="37">Putting the forward doors on their hinge pins</text>
+ <path d="M48 130H1052" stroke="#bdc3bc"/>
+ <text x="48" y="171" font-weight="600">Entrance plan</text>
+ <text x="445" y="171" text-anchor="end">Bow →</text>
+ <text x="245" y="212" text-anchor="middle">Port boarding space  /  X1177</text>
+ <use href="#port" transform="translate(245 346)"/>
+ <text x="245" y="390" text-anchor="middle" font-weight="600">Grand Staircase lobby</text>
+ <text x="245" y="416" text-anchor="middle">Station 56.67 m</text>
+ <use href="#port" transform="translate(245 451) scale(1 -1)"/>
+ <text x="245" y="598" text-anchor="middle">Starboard boarding space  /  X1178</text>
+ <path d="M486 168V615" stroke="#bdc3bc"/>
+ <text x="533" y="171" font-weight="600">One jamb in plan  /  fitted detail</text>
+ <text x="533" y="213">Outboard ↑</text>
+ <!-- 2 px per mm. Origin at s = hinge, y = wall centre. -->
+ <g transform="translate(740 417)">
+  <path d="M-205 -128H-122V128H-205" fill="#d6dcd9"/>
+  <rect x="-122" y="-100" width="66" height="200" fill="#c89267" stroke="#994b28"/>
+  <rect x="-56" y="28" width="68" height="72" fill="#dcb393" stroke="#994b28"/>
+  <rect x="0" y="-135" width="296" height="130" fill="#8cc4ba" stroke="#007469" stroke-width="2"/>
+  <path d="M-205 0H296" stroke="#163c4c" stroke-width="1.5" stroke-dasharray="8 4"/>
+  <circle cy="-130" r="34" fill="#f4f0df" stroke="#007469" stroke-width="4"/>
+  <circle cy="-130" r="6" fill="#007469"/>
+  <path d="M0 -130L66 -183H83" stroke="#163c4c" stroke-width="1.5" fill="none"/>
+  <text x="93" y="-177">Hinge axis</text>
+  <path d="M53 -130V0M44 -130H62M44 0H62" stroke="#163c4c" stroke-width="2"/>
+  <text x="67" y="-86" font-weight="600">65 mm</text>
+  <text x="67" y="-48">Closed leaf</text>
+  <text x="67" y="27">Wall centreline</text>
+  <path d="M-122 156H0M-122 145V167M0 145V167" stroke="#163c4c" stroke-width="2"/>
+  <text x="16" y="162">61 mm jamb allowance</text>
+ </g>
+ <path d="M48 633H1052" stroke="#bdc3bc"/>
+ <text x="48" y="674">The exhibit supports the outboard swings. The lobby depth is compressed here. Jamb dimensions are estimates.</text>
+</g></svg>

@@ -69,7 +69,10 @@ for(const [i,[name,hand,a,b,l,r,s]] of nav.casing50.entries()){
        // The aft end of 301 and fore end of 304 are 80 mm apart.
        // Start in the 6 mm gap for the two rays from the outside.
        const paired=(id===301&&side==='aft'&&sign<0)||(id===304&&side==='fore'&&sign>0)
-       const gap=side==='high'?.122:paired?.04:.057
+       // The L slide pocket begins at 140.884. Probe the landing
+       // from the 7 mm gap behind its aft face at 140.877.
+       const pocket=id===299&&side==='aft'&&sign<0
+       const gap=side==='high'?.122:paired||pocket?.04:.057
        for(const h of [.004,1.54,2.396]){
          const d=cast('shell.chalk',X-dx*gap,S-ds*gap,h,dx,ds,0,.18)
          test(side+':'+h+':'+sign,d,gap-half)
@@ -116,6 +119,10 @@ try{
     minGap=Math.min(minGap,Math.max(X-x,x-Y,A-t,t-B))
   }
   for(const speed of [1,3,6]){
+    // Study 512 separately verifies the closed stop, targeting and
+    // movement at L. Keep the approach on this side open for the room test.
+    for(const d of sys.leaves.filter(d=>d.gate512))sys.set(d,Math.sign(d.x)===hand)
+    sys.advance(1)
     const p={level:'E',x:path[0][0],y:-path[0][1]}
     function eye(){
       return {x:p.x,y:floor(p.x,p.y,'E')+1.55,z:-p.y}
