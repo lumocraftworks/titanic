@@ -7,6 +7,9 @@ from fittings import Parts
 DIVISIONS=[-22.6292,-8.9132,6.6316,158.422,177.6244,194.0836]
 
 def limits(no,a,b):
+    if no==6:
+        from frame632 import grid
+        return grid(DIVISIONS[5],a,b)
     if no==2:
         from frame626 import grid
         return grid(DIVISIONS[2],a,b)

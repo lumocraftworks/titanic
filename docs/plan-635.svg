@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 402" role="img" aria-labelledby="t d">
+<title id="t">Cabin bunks in two forward F Deck downloads</title>
+<desc id="d">Only the combined savings of 313 bytes exceed the cost of 268. The margin is 45 bytes.</desc>
+<rect width="900" height="402" fill="#faf7ef"/>
+<g fill="#183746" font-family="system-ui,sans-serif" font-size="20">
+<text x="34" y="48" font-size="28" font-weight="bold">Would sharing the two bunk shapes help?</text>
+<text x="34" y="87">Additional compressed bytes saved over the best local choice</text>
+<path fill="#14736f" d="M208 134h282v28H208z M208 198h187.5v28H208z M208 262h469.5v28H208z"/>
+<path d="M610 115V312" stroke="#a14321" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="621" y="127" fill="#a14321">Cost of shapes · 268</text>
+<text x="34" y="155">F1 alone</text><text x="503" y="155">188</text>
+<text x="34" y="219">F2 alone</text><text x="408" y="219">125</text>
+<text x="34" y="283">Both files</text><text x="690" y="283">313</text>
+<path d="M34 330H866" stroke="#183746"/>
+<text x="34" y="370" font-weight="bold">Net saving with both files · 45 bytes before request overhead</text></g></svg>

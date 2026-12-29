@@ -135,6 +135,8 @@ def build(ctx):
             # 338. Close the Orlop flat to P independently of the
             # shortened cargo lining. No floor navigation in this strip.
             from return338 import PEAK
+            from frame632 import fit
+            fit(ctx,frame204.DIVISIONS[5],sections,heights)
             for hand in (-1,1):
                 wall([(0,b,0),(hand*breadth(b,0),b,0),
                       (hand*breadth(PEAK,0),PEAK,0),(0,PEAK,0)],'deck')

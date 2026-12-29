@@ -37,6 +37,8 @@ for(const name of ['RECESS616','MEDPORT','MEDSTBD','CREWPORT','CREWSTBD','CREWSU
  assert.equal(zone(x,y,k),label)
  assert(clear(x,y,k))
 }
+// Other regional checks can load while the GLBs are being read.
+useDoorCollision(null)
 const shell=process.argv.includes('--shell-only')
 const bound=new Box3(new Vector3(-4.5,-3.7,-5),new Vector3(4.5,.4,1))
 const meshes=[],parts=new Group()
@@ -102,6 +104,7 @@ function tripsFor(path){
    trips++
  }
 }
+useDoorCollision(sys.blocks)
 tripsFor(cross)
 for(const sign of [-1,1])tripsFor([[sign*3.99,.8,'W'],[sign*3.99,-.40,'L']])
 for(const d of doors)sys.set(d,true)
@@ -136,6 +139,7 @@ for(const sign of [-1,1]){
 }
 // The walk across the well must remain usable with the crew doors shut.
 // Test only graph edges in the 0.4 m return, excluding the way around No. 2.
+useDoorCollision(null)
 const {default:graph}=await import('../docs/spaces/paths37.json',{with:{type:'json'}})
 const index=x=>graph.findIndex(([a,b,k,d])=>a===x&&b===-4&&k==='L'&&d==='C')
 const left=index(-36),right=index(36)

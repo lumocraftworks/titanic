@@ -301,6 +301,8 @@ def build(q,nav,box,batches,deck,face):
     engineAccess(ctx)
     from cargo37 import build as cargo
     cargo(ctx)
+    from stays633 import fit as stiffen_c
+    stiffen_c(ctx)
     from mail518 import build as mail_hold
     mail_hold(ctx)
     from specie612 import build as specie_room

@@ -51,14 +51,18 @@ function vertical(x,s,low=foot.y,high=exit.y){
 const hull=h=>h.id.startsWith('Hull_stations')
 const line=cast(foot,exit)
 const stop=line.find(h=>h.id==='shell.MachineryRoom.chalk')
-const frame=line.find(h=>h.id==='stern.HoldFrame204.iron')
-assert(!stop&&frame) // 340 removed the artificial stop. No. 6 still blocks the diagonal.
+// Study 632. The revised frames miss the centre ray, but the aft
+// edge of a 420 mm body hits 124 aft before reaching the ceiling.
+const aft=new Vector3(0,0,.21)
+const rib=h=>h.id==='stern.HoldFrame204.iron'
+const frame=cast(foot.clone().add(aft),exit.clone().add(aft)).find(rib)
+assert(!stop&&!line.some(rib)&&frame&&Math.abs(frame.p.z-204.7516)<.08)
 assert(line.some(h=>h.id==='shell.Hold6.deck')&&line.some(h=>h.id==='shell.Hold6.chalk'))
 const cross=foot.clone().lerp(exit,(P-foot.z)/(exit.z-foot.z))
 const gap=floor(cross.x,-P,'V')-cross.y // V = aft D. Study 349 added support across P.
 assert(gap>1)
 console.log('Direct segment at P below fitted D by',fmt(gap),'m. Former tunnel stop removed.',
-            'No. 6 frame',fmt(frame.p.z))
+            'No. 6 frame at aft edge',fmt(frame.p.z))
 
 // The limit of the full-breadth inner bottom is a station control only.
 const limit=P-20*.3048

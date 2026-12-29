@@ -52,6 +52,11 @@ export function evidence(place,d){
    add('Access','The firemen’s tunnel divides the lower walk. No landing from it into No. 2 has been established.',['Wilding · exhibit 4-a','https://titanicinquiry.org/lol/depositions/wilding04.php'])
  }
 
+ if(['Orlop · Bulkhead C above the tunnel','No. 2 · Brackets at bulkhead C','Cargo inspection · No. 2','Orlop · No. 2 cargo or motor cars'].includes(title)){
+   add('Bulkhead','Wilding describes rolled stiffeners with brackets at both ends. The channel shape, side and position at C are reconstructed.',['Wilding · strengthening the bulkheads','https://www.titanicinquiry.org/lol/depositions/wilding02.php'])
+   add('Interval','The trial uses 29⅞ inches from a discussion of bulkhead D. No spacing has been established for C.',['Wilding · Q20640–42','https://www.titanicinquiry.org/BOTInq/BOTInq19Wilding05.php'])
+ }
+
  if(title==='Orlop · No. 2 cargo or motor cars'){
    add('Use','The joint plan reserves the space for cargo or motor cars. A particular vehicle or cargo is unconfirmed.',plateV)
    add('Hatches','The court profile shows a flush Orlop and raised edges above. Closed boards and frame details are fitted. No permanent ladder is located.',['Court exhibit 14b · profile',exhibit[1]])
@@ -112,7 +117,7 @@ export function evidence(place,d){
    add('Air pipe','Hemming heard the tank vent under the forecastle. The port position, straight lead and open end are estimates.',['Hemming · Questions 17723–30','https://www.titanicinquiry.org/BOTInq/BOTInq15Hemming01.php'])
  }
  if(/^Orlop · Forepeak store|^Forepeak G stores/.test(title)){
-   add('Framing','At the ends the builders used a frame and reverse bar. The angles follow the fitted shell. Their proportions are estimated.',['The Shipbuilder · Hull construction','https://www.encyclopedia-titanica.org/building-of-the-hulls.html'])
+   add('Framing','End frames with reverse bars, channel beams and bracket knees are documented. The sizes, beam spacing and frame around the scuttle are estimates.',['The Shipbuilder · Hull construction','https://www.encyclopedia-titanica.org/building-of-the-hulls.html'])
    add('Store','The Orlop plan places the dry store forward of the chain locker. The locker access has not been located.',plateV)
    add('Tank top','Hemming reached a dry storeroom on top of the tank. The intermediate scuttle and ladder positions are fitted. The tank remains sealed.',['Hemming · US inquiry','https://www.titanicinquiry.org/USInq/AmInq07Hemming01.php'])
  }
@@ -312,6 +317,11 @@ export function evidence(place,d){
    add('Use','Passenger passages flank the No. 6 cargo hatch. The passenger stair is farther aft.', ['The Shipbuilder · Plate V','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n320/mode/1up'])
    add('Layout','The fore and aft walls follow the plans. The removable cover, beam and fastening details show one possible arrangement at sea.', ['Hatchway study · J. Roches','https://www.encyclopedia-titanica.org/community/threads/open-or-enclosed-hatchways.31675/'])
    add('Access','Walk along either passage. No working ladder to the hold has been located here.', ['Exhibit 14b · Profile',exhibit[1]])
+ }else if(title==='No. 6 · Starboard frame under the hatch'){
+   add('Spacing','The keel ruler places the hatch centre above frame 115 aft. The frame pitch changes farther aft.', ['Exhibit 14b · Profile',exhibit[1]])
+   add('Side plates','The opposed marks on the plan suggest four pairs of webs. Their extent and shape remain estimates.',plateV)
+   add('Access','Cargo work required entry. The ladder side and availability at sea remain open questions.',['Carlisle · Hold access','https://titanicinquiry.org/lol/depositions/carlisle1.php'])
+
  }else if(title==='Cargo inspection · No. 6'){
    add('Use','The longitudinal profile places cargo over the after shaft tunnel.', ['Exhibit 14b · Profile',exhibit[1]])
    add('Layout','The aft lining stops an estimated 1.35 m before the peak tank. Its width and framing are inferred. The flat over the tunnel remains closed.', ['British inquiry · Structure','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepStructure.php'])
@@ -518,6 +528,10 @@ export function evidence(place,d){
      add('Opening','The A Deck strip shows single doors swinging toward the promenade. Width, exact position and panel design are estimates.',['Court exhibit 14b · A Deck strip',exhibit[1]])
    }else if(d.family==='GrandLobby'){
      add('Opening','Two pairs per side follow the boarding lobby plan. Leaf widths, round lights and hardware are estimates shared with the aft pair.',exhibit)
+   }else if(d.landing634){
+     add('Opening','The C plan shows two outward openings on each side of the covered promenade. Inspection stops at the ship’s side.',['Court exhibit 14b · C Deck',exhibit[1]])
+     add('Hinge','Both plans show forward hinges. The later profile reverses the after one. The exact hinge position and sill are estimates.',['Shipbuilder · Plate IV','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n318/mode/1up'])
+     add('Comparison','The model keeps the plan direction for both leaves.',['Read · shell profiles','https://titanic-cad-plans.website/titanic-plans/'])
    }else if(d.family==='GrandService'){
      add('Opening','The comparative plan suggests a port door and open starboard passage. Swing and fittings are estimated.',plans('E'))
    }else if(d.family==='GrandEntry'){

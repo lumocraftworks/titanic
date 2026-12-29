@@ -1,5 +1,7 @@
 # The hospital stair between C and D
 
+[Study 632](sprint632.md) revisits No. 6. The wider No. 6 survey now samples a 1.20 m interval across O. The two walks remain separate.
+
 From [the D medical passage](https://rmstitanic.app/explore/?start=CLINIC613) face aft and climb to [the C landing](https://rmstitanic.app/explore/?start=STAIR613). Open the outboard door to enter [the surgery](https://rmstitanic.app/explore/?start=ROOM613). Return down the flight and turn outboard past the door to [the isolation ward](https://rmstitanic.app/explore/?start=ISOLATION). These are the first- and second-class medical spaces. The [third-class dispensary](sprint608.md) is much farther aft.
 
 ![The medical stair going up aft, the two different C entrance readings and the closed divisions between Nos. 5 and 6 on the Orlop](plan-613.svg)

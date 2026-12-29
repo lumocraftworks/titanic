@@ -657,6 +657,7 @@ for(const path of nav.tween622.paths)roundTrip(path)
 for(const h of [-1,1])roundTrip([[h*3.59,-.40,'L'],[h*3.59,6.30,'W'],[wellAxis,6.30,'W']])
 for(const path of nav.frame626.paths)roundTrip(path)
 for(const path of store628)roundTrip(path)
+for(const path of nav.frame632.paths)roundTrip(path)
 results()
 if(process.argv.includes('--map'))(await import('./route-map.mjs')).drawRoutes(traces)
 if(process.argv.includes('--survey')){

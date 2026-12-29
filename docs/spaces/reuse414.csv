@@ -110,7 +110,7 @@ FlatSeat114,Review · pre-codec,2,7680,480,369,0,55443,32284,32284,after-deck-ho
 HallDuplex,Review · pre-codec,3,19584,870,177,0,154941,31955,31955,after-deck-engine
 Drive84,Review · pre-codec,6,8936,262,151,54,66989,31640,31846,amidships-deck-hold bridge-deck-hold
 Edge129,Review · pre-codec,3,7200,216,145,0,50087,31071,31071,stern-deck-lower
-HoldFrame204,Review · pre-codec,4,37208,1368,456,0,343868,31049,31049,after-deck-hold bow stern-deck-hold well
+HoldFrame204,Review · pre-codec,4,36224,1332,444,0,334996,30776,30776,after-deck-hold bow stern-deck-hold well
 FixedJamb.MidLeaf,Check movement · pre-codec,6,5280,440,401,188,41394,29781,30167,after-deck-cabins after-deck-upper amidships-deck-cabins amidships-deck-upper bridge-deck-cabins bridge-deck-upper
 Waiters155,Review · pre-codec,8,15456,448,196,88,118125,27292,30147,amidships-deck-fit-e8 amidships-deck-fit-e9
 Detail.WelinBed,Review · pre-codec,4,9440,360,214,20,70434,29896,30059,fine-after-high fine-bridge-high
@@ -678,6 +678,7 @@ D324Basin,Review · pre-codec,3,1620,27,13,0,15348,3319,3319,bridge-deck-cabins
 GrandEntry,Review · pre-codec,2,1216,72,40,0,9415,3319,3319,bridge-deck-main
 ControlTank,Review · pre-codec,3,1248,52,20,0,10119,3318,3318,after-deck-hold
 Ammeter136,Review · pre-codec,4,2464,68,14,0,19765,3309,3309,after-deck-hold
+Stay633,Review · pre-codec,1,504,36,33,0,4214,3283,3283,bow
 Detail.Sockets.-24,Review · pre-codec,2,640,32,27,0,4781,3266,3266,fine-bow
 Detail.NapierBrake,Review · pre-codec,2,2296,58,19,0,24810,3249,3249,fine-bow
 Detail.Stair.93,Review · pre-codec,3,900,47,26,0,8967,3227,3227,fine-after-high
@@ -1208,6 +1209,7 @@ Detail.Controls.Cargo.4.S,Review · pre-codec,4,4084,125,7,0,55592,422,422,fine-
 Shell / Funnel.3,Shell codec review,2,3532,52,1,0,41114,421,421,shell
 Baths.Slatted bench,Review · pre-codec,1,5840,44,7,0,50168,420,420,amidships-deck-hold
 ParkVent,Review · pre-codec,1,144,12,6,0,1193,413,413,after-deck-weather
+Detail.Peak631,Review · pre-codec,2,3152,132,3,0,37483,410,410,fine-bow
 Shell / SaloonSlide,Shell codec review,1,192,16,7,0,1591,410,410,shell
 Shell / PumpRoom578,Shell codec review,1,324,27,7,0,2381,408,408,shell
 Shell / BoardingDoor,Shell codec review,1,120,10,6,0,977,396,396,shell
@@ -1219,6 +1221,7 @@ Detail.Whistle.1,Review · pre-codec,2,784,16,2,0,8835,381,381,fine-bridge-high
 Exercise.Shelves,Review · pre-codec,1,96,8,6,0,746,380,380,bridge-deck-weather
 Cabin26Wardrobe,Review · pre-codec,2,584,14,5,0,6548,378,378,amidships-deck-cabins
 Detail.Whistle.3,Review · pre-codec,2,784,16,2,0,9023,377,377,fine-amidships
+Aft632,Review · pre-codec,1,96,8,6,0,767,376,376,stern-deck-hold
 Salon.ServiceRack,Review · pre-codec,1,120,10,6,0,951,375,375,after-deck-prom
 Detail.Quadrant.Davit.13.1,Review · pre-codec,3,448,24,4,0,4328,371,371,fine-after-high
 Salon.Beam,Review · pre-codec,2,180,15,6,0,1447,369,369,after-deck-prom amidships-deck-prom
@@ -1272,6 +1275,7 @@ Screw.S,Review · pre-codec,1,480,24,2,0,5884,283,283,stern-deck-main
 E446Washstand,Review · pre-codec,4,340,15,5,0,3250,276,276,bridge-deck-lower
 Lamp121,Review · pre-codec,2,640,8,1,0,7404,276,276,room-bridge-3
 E442Washstand,Review · pre-codec,4,340,15,5,0,3248,274,274,bridge-deck-lower
+PeakTrim631,Review · pre-codec,1,128,8,4,0,1146,274,274,bow
 Detail.PipeClip.14,Review · pre-codec,1,240,12,2,0,2683,270,270,fine-amidships
 Pelorus,Review · pre-codec,1,72,6,4,0,598,266,266,bridge-deck-weather
 Detail.Craft.Detail.Stair.49,Review · pre-codec,2,1264,30,1,0,16970,263,263,fine-bridge-low
@@ -1300,12 +1304,12 @@ Baths.Dressing table,Review · pre-codec,3,1080,14,3,0,10887,208,208,bridge-deck
 Basket121,Review · pre-codec,2,2160,36,3,0,24265,203,203,room-bridge-3
 Shell / GrandEntry,Shell codec review,2,3776,24,4,0,28862,203,203,shell
 Detail.Tackle.Davit.02.-1,Review · pre-codec,4,1120,34,3,0,9129,202,202,fine-bridge-high
+Hold6,Review · pre-codec,1,648,69,3,0,7284,201,201,stern-deck-hold
 Salon.Bar,Review · pre-codec,1,72,6,3,0,617,201,201,amidships-deck-prom
 Shell / B.FrontDoor.pane,Shell codec review,1,60,2,1,0,564,200,200,shell
 Detail.Tackle.Davit.01.-1,Review · pre-codec,4,1120,34,3,0,9125,199,199,fine-bridge-high
 PumpFlat,Review · pre-codec,1,72,6,3,0,588,199,199,after-deck-hold
 Shell / Fidley.1,Shell codec review,1,48,4,3,0,419,199,199,shell
-Hold6,Review · pre-codec,1,720,75,3,0,8116,198,198,stern-deck-hold
 Wireless,Review · pre-codec,1,48,4,3,0,413,197,197,bridge-deck-weather
 Shell / Cradle.B,Shell codec review,1,72,6,3,0,638,191,191,shell
 Detail.Quadrant.Davit.15.-1,Review · pre-codec,3,448,24,2,0,4315,190,190,fine-after-high
@@ -1498,7 +1502,7 @@ Canvas.Boat.15,No match · pre-codec,1,2098,43,0,0,28774,0,0,after-deck-weather
 Canvas.Boat.16,No match · pre-codec,1,2098,43,0,0,28779,0,0,after-deck-weather
 Cargo,No match · pre-codec,2,56,28,0,0,984,0,0,after-deck-lower
 Cargo.5.S,No match · pre-codec,3,2232,96,0,0,25232,0,0,stern-deck-main
-chalk,No match · pre-codec,6,10608,5330,0,0,113464,0,0,after-deck-main amidships-deck-main bow bridge-deck-main stern-deck-main well
+chalk,No match · pre-codec,6,10560,5306,0,0,113045,0,0,after-deck-main amidships-deck-main bow bridge-deck-main stern-deck-main well
 Coal,No match · pre-codec,6,574,287,0,0,8160,0,0,amidships-deck-lower bridge-deck-lower well
 Cold208,No match · pre-codec,2,5312,64,0,0,44407,0,0,stern-deck-hold
 Cold573,No match · pre-codec,1,144,2,0,0,1033,0,0,after-deck-hold
@@ -1601,8 +1605,8 @@ Detail.Shroud95,No match · pre-codec,1,3552,296,0,0,41060,0,0,fine-stern
 Detail.SpurPinion,No match · pre-codec,1,720,36,0,0,8725,0,0,fine-stern
 Detail.SpurWheel,No match · pre-codec,1,3480,174,0,0,46070,0,0,fine-stern
 Detail.StayPins.2,No match · pre-codec,3,4080,180,0,0,52411,0,0,fine-amidships
-DoorReturn,Check movement · pre-codec,4,464,58,0,0,5014,0,0,after-deck-main amidships-deck-lower bridge-deck-main well
-DoorStrap,Check movement · pre-codec,4,464,232,0,0,6996,0,0,after-deck-main amidships-deck-lower bridge-deck-main well
+DoorReturn,Check movement · pre-codec,4,432,54,0,0,4716,0,0,after-deck-lower amidships-deck-lower bridge-deck-main well
+DoorStrap,Check movement · pre-codec,4,464,232,0,0,6997,0,0,after-deck-main amidships-deck-lower bridge-deck-main well
 E446Dressing,No match · pre-codec,2,128,8,0,0,1128,0,0,bridge-deck-lower
 EnsignStaff,No match · pre-codec,1,28,1,0,0,447,0,0,stern-deck-main
 FixedJamb.ChartLocker,No match · pre-codec,2,72,6,0,0,520,0,0,bridge-deck-weather
@@ -1621,16 +1625,19 @@ GymStringer,No match · pre-codec,1,48,4,0,0,430,0,0,amidships-deck-weather
 Hatch2,No match · pre-codec,1,240,1,0,0,2539,0,0,well
 Hatch3,No match · pre-codec,1,240,1,0,0,2533,0,0,well
 HatchBraces,No match · pre-codec,1,112,4,0,0,1546,0,0,bow
-iron,No match · pre-codec,6,4312,2156,0,0,47126,0,0,after-deck-main amidships-deck-weather bow bridge-deck-weather stern-deck-main well
+iron,No match · pre-codec,6,4168,2084,0,0,45463,0,0,after-deck-weather amidships-deck-weather bow bridge-deck-weather stern-deck-main well
+Knee633,No match · pre-codec,1,1152,144,0,0,10226,0,0,bow
 Lamp103,No match · pre-codec,2,320,4,0,0,3659,0,0,bridge-deck-cabins
 Lamp191,No match · pre-codec,2,640,8,0,0,7531,0,0,room-amidships-5
 Lamp195,No match · pre-codec,2,640,8,0,0,7506,0,0,room-amidships-5
 Lamp203,No match · pre-codec,2,640,8,0,0,7374,0,0,room-bridge-1
-Landing,No match · pre-codec,4,112,56,0,0,1722,0,0,after-deck-cabins bridge-deck-cabins
+Landing,No match · pre-codec,4,112,56,0,0,1745,0,0,after-deck-cabins bridge-deck-cabins
 MainWheel,No match · pre-codec,3,1160,34,0,0,14158,0,0,bridge-deck-weather
 Motor601,No match · pre-codec,1,398,199,0,0,4391,0,0,bow
 PaintSeat200,No match · pre-codec,1,12,1,0,0,165,0,0,after-deck-hold
+PeakBeam631,No match · pre-codec,1,548,15,0,0,6885,0,0,bow
 PeakFrame628,No match · pre-codec,1,4584,28,0,0,52245,0,0,bow
+PeakKnee631,No match · pre-codec,1,448,28,0,0,4571,0,0,bow
 Pinion355,No match · pre-codec,1,1944,54,0,0,20789,0,0,stern-deck-main
 Plaster107,No match · pre-codec,1,6368,8,0,0,88121,0,0,amidships-deck-cabins
 port,No match · pre-codec,4,2940,1470,0,0,27766,0,0,after-deck-weather amidships-deck-weather bow bridge-deck-weather
@@ -1659,6 +1666,7 @@ Sconce102,No match · pre-codec,3,396,9,0,0,3998,0,0,amidships-deck-cabins
 Sector355,No match · pre-codec,1,2340,65,0,0,24139,0,0,stern-deck-main
 Shell / A.Door.pane,Shell codec review,1,60,2,0,0,632,0,0,shell
 Shell / A.Front.pane,Shell codec review,1,20,10,0,0,297,0,0,shell
+Shell / Aft632,Shell codec review,1,196,100,0,0,1879,0,0,shell
 Shell / AfterAccess,Shell codec review,1,36,3,0,0,378,0,0,shell
 Shell / AftJackstay,Shell codec review,1,28,1,0,0,463,0,0,shell
 Shell / AnchorWell,Shell codec review,1,72,6,0,0,894,0,0,shell
@@ -1738,7 +1746,7 @@ Shell / Davit.11.1,Shell codec review,2,196,11,0,0,2217,0,0,shell
 Shell / Davit.12.-1,Shell codec review,2,196,11,0,0,2223,0,0,shell
 Shell / Davit.12.1,Shell codec review,2,196,11,0,0,2231,0,0,shell
 Shell / Davit.15.-1,Shell codec review,2,196,11,0,0,2208,0,0,shell
-Shell / deck,Shell codec review,1,135388,67719,0,0,1275762,0,0,shell
+Shell / deck,Shell codec review,1,135484,67767,0,0,1276723,0,0,shell
 Shell / DHatch607,Shell codec review,3,744,52,0,0,6885,0,0,shell
 Shell / DHatch610,Shell codec review,3,744,52,0,0,6863,0,0,shell
 Shell / DockLead75,Shell codec review,1,60,1,0,0,662,0,0,shell
@@ -1746,7 +1754,7 @@ Shell / DoorLights,Shell codec review,1,16,8,0,0,337,0,0,shell
 Shell / EngineEnds,Shell codec review,1,8,4,0,0,133,0,0,shell
 Shell / EnsignStaff,Shell codec review,2,72,2,0,0,927,0,0,shell
 Shell / FanLight,Shell codec review,1,6,3,0,0,125,0,0,shell
-Shell / Flat570,Shell codec review,1,448,224,0,0,5338,0,0,shell
+Shell / Flat570,Shell codec review,1,436,218,0,0,5194,0,0,shell
 Shell / ForeJackstay,Shell codec review,1,296,1,0,0,4238,0,0,shell
 Shell / Gallery64,Shell codec review,1,12,1,0,0,166,0,0,shell
 Shell / Galley.Delivery,Shell codec review,2,428,9,0,0,3451,0,0,shell
@@ -1770,13 +1778,14 @@ Shell / Hold2,Shell codec review,2,908,454,0,0,10343,0,0,shell
 Shell / Hold3,Shell codec review,2,690,345,0,0,8191,0,0,shell
 Shell / Hold4,Shell codec review,2,884,442,0,0,10546,0,0,shell
 Shell / Hold5,Shell codec review,2,706,353,0,0,8421,0,0,shell
-Shell / Hold6,Shell codec review,3,884,437,0,0,10576,0,0,shell
+Shell / Hold6,Shell codec review,3,788,389,0,0,9427,0,0,shell
 Shell / Hospital616,Shell codec review,1,464,232,0,0,5503,0,0,shell
 Shell / Hospital616.pane,Shell codec review,1,44,2,0,0,476,0,0,shell
-Shell / hull,Shell codec review,1,2248,1124,0,0,28862,0,0,shell
+Shell / hull,Shell codec review,1,2264,1132,0,0,29057,0,0,shell
 Shell / Hull stations,Shell codec review,2,44160,2,0,0,591642,0,0,shell
 Shell / LampRoom,Shell codec review,1,12,1,0,0,169,0,0,shell
-Shell / Landing,Shell codec review,4,48,24,0,0,652,0,0,shell
+Shell / Landing,Shell codec review,5,88,32,0,0,1101,0,0,shell
+Shell / LandingRim634,Shell codec review,2,96,8,0,0,1050,0,0,shell
 Shell / Lights,Shell codec review,1,10650,1037,0,0,137113,0,0,shell
 Shell / LoadMark,Shell codec review,1,128,2,0,0,1456,0,0,shell
 Shell / LoadScale,Shell codec review,1,152,76,0,0,2532,0,0,shell
@@ -1812,7 +1821,7 @@ Shell / Screw.P,Shell codec review,2,1748,5,0,0,24347,0,0,shell
 Shell / Screw.S,Shell codec review,2,1748,5,0,0,24379,0,0,shell
 Shell / Seal562,Shell codec review,1,282,279,0,0,4137,0,0,shell
 Shell / Second.DiningLight,Shell codec review,1,50,25,0,0,734,0,0,shell
-Shell / Sheer,Shell codec review,1,2072,1036,0,0,25760,0,0,shell
+Shell / Sheer,Shell codec review,1,2072,1036,0,0,25788,0,0,shell
 Shell / Side626,Shell codec review,1,120,64,0,0,1205,0,0,shell
 Shell / SideMark,Shell codec review,1,22,1,0,0,332,0,0,shell
 Shell / Sliding,Shell codec review,1,24,2,0,0,264,0,0,shell
@@ -1831,7 +1840,7 @@ Shell / ThirdRear,Shell codec review,1,24,2,0,0,271,0,0,shell
 Shell / ThirdSide,Shell codec review,1,48,4,0,0,422,0,0,shell
 Shell / Trunk608,Shell codec review,1,16,8,0,0,253,0,0,shell
 Shell / Tween622,Shell codec review,2,734,367,0,0,9026,0,0,shell
-Shell / UpperSide,Shell codec review,2,5932,66,0,0,68207,0,0,shell
+Shell / UpperSide,Shell codec review,2,5964,66,0,0,68603,0,0,shell
 Shell / Winch.1,Shell codec review,2,300,9,0,0,2917,0,0,shell
 Shell / Winch.2,Shell codec review,2,300,9,0,0,2918,0,0,shell
 Shell / Winch.3,Shell codec review,2,300,9,0,0,2863,0,0,shell

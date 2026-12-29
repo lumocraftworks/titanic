@@ -1,5 +1,7 @@
 # Study 335 · What blocks a physical escape from the after shaft tunnel?
 
+[Study 632](sprint632.md) revisits No. 6. The revised beam grid leaves the diagonal centreline between ribs. The aft edge of the body hits frame 124. The floor and ceiling still obstruct the line.
+
 Keep **TAILEXIT** as the [study 315 cutaway](sprint315.md). The profile
 gives us a promising place to look for a rising trunk, immediately forward
 of the peak tank. The model runs the end of No. 6 hold into that space.

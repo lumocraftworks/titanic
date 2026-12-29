@@ -215,7 +215,8 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
      if(['leisure','public'].includes(d.kind)&&d.level!==level&&d.across!==level&&!(level==='e'&&d.family==='GrandService')&&!(level==='W'&&wellDoor(d)))continue
      if(d.kind==='lamp'&&level!=='L'&&level!=='W')continue
      if((d.kind==='suite'||d.kind==='wardrobe')&&level!=='B')continue
-     if(d.kind==='shell'&&Math.abs(eye.x)<Math.abs(d.x))continue
+     // Only the C landing ports have a clear opening and an inside face.
+     if(d.kind==='shell'&&Math.abs(eye.x)<Math.abs(d.x)&&!(d.landing634&&level==='C'))continue
      if((d.kind==='press'||d.kind==='wardrobe')&&(eye.x-d.x)*d.us*d.turn-(eye.z-d.s)*d.ux*d.turn<0)continue
      // N and O. The hand gear is forward of the opening. Use the
      // existing gate state and never reach it through the centre shaft.

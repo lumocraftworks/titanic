@@ -1,5 +1,7 @@
 # Study 338 · The cargo end above the after tunnel
 
+[Study 632](sprint632.md) revisits No. 6. Counting from the keel marks places 19 intermediate frames before the return, keeping the same cargo end.
+
 Stand at [the No. 6 cargo return](https://rmstitanic.app/explore/?start=CARGO338), facing aft. The closed wall now stops about 1.35 m before bulkhead P. Under the floor, the red exterior fairing no longer cuts through the proposed tunnel approach. [TAILEXIT](https://rmstitanic.app/explore/?start=TAILEXIT) still gives an illustrative transfer to the steering gear house.
 
 ![Measured cargo return and sections at the candidate approach](plan-338.svg)

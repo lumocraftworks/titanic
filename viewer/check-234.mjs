@@ -51,6 +51,8 @@ for(const obj of [hull,upper,stripe]){
    seen.add(id)
  }
 }
+const landing=part('shell.Landing.yellow')
+landing.material.side=DoubleSide
 let checks=0
 for(const k of [-1,1])for(let s=-37.8;s<230.9;s+=.137){
  const hits=new Raycaster(new Vector3(18*k,sheer(s)-1.5,s),new Vector3(-k,0,0),0,18)
@@ -60,7 +62,9 @@ for(const k of [-1,1])for(let s=-37.8;s<230.9;s+=.137){
  // 102 mm below the uncambered line stays within the 127 mm
  // stripe for the entire 0–76.2 mm camber range.
  hits.ray.origin.y=sheer(s)-h-(H-h)*(s-a)/(b-a)-.102
- const hit=hits.intersectObject(stripe,false)[0]
+ // Study 634 carries the stripe on each closed landing leaf.
+ const opening=[166.7,169.4].some(t=>Math.abs(s-t)<.605)
+ const hit=hits.intersectObject(opening?landing:stripe,false)[0]
  assert(hit&&hit.face.normal.x*k>0,[k,s])
  checks++
 }

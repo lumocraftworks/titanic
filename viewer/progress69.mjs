@@ -639,6 +639,9 @@ export function progress(rows,atlas,csv,add){
    if(['Orlop002','Lower002','Hold002'].includes(id))studies.push('S563')
    if(['Orlop003','Hold003'].includes(id))studies.push('S564','S601')
    if(['Orlop003','Hold003'].includes(id))studies.push('S626')
+   if(id==='Orlop001')studies.push('S631')
+   if(['Orlop003','Hold003'].includes(id))studies.push('S633')
+   if(['C052','C053'].includes(id))studies.push('S634')
    if(id==='Orlop001')studies.push('S628')
    if(id==='C011')studies.push('S627','S630')
    if(['G005','F089','E120'].includes(id))studies.push('S601')
@@ -740,6 +743,8 @@ export function progress(rows,atlas,csv,add){
    }
    if(id==='Orlop026'){
      studies.push('S338')
+     studies.push('S632')
+     components.push('S632 · four pairs of side webs estimated · closed hatch · ladder unresolved')
      components.push('S338 · cargo end fitted from profile · full-width division inferred')
    }
    if(access318)studies.push('S318')
@@ -900,6 +905,7 @@ export function progress(rows,atlas,csv,add){
    if(['E015','E067','R36-371'].includes(id))citations.push('https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n318/mode/1up','https://www.titanicinquiry.org/BOTInq/BOTInq05Ranger01.php')
    if(['Orlop025','Hold020'].includes(id))citations.push('https://www.titanicinquiry.org/BOTInq/BOTInq18Wilding01.php')
    if(id==='Orlop026')citations.push('https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n320/mode/1up')
+   if(id==='Orlop026')citations.push('https://titanic-cad-plans.website/wp-content/uploads/2023/06/Titanic9-website.pdf')
    if(id==='E074'||name==='After starboard cabin bay')citations.push('https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n318/mode/1up')
    if(cover546)citations.push('https://rms-titanic.fr/otb/armement/otb_ecoutilles.pdf#page=6')
    if(['Orlop020','Hold017'].includes(id))citations.push('https://www.encyclopedia-titanica.org/refrigerating-installation.html')

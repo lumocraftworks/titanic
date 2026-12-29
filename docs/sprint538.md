@@ -4,6 +4,10 @@ Open a cabin door and its hinges, handle and panel have to move together. [The d
 
 ![Compressed size of the three room files as delivered, with local reuse, and with selected embedded shapes](plan-538.svg)
 
+## Recheck with the [C Deck landing doors](sprint634.md)
+
+The two-shape selection now saves 142 bytes aft and 4,284 by the bridge. After the 269-byte download, that leaves 4,157 bytes across both regions. Visiting the aft cabins alone would cost 127 bytes more. The figures below record the original trial.
+
 ## Where the savings came from
 
 The best shared download saved 4,133 bytes across the three files compared with the local trial in [study 537](sprint537.md). Two different selections tied. A 152-byte shape helped only the bridge region. A 270-byte pair helped both the bridge and aft regions. The simpler choice for a visitor is to keep each region independent. Picking a different shape inside each file saved **4,425 bytes** against the same local trial.

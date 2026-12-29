@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 936" role="img" aria-labelledby="title desc">
+<title id="title">Trial framing on bulkhead C looking aft</title>
+<desc id="desc">Across the Orlop 22 uprights are bracketed above and below. Twelve rise from the lower hold with two short uprights above the firemen’s passage. Dashed marks compare the current width with an estimate from Plate V.</desc>
+<style>text{font-family:system-ui,sans-serif;fill:#193748;font-size:17px}
+h1,.h1{font-size:30px;font-weight:700}.h2{font-size:21px;font-weight:650}.note{font-size:15px;fill:#46606a}.rust{fill:#99482b;font-weight:650}
+.line{fill:none;stroke:#809798;stroke-width:1.6}.trial{fill:none;stroke:#aa5027;stroke-width:2.5;stroke-dasharray:7 5}</style>
+<rect width="1120" height="936" fill="#faf7ed"/>
+<text x="44" y="48" class="h1">633  /  The cargo face of bulkhead C</text>
+<text x="44" y="81">Looking aft from No. 2   ·   Uprights are a trial at 29⅞ in centres   ·   End brackets exaggerated</text>
+<path d="M44 107H1076" class="line"/>
+<text x="100" y="151" class="note">STARBOARD</text>
+<text x="948" y="151" class="note">PORT</text>
+<text x="560" y="151" class="h2" text-anchor="middle">Underside of G</text>
+<path fill="#e1ebe8" stroke="#345363" stroke-width="2" d="M101.5 178.15 H1018.5 L1008.5 210.5 992.7 260.5 975.43 310.5 V315 L963.4 350.7 949.8 382 917.25 446.4 881.88 503.5 860.1 533.7 831.62 563 H288.38 L259.9 533.7 238.12 503.5 202.75 446.4 170.2 382 156.6 350.7 144.57 315 V310.5 L127.3 260.5 111.5 210.5Z"/>
+<path stroke="#183746" stroke-width="4.5" d="M144.57 312.75H975.43"/>
+<text x="51" y="318">Orlop</text>
+<rect fill="#b9ded7" stroke="#11645d" stroke-width="2" x="520.75" y="399.48" width="78.5" height="163.52"/>
+<text x="560" y="491" text-anchor="middle">Pipe</text>
+<path d="M491.42 563V399.48H628.58V563" class="trial"/>
+<g transform="translate(541.03 0)"><path d="M0 178.15V310.5" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 178.15) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 310.5) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(541.03 0)"><path d="M0 315V399.48" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 315) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 399.48) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(503.09 0)"><path d="M0 178.15V310.5" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 178.15) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 310.5) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(503.09 0)"><path d="M0 315V563" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 315) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 563) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(465.15 0)"><path d="M0 178.15V310.5" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 178.15) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 310.5) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(465.15 0)"><path d="M0 315V563" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 315) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 563) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(427.21 0)"><path d="M0 178.15V310.5" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 178.15) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 310.5) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(427.21 0)"><path d="M0 315V563" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 315) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 563) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(389.26 0)"><path d="M0 178.15V310.5" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 178.15) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 310.5) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(389.26 0)"><path d="M0 315V563" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 315) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 563) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(351.32 0)"><path d="M0 178.15V310.5" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 178.15) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 310.5) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(351.32 0)"><path d="M0 315V563" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 315) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 563) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(313.38 0)"><path d="M0 178.15V310.5" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 178.15) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 310.5) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(313.38 0)"><path d="M0 315V563" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 315) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 563) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(275.44 0)"><path d="M0 178.15V310.5" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 178.15) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 310.5) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(237.50 0)"><path d="M0 178.15V310.5" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 178.15) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 310.5) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(199.56 0)"><path d="M0 178.15V310.5" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 178.15) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 310.5) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(161.62 0)"><path d="M0 178.15V310.5" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 178.15) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 310.5) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(578.97 0)"><path d="M0 178.15V310.5" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 178.15) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 310.5) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(578.97 0)"><path d="M0 315V399.48" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 315) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 399.48) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(616.91 0)"><path d="M0 178.15V310.5" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 178.15) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 310.5) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(616.91 0)"><path d="M0 315V563" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 315) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 563) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(654.85 0)"><path d="M0 178.15V310.5" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 178.15) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 310.5) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(654.85 0)"><path d="M0 315V563" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 315) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 563) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(692.79 0)"><path d="M0 178.15V310.5" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 178.15) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 310.5) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(692.79 0)"><path d="M0 315V563" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 315) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 563) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(730.74 0)"><path d="M0 178.15V310.5" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 178.15) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 310.5) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(730.74 0)"><path d="M0 315V563" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 315) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 563) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(768.68 0)"><path d="M0 178.15V310.5" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 178.15) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 310.5) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(768.68 0)"><path d="M0 315V563" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 315) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 563) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(806.62 0)"><path d="M0 178.15V310.5" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 178.15) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 310.5) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(806.62 0)"><path d="M0 315V563" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 315) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 563) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(844.56 0)"><path d="M0 178.15V310.5" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 178.15) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 310.5) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(882.50 0)"><path d="M0 178.15V310.5" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 178.15) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 310.5) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(920.44 0)"><path d="M0 178.15V310.5" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 178.15) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 310.5) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<g transform="translate(958.38 0)"><path d="M0 178.15V310.5" stroke="#274957" stroke-width="4.2"/>
+<path transform="translate(0 178.15) scale(1 1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+<path transform="translate(0 310.5) scale(1 -1)" d="M-7 0H7L2 17H-2Z" fill="#226c67"/>
+</g>
+<path class="line" d="M287 437H233L201 462"/>
+<text x="50" y="487">Bilge seats</text><text x="50" y="511">unresolved</text>
+<path class="line" d="M628.6 525L675 586H775"/>
+<text x="788" y="592" class="rust">9 ft trial width</text>
+<text x="560" y="600" text-anchor="middle">1.57 m in model</text>
+<path d="M44 632H1076M529 659V869" class="line"/>
+<text x="44" y="683" class="h2">Lower bracket in section</text>
+<path d="M73 830H474M335 830V709" stroke="#264350" stroke-width="5"/>
+<path fill="#426477" d="M290 708H333V830H290Z"/>
+<path fill="#24786b" d="M245 829V815L290 718V829Z"/>
+<path d="M245 830H290" stroke="#193748" stroke-width="7"/>
+<text x="64" y="764">To cargo hold ←</text>
+<text x="351" y="750">Lining</text>
+<text x="351" y="775">s 6.55 m</text>
+<path class="line" d="M245 852H335M245 846V859M335 846V859"/>
+<text x="350" y="860">305 mm</text>
+<text x="560" y="683" class="h2">Where the estimate matters</text>
+<text x="560" y="727">Wilding describes rolled sections bracketed at</text>
+<text x="560" y="752">both ends. The interval comes from a discussion</text>
+<text x="560" y="777">of D. The exact section and pitch at C are open.</text>
+<text x="560" y="816">The dashed lines compare the width on Plate V.</text>
+<text x="560" y="841">The drawing alone cannot identify the clear way.</text>
+<text x="560" y="866">No new opening into the cargo space is shown.</text>
+<path class="line" d="M44 890H1076"/>
+<text x="44" y="917" class="note">Wilding, Q20640–42 and limitation deposition   /   The Shipbuilder, 1911, Plate V   /   Model sections, studies 564, 585, 601 and 626</text>
+</svg>

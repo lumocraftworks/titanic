@@ -14,7 +14,7 @@ Pressure96,180341,8770,12293
 MidLeaf,51486,8721,10309
 PlantMain,50720,8526,8526
 PassageTrim,34725,7153,6193
-HoldFrame204,148352,6842,6842
+HoldFrame204,145107,7063,7063
 ShelterLights,22666,6271,7342
 Cabin26Bed,53653,5718,7329
 Port244.E,85839,5618,5896
@@ -322,6 +322,7 @@ WatchLeaf,3725,507,507
 Breakwater,3157,505,505
 E442Wardrobe,3431,504,504
 RestaurantWindow,3155,503,503
+Stay633,1225,499,499
 Third.RecessLining,811,495,495
 ReturnLight,1421,494,494
 Detail.Circuit366,3794,493,493
@@ -445,6 +446,7 @@ Detail.DoorTrim.ThirdSide,3834,327,327
 GangwayDogs,3359,327,327
 Funnel.2,18509,324,324
 Grand.Cupola.forward,141205,324,324
+Aft632,672,323,323
 ShelterStringer,4254,323,323
 Detail.Quadrant.Davit.07.1,3097,322,322
 Parlour.TeaTable,1795,322,322
@@ -523,6 +525,7 @@ CanopyPost,1491,255,255
 Starboard.Duct,473,255,255
 Shell / BoardingDoor,823,254,254
 DiningTable,5205,253,253
+PeakTrim631,1213,253,253
 E446Washstand,3177,251,251
 StopCross80,1019,251,251
 Cradle.08,788,250,250
@@ -665,6 +668,7 @@ FixedJamb.AfterAccess,1034,160,160
 StoreFlight516,1638,160,160
 WashMount129,7366,160,160
 Shell / Grand.Guard.forwardd,14673,159,159
+Detail.Peak631,14563,158,158
 Basket203,7523,156,156
 Basket207,8663,156,156
 Detail.Controls.Cargo.3.S,26337,156,156
@@ -926,6 +930,7 @@ Hatch605,973,16,16
 Shell / Boat.02,7932,16,16
 Shell / Boat.12,7763,16,16
 Detail.Stair.06,5647,14,14
+Hold6,3558,14,14
 Shell / Boat.10,7828,14,14
 Hold3,2754,13,13
 Shell / Boat.09,7825,12,12
@@ -994,7 +999,7 @@ Canvas.Boat.15,16560,0,0
 Canvas.Boat.16,16523,0,0
 Cargo,788,0,0
 Cargo.5.S,11746,0,0
-chalk,56069,0,0
+chalk,55711,0,0
 Coal,5902,0,0
 Cold208,11396,0,0
 Cold573,912,0,0
@@ -1097,8 +1102,8 @@ Detail.Shroud95,19187,0,0
 Detail.SpurPinion,5230,0,0
 Detail.SpurWheel,23140,0,0
 Detail.StayPins.2,29233,0,0
-DoorReturn,2485,0,0
-DoorStrap,3307,0,0
+DoorReturn,2231,0,0
+DoorStrap,3309,0,0
 E446Dressing,1103,0,0
 EnsignStaff,426,0,0
 FixedJamb.ChartLocker,513,0,0
@@ -1118,16 +1123,19 @@ GymStringer,402,0,0
 Hatch2,1756,0,0
 Hatch3,1653,0,0
 HatchBraces,1324,0,0
-iron,14601,0,0
+iron,13664,0,0
+Knee633,1156,0,0
 Lamp103,3424,0,0
 Lamp191,5088,0,0
 Lamp195,5190,0,0
 Lamp203,4904,0,0
-Landing,1391,0,0
+Landing,1422,0,0
 MainWheel,9776,0,0
 Motor601,2145,0,0
 PaintSeat200,136,0,0
+PeakBeam631,4519,0,0
 PeakFrame628,26358,0,0
+PeakKnee631,2818,0,0
 PilotBerth,301,0,0
 Pinion355,7913,0,0
 Plaster107,41742,0,0
@@ -1157,6 +1165,7 @@ Sconce102,2642,0,0
 Sector355,8914,0,0
 Shell / A.Door.pane,579,0,0
 Shell / A.Front.pane,266,0,0
+Shell / Aft632,1148,0,0
 Shell / AfterAccess,325,0,0
 Shell / AftJackstay,433,0,0
 Shell / AnchorWell,924,0,0
@@ -1236,7 +1245,7 @@ Shell / Davit.11.1,2176,0,0
 Shell / Davit.12.-1,2177,0,0
 Shell / Davit.12.1,2188,0,0
 Shell / Davit.15.-1,2185,0,0
-Shell / deck,773870,0,0
+Shell / deck,774051,0,0
 Shell / DHatch607,7036,0,0
 Shell / DHatch610,6890,0,0
 Shell / DockLead75,556,0,0
@@ -1244,7 +1253,7 @@ Shell / DoorLights,276,0,0
 Shell / EngineEnds,132,0,0
 Shell / EnsignStaff,829,0,0
 Shell / FanLight,122,0,0
-Shell / Flat570,3665,0,0
+Shell / Flat570,3636,0,0
 Shell / ForeJackstay,2803,0,0
 Shell / Gallery64,138,0,0
 Shell / Galley.Delivery,2844,0,0
@@ -1268,13 +1277,14 @@ Shell / Hold2,6948,0,0
 Shell / Hold3,5645,0,0
 Shell / Hold4,6246,0,0
 Shell / Hold5,5226,0,0
-Shell / Hold6,6623,0,0
+Shell / Hold6,6052,0,0
 Shell / Hospital616,4422,0,0
 Shell / Hospital616.pane,441,0,0
-Shell / hull,19610,0,0
+Shell / hull,19767,0,0
 Shell / Hull stations,364679,0,0
 Shell / LampRoom,143,0,0
-Shell / Landing,531,0,0
+Shell / Landing,957,0,0
+Shell / LandingRim634,1096,0,0
 Shell / Lights,48957,0,0
 Shell / LoadMark,1232,0,0
 Shell / LoadScale,1992,0,0
@@ -1310,7 +1320,7 @@ Shell / Screw.P,14836,0,0
 Shell / Screw.S,14875,0,0
 Shell / Seal562,5368,0,0
 Shell / Second.DiningLight,569,0,0
-Shell / Sheer,12908,0,0
+Shell / Sheer,12915,0,0
 Shell / Side626,1500,0,0
 Shell / SideMark,312,0,0
 Shell / Sliding,228,0,0
@@ -1329,7 +1339,7 @@ Shell / ThirdRear,227,0,0
 Shell / ThirdSide,406,0,0
 Shell / Trunk608,228,0,0
 Shell / Tween622,5895,0,0
-Shell / UpperSide,58618,0,0
+Shell / UpperSide,58740,0,0
 Shell / Winch.1,2005,0,0
 Shell / Winch.2,2014,0,0
 Shell / Winch.3,1848,0,0
@@ -1386,7 +1396,6 @@ Detail.Quadrant.Davit.16.-1,3178,-22,-22
 Hatch6,1365,-22,-22
 Shell / Cargo.4.S,10116,-22,-22
 Detail.Stair.22,6150,-23,-23
-Hold6,3834,-24,-24
 Shell / A.Door,8485,-24,-24
 Shell / red,8750,-25,-25
 Detail.Craft.Detail.Stair.49,11049,-27,-27

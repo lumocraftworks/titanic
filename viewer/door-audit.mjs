@@ -15,6 +15,12 @@ const rows=sys.leaves.map(d=>{
  const closed=level&&!clear(d.x,-d.s,level)
  const deck=['Pipe','ER'].includes(level)?'Hold':d.family==='LowerLeaf'?d.label[0]:level==='Racquet'?'G':level==='Bath'?'F':level==='T'?'Boat':['U','V','d','j'].includes(level)?'D':level==='L'?'C':level
  const gate=d.gate593?atlas.links.find(o=>o.id===d.gate593):d.gate586?atlas.links.find(o=>o.id===d.gate586):d.gate583?atlas.links.find(o=>o.id===d.gate583):d.gate579?atlas.links.find(o=>o.id===d.gate579):d.gate578?atlas.links.find(o=>o.id===d.gate578):d.gate569?atlas.links.find(o=>o.id===d.gate569):d.gate565?atlas.links.find(o=>o.id===d.gate565):d.gate553?atlas.links.find(o=>o.id===d.gate553):d.gate551?atlas.links.find(o=>o.id===d.gate551):d.gate544?atlas.links.find(o=>o.id===d.gate544):d.gate530?atlas.links.find(o=>o.id===d.gate530):d.gate521?atlas.links.find(o=>o.id===d.gate521):d.gate520?atlas.links.find(o=>o.id===d.gate520):d.gate519?atlas.links.find(o=>o.name===d.label):d.gate512?atlas.links.find(o=>o.id===d.gate512):d.gate508?atlas.links.find(o=>o.id===d.gate508):d.gate504?atlas.links.find(o=>o.id===d.gate504):d.gate500?atlas.links.find(o=>o.id===d.gate500):d.gate488?atlas.links.find(o=>o.id===d.gate488):d.gate333?atlas.links.find(o=>o.id===d.gate333):d.gate327?atlas.links.find(o=>o.id===d.gate327):d.gate305?atlas.links.find(o=>o.id===d.gate305):d.gate287?atlas.links.find(o=>o.id===d.gate287):d.gate55?atlas.links.find(o=>o.id===d.gate55):d.family==='BunkerLeaf'?atlas.links.find(o=>o.kind==='door'&&o.name===d.label):deck&&atlas.links.find(o=>o.points.some(([k,s,x])=>k===deck&&Math.hypot(s-d.s,x-d.x)<(["LobbyLeaf","ThirdSide","GrandEntry","GrandLobby"].includes(d.family)?.47:.055)))
+ if(d.landing634){
+   // The atlas clips its shell markers to the promenade's reference box.
+   const matches=atlas.links.filter(t=>t.kind==='shell'&&t.points.some(([k,s,x])=>k==='C'&&s===d.s&&x*d.x>0))
+   assert.equal(matches.length,1)
+   return {d,level,closed,gate:matches[0]}
+ }
  return {d,level,closed,gate}
 })
 for(const d of sys.leaves)if(['leisure','public'].includes(d.kind)||levels[d.kind])sys.set(d,true)
@@ -102,6 +108,8 @@ for(const {d,level,closed,gate} of rows){
  }else if(d.kind==='press'||d.family==='ChartLocker'){
    status='Complete'
    basis='Storage only, shelves behind paired panels'
+ }else if(d.landing634){
+   basis='C landing port, 14b and Plate IV forward hinges, after hinge disputed, no gangway'
  }else if(d.kind==='shell'||['BoardingDoor','GangwayDogs','B.Gangway'].includes(d.family)){
    basis='Hull closure, not a passenger walk'
  }else if(d.gate613||gate?.id==='X573'||gate?.id==='X819'){

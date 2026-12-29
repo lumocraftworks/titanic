@@ -61,11 +61,8 @@ def entrance(q,routes,area,solid,box,face,width):
             box('shell','chalk',sign*8.85,s,-.59,.12,1.18,.59)
             left=s+.59
         wall('C',left,165.9,sign*8.85-.06,sign*8.85+.06)
-        for s in [166.7,169.4]:
-            box('after','chalk',sign*(width(s)-.1),s,-2.61,.07,1.31,1.94)
-            for j in [-1,1]:
-                box('after','iron',sign*(width(s)-.15),s+j*.62,-2.61,.09,.06,1.94)
-            box('after','iron',sign*(width(s)-.15),s,-.7,.09,1.31,.08)
+        # The C landing ports now have a common moving inside and outside
+        # face. Their fixed steel returns follow the shell in landing634.
     # Keep the approach to the after stair open through the library doors.
     area('B',182.88,183.18,-2.89,2.89)
     area('I',184.70,186.35,-2.85,2.85)

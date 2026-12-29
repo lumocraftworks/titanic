@@ -96,6 +96,8 @@ def build(q,nav,batches,hull,deck,rims):
     x,s=AIR
     vent(batches,x,s,floor(x,s),top(x,s),deck(x,s,'L'))
     frames(batches,section,floor,top,width)
+    import store631
+    store631.build(batches,section,width,top)
 
 def frames(batches,section,floor,top,width):
     # Unlike the midship channels, two angles face opposite ways. The

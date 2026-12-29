@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 912" role="img" aria-labelledby="title desc">
+<title id="title">Study 631 · Framing around the forepeak ladder</title>
+<desc id="desc">G Deck cutaway, bow left and port up. A trial full-width channel at 141F crosses the ladder hole, so the two halves end against longitudinal members on either side. Section at right shows a provisional bracket knee and fasteners.</desc>
+<style>
+text{font-family:system-ui,sans-serif;fill:#183a47;font-size:17px}
+.title{font-size:30px;font-weight:700}.label{font-size:20px;font-weight:650}
+.hint{font-size:15px;fill:#4f6570}.metal{fill:#315669}.trim{fill:#167a76}
+.thin{stroke:#829599;stroke-width:1.5;fill:none}.dash{stroke:#ad561f;stroke-width:2;stroke-dasharray:6 6;fill:none}
+.hot{fill:#9f481b;font-weight:650}.riv{fill:#ecb678;stroke:#633c25;stroke-width:1.5}
+</style>
+<rect width="1160" height="912" fill="#f6f3ea"/>
+<text x="40" y="50" class="title">631   /   The beam across the ladder</text>
+<text x="40" y="82">Below G Deck   ·   Forepeak dry store   ·   Trial fit with a beam at every frame</text>
+<path d="M40 104H1120" class="thin"/>
+<text x="40" y="139" class="label">Opening in plan</text>
+<text x="386" y="139">← Bow    ·    Port up</text>
+<rect x="40" y="184" width="604" height="501" fill="#e1e9e6"/>
+<path d="M40 633H616" stroke="#8ca2a1" stroke-width="1.8" stroke-dasharray="12 4 2 4"/>
+<rect x="88.08" y="184" width="31.92" height="501" class="metal"/>
+<rect x="344.112" y="184" width="31.92" height="26.48" class="metal"/>
+<rect x="344.112" y="652.32" width="31.92" height="32.68" class="metal"/>
+<rect x="616.524" y="184" width="27.476" height="501" fill="#897662"/>
+<text x="84" y="174">142F</text><text x="338" y="174">141F</text>
+<rect x="120" y="210.48" width="496.524" height="23.52" class="trim"/>
+<rect x="120" y="628.8" width="496.524" height="23.52" class="trim"/>
+<rect x="180.48" y="234" width="17.64" height="394.8" class="trim"/>
+<rect x="592.92" y="234" width="17.64" height="394.8" class="trim"/>
+<rect x="198.12" y="234" width="394.8" height="394.8" fill="#fffcf3"/>
+<path class="dash" d="M376.032 234V628.8"/>
+<path class="thin" d="M202 266H589 M202 258V274 M589 258V274"/>
+<rect x="341" y="248" width="109" height="33" fill="#fffcf3"/>
+<text x="395" y="271" text-anchor="middle">940 mm</text>
+<text x="395" y="315" text-anchor="middle" class="label">X210</text>
+<rect x="307.32" y="343.2" width="176.4" height="176.4" fill="#c2e5e0" opacity=".66" stroke="#167a76" stroke-width="2"/>
+<path d="M384 431.4H407M395.52 420V443" stroke="#183a47" stroke-width="2.5"/>
+<text x="395" y="393" text-anchor="middle">Body test</text>
+<text x="395" y="485" text-anchor="middle">420 × 420</text>
+<rect x="239" y="546" width="314" height="39" rx="5" fill="#ffebd5"/>
+<text x="396" y="572" text-anchor="middle" class="hot">141F would cross here</text>
+<path d="M121 352H179M121 345V359M179 345V359" class="thin"/>
+<text x="151" y="338" text-anchor="middle">186*</text>
+<text x="598" y="705" text-anchor="end" class="hint">Aft return leaves 14.2 mm to locker</text>
+<path d="M614 676L614 698H601" class="thin"/>
+<text x="40" y="733" class="hint">* From 142F web to forward rim, including the 42 mm return.</text>
+<path d="M40 763H250M40 756V770M250 756V770" stroke="#183a47" stroke-width="3"/>
+<text x="265" y="769">500 mm</text>
+<path d="M675 130V776" class="thin"/>
+<text x="710" y="139" class="label">At the side frame</text>
+<text x="710" y="168" class="hint">Section looking forward   ·   Schematic</text>
+<rect x="710" y="209" width="394" height="22" fill="#897662"/>
+<path d="M710 231H1050V358H710Z" class="metal"/>
+<path d="M1050 231H1104L1083 513H1029Z" fill="#5e808e"/>
+<path d="M805 253H1078L1060 463H994L805 341Z" class="trim" stroke="#115b59" stroke-width="2"/>
+<g class="riv"><circle cx="854" cy="281" r="8"/><circle cx="974" cy="281" r="8"/>
+<circle cx="1048" cy="383" r="8"/><circle cx="1044" cy="436" r="8"/></g>
+<text x="720" y="201">G plate</text>
+<text x="727" y="295" style="fill:white">Beam</text>
+<text x="875" y="327" style="fill:white">Knee</text>
+<text x="718" y="493">Frame and reverse bar</text><path d="M930 487H1025" class="thin"/>
+<text x="710" y="561" class="label">Evidence limits</text>
+<text x="710" y="599">The yard used channel beams and</text>
+<text x="710" y="624">bracket knees. The 254 mm depth</text>
+<text x="710" y="649">comes from the amidships description.</text>
+<text x="710" y="694">The local spacing, fasteners and trim</text>
+<text x="710" y="719">are estimates. Alternate beam stations</text>
+<text x="710" y="744">could avoid this conflict entirely.</text>
+<path d="M40 797H1120" class="thin"/>
+<rect x="40" y="824" width="24" height="16" class="metal"/><text x="76" y="838">Transverse channels</text>
+<rect x="296" y="824" width="24" height="16" class="trim"/><text x="332" y="838">Carlings, returns and knees</text>
+<rect x="621" y="824" width="24" height="16" fill="#897662"/><text x="657" y="838">Locker face or deck plate</text>
+<text x="40" y="881" class="hint">The Shipbuilder, 1911 · Plate V and Building of the Hulls   /   Riegel, Merchant Vessels, fig. 16   /   Read, sheet 9   /   Studies 523, 526, 628</text>
+</svg>

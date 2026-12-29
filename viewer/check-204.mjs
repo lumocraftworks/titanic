@@ -41,7 +41,10 @@ for(const [no,k,a,b,inner,H,u,v,offset,r,lane] of q.cargo37){
  const step=[24,36,36,36,36,27][no-1]*.0254
  const anchor=[-22.6292,-8.9132,6.6316,158.422,177.6244,194.0836][no-1]
  assert(frames[0]>a&&frames.at(-1)<b)
- if(no===2){
+ if(no===6){
+   assert.equal(frames.length,19)
+   for(const [j,s] of frames.entries())eq(s-(j?frames[j-1]:anchor),(j<10?33:30)*.0254,no)
+ }else if(no===2){
    // Study 626. Count from C at 95F. The trial changes spacing at 107F.
    assert.equal(frames.length,18)
    eq(6.6316-frames.at(-1),33*.0254,no)

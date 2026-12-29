@@ -28,8 +28,8 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 27,Landing,Landing port,13.961,55.100,-6.893,,,Unresolved,"Hull closure, not a passenger walk"
 28,Cargo,Cargo port,13.792,163.700,-9.958,,,Unresolved,"Hull closure, not a passenger walk"
 29,Cargo,Cargo port,13.100,175.600,-9.842,,,Unresolved,"Hull closure, not a passenger walk"
-30,Landing,Landing port,13.827,166.700,-4.175,,,Unresolved,"Hull closure, not a passenger walk"
-31,Landing,Landing port,13.753,169.400,-4.155,,,Unresolved,"Hull closure, not a passenger walk"
+30,Landing,Landing port,13.827,166.700,-4.175,X982,C053,Unresolved,"C landing port, 14b and Plate IV forward hinges, after hinge disputed, no gangway"
+31,Landing,Landing port,13.753,169.400,-4.155,X983,C053,Unresolved,"C landing port, 14b and Plate IV forward hinges, after hinge disputed, no gangway"
 32,Coal,Coal port,-10.917,8.900,-10.174,,,Unresolved,"Hull closure, not a passenger walk"
 33,Coal,Coal port,-11.365,12.600,-10.293,,,Unresolved,"Hull closure, not a passenger walk"
 34,Coal,Coal port,-11.853,17.100,-10.426,,,Unresolved,"Hull closure, not a passenger walk"
@@ -58,8 +58,8 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 57,Landing,Landing port,-13.961,55.100,-6.893,,,Unresolved,"Hull closure, not a passenger walk"
 58,Cargo,Cargo port,-13.792,163.700,-9.958,,,Unresolved,"Hull closure, not a passenger walk"
 59,Cargo,Cargo port,-13.100,175.600,-9.842,,,Unresolved,"Hull closure, not a passenger walk"
-60,Landing,Landing port,-13.827,166.700,-4.175,,,Unresolved,"Hull closure, not a passenger walk"
-61,Landing,Landing port,-13.753,169.400,-4.155,,,Unresolved,"Hull closure, not a passenger walk"
+60,Landing,Landing port,-13.827,166.700,-4.175,X948,C052,Unresolved,"C landing port, 14b and Plate IV forward hinges, after hinge disputed, no gangway"
+61,Landing,Landing port,-13.753,169.400,-4.155,X949,C052,Unresolved,"C landing port, 14b and Plate IV forward hinges, after hinge disputed, no gangway"
 62,OfficersDoor,Navigating room,6.950,27.550,4.812,X255,Boat011 Boat017,Complete,Clear centre line and fitted adjoining space
 63,OfficersDoor,Officers’ exit,6.950,41.799,4.457,X256,Boat011 Boat032,Partial,"Clear centre line, passage or furnishing unconfirmed"
 64,GymEntry,Gymnasium,8.460,66.900,4.001,X778,Boat040 Boat041,Complete,Clear centre line and fitted adjoining space

@@ -4,6 +4,10 @@
 
 ![Local trial compared with a common template file and its cost](plan-560.svg)
 
+## Recheck with the [C Deck landing doors](sprint634.md)
+
+With the revised aft file, the best separate download costs 679 bytes. A visit to one region costs at least 187 extra bytes. The best pair saves 76 bytes, and the best three save 205 bytes. The fourth adds no further saving. The table and diagram record the earlier trial.
+
 ## The best independent files
 
 | Region and file | Delivered bytes | Best previous trial | Best local result now |

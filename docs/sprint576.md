@@ -2,6 +2,8 @@
 
 The aft cabin file contains moving door leaves, fixed passage trim and passenger tables. An encoding that improves one of those families can change how well Brotli compresses the other two. We measured the complete file each time.
 
+**Study 635 recheck.** The revised aft file now falls from 252,716 bytes to 244,873 with the earlier treatment, then to 243,556 locally. The best separate template saves 69 more bytes across the five files. Using the dining furniture trial where it performs better raises that saving to 197 bytes. The original measurements follow.
+
 ![Aft cabin download sizes and the cost of two shared templates](plan-576.svg)
 
 The [table trial](sprint560.md) brought the original 240,727 bytes down to 233,175. Encoding all three families together locally reaches **231,721 bytes**. That is another 1,454 bytes saved with no dependency on another region. Keep the [previous choices](sprint572.md) for the two other cabin files. These are offline measurements. The viewer continues to load the existing files.

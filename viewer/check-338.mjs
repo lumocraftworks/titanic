@@ -14,7 +14,7 @@ assert(clear(x,y,level))
 eps(yaw,Math.PI)
 assert(guidance({x,y,level}).includes('No. 6 cargo end'))
 assert.equal(evidence(zone(x,y,level)).links.length,3)
-assert.equal(nav.frames204[5][2].length,22)
+assert.equal(nav.frames204[5][2].length,19)
 const name=o=>o.userData.name||o.name
 const flat='shell.Hold6.deck',wall='shell.Hold6.chalk'
 let joints=0,samples=0,walks=0

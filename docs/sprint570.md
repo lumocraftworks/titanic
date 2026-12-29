@@ -1,5 +1,7 @@
 # Study 570 · The cargo hold above the shaft tunnel
 
+[Study 632](sprint632.md) revisits No. 6. The full body intersects three beams beneath X337. The trial at the forward end clears the beams, but the boards remain closed.
+
 [Look across No. 6 hatch on G](https://rmstitanic.app/explore/?start=HATCH559), then [inspect the underside of the boards](https://rmstitanic.app/explore/?start=COVER6). The boards separate these viewpoints. The after third-class staircase and the shaft escape lead to other parts of the ship. Neither gives us a documented route into the cargo space.
 
 ![No. 6 on G and the Orlop with an enlarged section of the machinery gate and its closed recess](plan-570.svg)

@@ -30,6 +30,8 @@ The endpoint near column 1225 projects to **−35.04 m**, about 1.58 m aft of th
 
 ## Framing and access
 
+[Study 631](sprint631.md) fits the overhead beams around the ladder and tests the clearance at the scuttle.
+
 [The Shipbuilder, Building of the Hulls](https://www.encyclopedia-titanica.org/building-of-the-hulls.html), gives 24 in forward spacing and specifically describes frames with reverse bars at the extreme ends. [Bob Read’s sheet 9](https://titanic-cad-plans.website/wp-content/uploads/2023/06/Titanic9-website.pdf) puts the 24 in run between 134F and 154F. Set 140F at the locker front. Fit fourteen pairs of bars forward of it at 609.6 mm intervals. The [1911 shipbuilding account](https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Shipbuilding) explains how two opposing angles can form a Z section in a generic example. The model uses that construction with an estimated 242 mm reach and a doubled web at the overlap. These dimensions, return directions and registration remain adjustable. The ends follow the floor and the new underside of G.
 
 The [official flooding account](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepGradEff.php) describes a scuttle route down to the Orlop. X210 retains the [existing fitted ladder](sprint526.md). Widening the walk exposed a 15 mm overhang of the rungs beyond the former collision box. The stop now includes the full rung. No measured position for an access cover into the tank or through the locker front has been found. Neither the locker nor the trimming tank gains a route. X211 and X212 remain historical review markers.

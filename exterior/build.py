@@ -143,6 +143,8 @@ paint=q.paint56
 cuts=sorted({s for s,_ in paint['edgeDepth']}|{o['s']+k*o['w'] for o in lights for k in [-1,1]}|{spiral_a,spiral_b}|set(stations)|{service_a,service_b}|shaftCuts|{157.9,161.5,183.18,187.15}|{u+k for u in q.coveredLights for k in (-.39,.39)})
 # End each chord at the freeing port jambs on both sides of the C sill.
 cuts=sorted(set(cuts)|{s+k for s in q.forwardDrains+q.afterDrains for k in (-.495,.495)})
+import landing634
+cuts=sorted(set(cuts)|{u+k for u in landing634.CENTRES for k in (-landing634.HALF,landing634.HALF)})
 from counter56 import counter
 counter_panel=counter(register['counter56'],cuts,curve,upper,absolute,counter_form)
 for s,t in zip(cuts,cuts[1:]):
@@ -189,6 +191,12 @@ for s,t in zip(cuts,cuts[1:]):
             def tip(row,k):return (*row[0][:2],light['z']+k*light['h'])
             upper_side([a[0],tip(a,-1),tip(b,-1),b[0]])
             upper_side([tip(a,1),a[1],b[1],tip(b,1)])
+        elif (door:=next((u for u in landing634.CENTRES if abs((s+t)/2-u)<landing634.HALF),None)) is not None:
+            # The closed landing leaf carries the stripe across this cut.
+            def jamb(row,k):
+                return (*row[0][:2],sheer(door)+landing634.DATUM+k*landing634.RISE)
+            upper_side([a[0],jamb(a,-1),jamb(b,-1),b[0]])
+            upper_side([jamb(a,1),a[1],b[1],jamb(b,1)])
         elif any(abs((s+t)/2-u)<.39 for u in q.coveredLights):
             def sill(row,h):
                 return (*row[0][:2],row[0][2]+h)
@@ -602,7 +610,7 @@ stern463={
     'lower':{'CabinBunk63','ThirdBerth59','Edge129','BerthEdge135','BasinMirrorWash63',
              'AftBerth159','AftEdge159','ThirdWash59','WashMount129','WashMount135',
              'Case130','Trim130','SternBerth181','SternEdge181','BerthEdge104','Edge124','WashMount104'},
-    'hold':{'HoldFrame204','Brine165','Cold208','Seal161','Hold5','Hold6','TunnelFrame','ShaftControl624'}
+    'hold':{'HoldFrame204','Brine165','Cold208','Seal161','Hold5','Hold6','TunnelFrame','ShaftControl624','Aft632'}
 }
 # Keep whole stationary sets together, including their control faces.
 # The gallery is open to the engine room, so use height alone here.

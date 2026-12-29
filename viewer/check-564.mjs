@@ -65,7 +65,17 @@ for(let i=0;i<307;i++){
    }
  }
  for(const z of [crown+.12,crown+.47,crown+.98,crown+1.30]){
-   assert.equal(cast(all,-1.11,s,z,1,0,0,2.22).length,0,[s,z])
+   // 633. Only the short end brackets and their vertical channels
+   // should enter the last foot above the tunnel at the C end.
+   for(const hit of cast(all,-1.11,s,z,1,0,0,2.22)){
+     const x=hit.point.x,off=b-s,kind=hit.object.userData.name
+     const d=Math.min(...[-1.5,-.5,.5,1.5].map(n=>Math.abs(x-n*29.875*.0254)))
+     if(kind==='bow.Stay633.iron')assert(off<=.15241&&d<=.03801)
+     else{
+       assert.equal(kind,'bow.Knee633.iron',[x,s,z,kind])
+       assert(off>=.15239&&off<=.30481&&d<=.00601&&Math.min(z-crown,base-z)<.381)
+     }
+   }
  }
 }
 for(let i=0;i<59;i++){

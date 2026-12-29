@@ -439,6 +439,13 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * Compare the [paired ash hoppers at three bulkheads](sprint591.md). Open the [starboard coal slide](sprint593.md) in No. 4 and return to the firing floor. Locate the upper ladder independently before connecting the bunker to the escape route.
 * Compare [beds and washstands](sprint592.md) in the files that actually reach the viewer. Keep separate measurements for shared downloads, local savings and decoder memory.
 
+## Studies 631–635
+
+* Look up at the [framing around the forepeak scuttle](sprint631.md). Check the fitted trimmers against a section through 141F if one becomes available.
+* Follow the [after cargo frames](sprint632.md) and inspect the [stiffeners at bulkhead C](sprint633.md). The open cargo hatch and the firemen’s tunnel still need separate access checks.
+* [Operate the four C Deck landing doors](sprint634.md). Compare their hinges with the court plan and keep the ship’s side closed to foot traffic.
+* Compare the cost of [sharing bunks between two cabin files](sprint635.md) with the cost of visiting just one compartment.
+
 ## Studies 626–630
 
 * Walk [both sides of No. 2 hold](sprint626.md). The frame grid constrains the position of the side plates. Keep the cargo levels separate until a landing can be identified.

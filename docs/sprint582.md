@@ -2,6 +2,8 @@
 
 [Walk the forecastle](https://rmstitanic.app/explore/?start=3). The fixed rails on the bow retain high-precision normals. Their bases do not match the four regions that shared a rail foot in [study 525](sprint525.md). The same download also carries lower doors tested in [study 547](sprint547.md). We priced both families on the actual delivery files.
 
+**Study 635 recheck.** After the forepeak and cargo frame changes, the best local bow file measures 1,287,492 compressed bytes. A separate download saves at most 137 more bytes across all eight files. The original comparison follows.
+
 ![Separate downloads versus one combination shared across the ship](plan-582.svg)
 
 ## One file at a time

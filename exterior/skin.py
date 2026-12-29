@@ -145,7 +145,8 @@ def openings(skin,register,q):
     for side,key in [(1,'starboard'),(-1,'port')]:
         data=register[key]
         doors=skin.doors[side]=[]
-        def hatch(s,z,w,h,kind,windows=False):
+        import landing634
+        def hatch(s,z,w,h,kind,windows=False,landing=False):
             y=skin.sheer(s)+z
             sec=zone(s)
             from doors29 import leaves
@@ -154,10 +155,12 @@ def openings(skin,register,q):
             doors.append((s,z,w,h))
             def panel(name,m,u,v,b,l,d,near=True):
                 points=[(u+i*b/2,v+j*l/2,d) for i,j in [(-1,-1),(1,-1),(1,1),(-1,1)]]
-                skin.patch(side,name,m,points,[(0,1,2,3)],sec if near else 'shell')
+                face=(3,2,1,0) if landing and side>0 else (0,1,2,3)
+                skin.patch(side,name,m,points,[face],sec if near else 'shell')
             # Turn the surround back into the shell and box the hinge straps.
             corners=[(s+i*w/2,y+j*h/2) for i,j in [(-1,-1),(1,-1),(1,1),(-1,1),(-1,-1)]]
-            skin.strip(side,'DoorReturn','iron',[[(u,v,-.008),(u,v,.045)] for u,v in corners],sec)
+            if landing:landing634.frame(skin,side,leaves[-1])
+            else:skin.strip(side,'DoorReturn','iron',[[(u,v,-.008),(u,v,.045)] for u,v in corners],sec)
             for k in [-1,1]:
                 v=y+k*h*.31
                 for d in [-.009,.009]:
@@ -165,11 +168,20 @@ def openings(skin,register,q):
                 skin.strip(side,'DoorPin','iron',[[(s-w/2+.027*cos(j*tau/10),v+i,.079+.027*sin(j*tau/10))
                            for i in [-.069,.069]] for j in range(11)],sec)
             panel(kind,'port',s,y,w,h,.032,False)
-            edge=skin.sheer(s)+paint_top(q,skin,s)
-            low=edge-q.paint56['stripe']
-            bottom,top=y-(h-.065)/2,y+(h-.065)/2
-            for m,l,r in [('hull',bottom,min(low,top)),('yellow',max(bottom,low),min(edge,top)),('chalk',max(bottom,edge),top)]:
-                if r>l:panel(kind,m,s,(l+r)/2,w-.065,r-l,.044,False)
+            if landing:
+                # Continue the sheer stripe at both edges of each moving leaf.
+                columns=[]
+                for u in (s-(w-.065)/2,s+(w-.065)/2):
+                    top=skin.sheer(u)+paint_top(q,skin,u)
+                    columns.append([(u,v,.044) for v in (y-(h-.065)/2,top-q.paint56['stripe'],top,y+(h-.065)/2)])
+                for i,mat in enumerate(('hull','yellow','chalk')):
+                    skin.strip(side,kind,mat,[column[i:i+2] for column in columns[::side]],'shell')
+            else:
+                edge=skin.sheer(s)+paint_top(q,skin,s)
+                low=edge-q.paint56['stripe']
+                bottom,top=y-(h-.065)/2,y+(h-.065)/2
+                for m,l,r in [('hull',bottom,min(low,top)),('yellow',max(bottom,low),min(edge,top)),('chalk',max(bottom,edge),top)]:
+                    if r>l:panel(kind,m,s,(l+r)/2,w-.065,r-l,.044,False)
             for sign in [-1,1]:
                 panel(kind,'iron',s+sign*(w/2-.018),y,.034,h,.055)
                 panel(kind,'iron',s,y+sign*(h/2-.018),w,.034,.055)
@@ -181,7 +193,8 @@ def openings(skin,register,q):
         for s in [51.5,55.1]:hatch(s,-4.65,1.42,1.67,'Landing',True)
         landing,w,h,_=q.passage['gangway']
         for s in [landing,175.6]:hatch(s,-7.37,w,h,'Cargo')
-        for s in [166.7,169.4]:hatch(s,-1.53,1.31,1.94,'Landing')
+        for s in landing634.CENTRES:
+            hatch(s,landing634.DATUM,landing634.WIDTH,landing634.HEIGHT,'Landing',landing=True)
         for s,z,diameter in data['ports']:
             if surface(q,skin,side,s,z,diameter):continue
             if -2.7<z<0 and (side,s) in skin.cabins:continue
