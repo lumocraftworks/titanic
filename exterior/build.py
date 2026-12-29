@@ -482,6 +482,8 @@ import mailreturn530
 mailreturn530.build(q,routes,batches)
 import n544
 n544.install((q,routes,box,batches,deck_z,face))
+import bays558
+bays558.append((q,routes,box,batches,deck_z,face))
 assert len(routes['leaves'])==len(doors29.leaves)
 # Match the D after branch linings to the existing study 244 collars.
 import branches308
@@ -537,6 +539,10 @@ hull=bpy.data.objects.new('Hull | station loft',m)
 scene.collection.objects.link(hull);base.append(hull)
 from approach340 import peak
 peak(q,routes,batches,m)
+from roof562 import roof as roof562
+roof562(batches,m,deck_z)
+from seal562 import seal as seal562
+seal562(batches,m,deck_z)
 for (section,key,*part),(v,f) in batches.items():
     name='.'.join([section,*part,key])
     mesh=bpy.data.meshes.new(name);mesh.from_pydata(v,[],f);mesh.update()

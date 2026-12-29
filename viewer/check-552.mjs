@@ -91,15 +91,18 @@ const boxes=meshes.map(m=>[new Box3().setFromObject(m),m.geometry.boundsTree,m.m
 const affected=B=>boxes.filter(([box,tree,inv])=>box.intersectsBox(B)&&tree.intersectsBox(B,inv)).map(r=>r[3])
 const bx=(l,r,a,b,lo,hi)=>new Box3(new Vector3(l,lo,a),new Vector3(r,hi,b))
 
-// An empty reservation between built decks is not a landing.
-// Check both actual adjacent floors and the closed wall on each level.
-assert.deepEqual(affected(bx(-2.58,-1.88,193.27,193.97,-15.829,-9.89)),[])
+// 557. Both full floor returns and the closed casing now occupy the
+// original empty reservation. Neither adjacent passage has a landing.
+assert.deepEqual(affected(bx(-2.58,-1.88,193.27,193.97,-15.829,-9.89)).sort(),
+ ['shell.Returns557.chalk','shell.Returns557.deck','shell.Returns557.iron'])
 for(const k of ['l','n']){
  const h=at(-2.97,s,k)
  assert(ray(-2.97,s,h+.04,0,0,-1,.09).some(o=>nam(o)==='shell.deck'))
  assert(!clear(x,-s,k))
  const wall=ray(x,s,h+.45,-1,0,0,.72)[0]
- assert(wall&&Math.abs(wall.point.x+2.863)<.001)
+ assert(wall&&nam(wall)==='shell.Returns557.iron'&&Math.abs(wall.point.x+2.58)<.001)
+ const lining=ray(-2.64,s,h+.45,-1,0,0,.25)[0]
+ assert(lining&&Math.abs(lining.point.x+2.863)<.001)
 }
 // Preserve the channel above the dropped soffit. The full packing
 // cannot continue beside the flange, while a thin lip fits behind it.
@@ -120,8 +123,10 @@ for(let j=1;j<=39;j++){
 }
 const fixed=ladder.map(o=>affected(o))
 
-assert(fixed.slice(2).every(hits=>!hits.length))
+// Rung 30 of the trial now overlaps the solid F Deck return.
+assert.deepEqual(fixed.slice(2).flatMap((hits,i)=>hits.map(id=>[i+1,id])),[[30,'shell.Returns557.deck']])
 for(const st of fixed.slice(0,2))assert.deepEqual(st.sort(),[
+ 'shell.Returns557.deck','shell.Returns557.chalk',
  'shell.MachineryRoom.chalk','shell.Hold5.deck','shell.Hold5.chalk','stern.Cold208.chalk'
 ].sort())
 let gap=Infinity,n=0
@@ -139,7 +144,8 @@ for(let i=0;i<=580;i++){
 
 assert(n===581&&gap>.0339)
 assert.deepEqual(groups,{'shell.MachineryRoom.chalk':96,'shell.Hold5.deck':91,
- 'stern.Cold208.deck':101,'stern.Cold208.chalk':101,'shell.Hold5.chalk':91})
+ 'stern.Cold208.deck':101,'stern.Cold208.chalk':101,'shell.Hold5.chalk':91,
+ 'shell.Returns557.deck':190,'shell.Returns557.chalk':187})
 const traffic={}
 for(const h of ['E','ER']){
  const z=h==='E'?Z:-21.35

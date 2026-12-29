@@ -62,7 +62,8 @@ const atlas=JSON.parse(read('docs/spaces/manifest.json'))
 const rooms=atlas.spaces.filter(r=>r.kind!=='V').flatMap(({id,deck,name,box,returnBox,aftBox,thirdBox})=>
  [box,returnBox,aftBox,thirdBox].filter(Boolean).map(bounds=>[id,deck,name,...bounds]))
 const nav=JSON.parse(read('dist/form/routes.json'))
-const moving=nav.leaves.filter(d=>d.family==='LowerLeaf'&&!d.secondary&&!d.label.endsWith('Service division')&&d.label!=='G Deck · Baggage service')
+const moving=nav.leaves.filter(d=>d.family==='LowerLeaf'&&!d.secondary&&!d.gate519&&!d.label.endsWith('Service division')&&d.label!=='G Deck · Baggage service')
+if(moving.length!==nav.lowerRooms.length)throw Error('Room and entrance counts disagree')
 atlas.fitted=nav.lowerRooms.map(([k,a,b,l,r,label],i)=>{
  const door=moving[i]
  if(door.level!==k||door.label!==label)throw Error('Stale room schedule at '+i)

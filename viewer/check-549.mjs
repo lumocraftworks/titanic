@@ -64,7 +64,10 @@ for(const [cx,cs,w] of [[x,s,.7],[-2.25,193.59,.8]]){
 for(let i=-10;i<=10;i++)for(let j=-10;j<=10;j++){
  const u=x+.021*i,t=s-.04+.021*j
  assert(clear(u,-t,'ER')&&!clear(u,-t,'E'))
- assert(!up(u,t).some(o=>o.point.y> -15.81&&o.point.y<floor(u,-t,'E')+1.8))
+ // 557. The two formerly empty deck returns now cross every trial.
+ const above=up(u,t).filter(o=>o.point.y> -15.81&&o.point.y<floor(u,-t,'E')+1.8)
+ assert.equal(above.length,8)
+ for(const material of ['deck','chalk'])assert.equal(above.filter(o=>nam(o)==='shell.Returns557.'+material).length,4)
  assert(ray(u,t,-21.14,0,0,-1,.31).length)
 }
 

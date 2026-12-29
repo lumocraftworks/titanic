@@ -44,6 +44,9 @@ for i,((level,a,b,l,r,label),door) in enumerate(zip(rooms,doors),1):
     if i in (177,178,179,215,216,217,353,354):basis=chart480.ROOM
     if i==355:basis=chart484.ROOM
     if 356<=i<=365:basis=chart492.ROOM
+    if 160<=i<=165 or 366<=i<=370:
+        key,_,size=next(q for q in nav['bays558'] if q[1]==i)
+        basis=f'Plate IV · {key} · {size} printed places · class unresolved · geometry and furnishings inferred'
     if 292<=i<=294:basis=WATCH
     if i in (296,297):basis=chart456.watch(i==296)
     if i in (337,338):basis=chart456.WASH

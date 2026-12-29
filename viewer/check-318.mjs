@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Raycaster,Vector3,DoubleSide} from 'three'
 import {MeshBVH,acceleratedRaycast} from 'three-mesh-bvh'
-import {nav,q,shortcuts,views,clear,guidance,escapeAt,ladder} from './walk.js'
+import {nav,q,floor,shortcuts,views,clear,guidance,escapeAt,ladder} from './walk.js'
 import {stepRoute} from './promenade.js'
 import {covers318} from './routes318.js'
 import atlas from '../docs/spaces/manifest.json' with {type:'json'}
@@ -58,9 +58,10 @@ for(const [i,{key,n,path,view}] of covers318.entries()){
  }
  for(let j=-3;j<=3;j++)for(let p=-3;p<=3;p++){
    const A=U+j*.08,B=V+p*.08
-   const up=ray([A,z+.08,B],[0,1,0],H)
+   const limit=n===6?floor(2.80,-B,'i')+.254-z:H
+   const up=ray([A,z+.08,B],[0,1,0],limit)
    const down=ray([A,z+.08,B],[0,-1,0],.14)
-   assert(up&&down&&Math.abs(down.point.y-z)<.002&&up.point.y-z>1.85&&up.point.y<z+H-.04,[key,A,B,z,up?.point.y,down?.point.y,up?.object.userData.name])
+   assert(up&&down&&Math.abs(down.point.y-z)<.002&&up.point.y-z>1.85&&up.point.y<z+limit-.04,[key,A,B,z,up?.point.y,down?.point.y,up?.object.userData.name])
    tests++
    min=Math.min(min,up.point.y-z)
  }

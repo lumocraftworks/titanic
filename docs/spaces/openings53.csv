@@ -482,7 +482,7 @@ X860,Open landing in model,E,91.905,-4.4846,Dining stair landing,E057 E011,model
 X861,Open landing in model,E,97.095,-4.4846,Dining stair landing,E057 E011,model,,,,No reflected match
 X862,Moving assembly,E,115.8344,-4.4846,Stewards’ stair foot,E059 E011,model,1344,Panel55,,No reflected match
 X863,Moving assembly,E,182.21,-4.5,Third-class after cabins · port,E069 E070,model · R36-122 position inferred,882,LowerLeaf,,No reflected match
-X864,Moving assembly,E,174.465,4.41,After starboard cabin bays,E074 E073,model · representative cabin entrance inferred,923,LowerLeaf,,No reflected match
+X864,Moving assembly,E,166.54,4.41,After starboard cabin bays,E074 E073,model · representative cabin entrance inferred,920,LowerLeaf,,No reflected match
 X865,Estimated access reservation,E,190.82,2.95,Third-class after cabins · starboard,E075 E078,inferred,,,,No reflected match
 X866,Moving assembly,E,181.42,-2.9,After second-class stair lobby,E070 E071,model,1341,Panel55,X120 X867,Several candidates
 X867,Moving assembly,E,181.42,2.9,After second-class stair lobby,E072 E073,model,1342,Panel55,X116 X866,Several candidates

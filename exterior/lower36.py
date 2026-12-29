@@ -242,7 +242,10 @@ def build(q,nav,box,batches,deck,face):
                 aft_inner=3.50
                 w.slab(198.40,b,2.80,aft_inner)
             else:w.slab(a,b,2.80,3.73)
-            w.side(2.80,a,b)
+            if level=='i':
+                from hatch559 import alley
+                alley(w,a,b)
+            else:w.side(2.80,a,b)
             w.end(a,2.80,3.73)
             start=[(3.08,207.7),(3.08,203)]
             w.path(start+[(3.08,a+.46)])
@@ -286,6 +289,8 @@ def build(q,nav,box,batches,deck,face):
     service(ctx)
     forward(ctx)
     after_g(ctx)
+    from returns557 import build as returns557
+    returns557(ctx)
     fore_cross(ctx)
     stores(ctx)
     stern_e(ctx)
@@ -344,6 +349,12 @@ def e_openings(x,start,end):
     if abs(x+7.0754)<.001 and start<158.12 and end>159.16:yield 158.12,159.16
     for hand,a,b,l,r,count,name in e_banks():
         if abs(x-hand*l)>.0001:continue
+        if hand>0 and a>=165.26:
+            if a==165.26:
+                from bays558 import MOUTHS
+                for u,v in MOUTHS:
+                    if start<u and v<end:yield u,v
+            continue
         if name=='E-5 to E-8 branch':
             from branch413 import SECOND_FRONT,SECOND_BACK
             if start<SECOND_FRONT and SECOND_BACK<end:yield SECOND_FRONT+.037,SECOND_BACK-.037
@@ -384,9 +395,10 @@ def working(ctx):
             a=146.72
         origin=[(lane,start)]
         if hand>0 and a>=165.26:
-            origin=[(ST_LANE,start)]
-            lane=ST_LANE
-            name='After starboard cabin bay'
+            if a==165.26:
+                from bays558 import first
+                first(ctx)
+            continue
         if hand<0 and a>=165.26:
             origin=[(N_LANE,start)]
             lane=N_LANE

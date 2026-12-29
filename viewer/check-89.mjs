@@ -60,7 +60,9 @@ try{
  }
 }finally{useDoorCollision(null)}
 // Study 438. Group 25 now has an open branch and four cabin doors.
-assert.equal(seen.size,53)
+// X864 now serves A1 directly. Ten branch doors use the 558 route checks.
+assert.deepEqual(data.filter(line=>line.startsWith('X864/')).map(line=>line.split(',')[1]),['R36-160'])
+assert.equal(seen.size,48)
 assert.deepEqual(spaces.get('E043').access,['X848','X1770','X1771','X1772','X1773'])
 assert.equal(atlas.links[847].kind,'open edge')
 assert.equal(atlas.links[847].width,.726)

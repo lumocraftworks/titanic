@@ -2,7 +2,7 @@
 
 **Subsequent finding.** [Study 520](sprint520.md) revisits the closed lining described below after the transverse passage opened. COLD321 now faces a working low door. The hatch comparison remains independent.
 
-[Study 543](sprint543.md) moved the E Deck port passage clear of the projected No. 4 hatch. [Study 550](sprint550.md) cleared the starboard aisle as well. The alternative court trial still intersects seven fitted rooms. The comparison below records the earlier fit.
+[Study 543](sprint543.md) moved the E Deck port passage clear of the projected No. 4 hatch. [Study 550](sprint550.md) cleared the starboard aisle as well. [Study 558](sprint558.md) clears the starboard E cabin too. Its aft partition at 174.60 m leaves 153 mm to the forward edge of the alternative trunk before any lining. The trial still overlaps the port E cabin, four F rooms and the G fruit store. The comparison below records the earlier fit.
 
 ![No. 4 hatch and trunk outlines relative to bulkhead N](plan-321.svg)
 

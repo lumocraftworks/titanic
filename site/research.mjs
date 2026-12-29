@@ -58,7 +58,8 @@ Object.assign(views,{
  538:'start=CPORT',539:'start=TURBINEEXIT',540:'start=SHAFT122',541:'start=GRATE528S',542:'start=LANE393',543:'start=EN543',
  544:'start=EN544',545:'start=EO545',546:'start=GRATE546',547:'start=CPORT',
  548:'start=EO545',549:'start=BRINE165',550:'start=ENS550',551:'start=EO551',552:'start=SHAFT122',553:'start=ENS550',554:'start=BAG529',
- 555:'start=P4',556:'start=PARCEL530',560:'start=P4'
+ 555:'start=P4',556:'start=PARCEL530',557:'start=EO551',558:'start=EPORT501',559:'start=HATCH559',
+ 560:'start=P4',561:'start=PEAK561',562:'start=FOREPEAKORLOP'
 })
 export const studies=[]
 for(const file of git('ls-tree','-r','--name-only','HEAD','docs').split('\n')){

@@ -32,7 +32,8 @@ for i, decks in enumerate((('E','C'), ('F','E'), ('G','F')), 1538):
     assert all(pt[1] > p for pt in r['points'])
     if i == 1540:
         print('G landing aft of P', round(r['points'][0][1]-p, 4), 'm')
-assert all(links[k]['kind']=='proposed' for k in ('X288', 'X289', 'X325'))
+assert all(links[k]['kind']=='review' for k in ('X288', 'X289'))
+assert links['X325']['kind']=='proposed'
 for r in links.values():
     if any(d=='Hold' and o < s < p for d,s,*_ in r['points']):
         assert r['kind'] not in ('escape','ladder'), r['id']

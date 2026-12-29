@@ -116,15 +116,18 @@ const stern=new Map([[1911,1],[1912,5],[1913,47],[1914,43],[1922,2],[1923,6],[19
  [1926,44],[1930,7],[1931,49],[1939,4],[1940,8],[1941,50],[1943,46]])
 // 485. Both ordinary G marks were unmatched in the original survey.
 // Three E locations were outside that survey's 2.25 m reach.
-const afterE=marks485.filter(([id])=>![1827,1889,1899].includes(id)).map(([id,,,,,atlas,room])=>[id,atlas[0]==='G'?null:room])
+// Preserve the survey before 558 moved the room boundaries. At 1850
+// the old heel of the bay has been removed. No room takes its place.
+const old558=new Map([[1740,160],[1755,161],[1764,161],[1776,162],[1796,163],[1828,164],[1839,165]])
+const afterE=marks485.filter(([id])=>![1827,1889,1899].includes(id)).map(([id,,,,,atlas,room])=>[id,atlas[0]==='G'?null:old558.get(id)??room])
 // 489. Six end walls had no assigned room in 433.
 const spurs=marks489.map(([id,,,,,,room])=>[id,room])
 const linen=linen505.map(([id,,,,,,room])=>[id,room])
 const crew=crew509.map(([id,,,,,,room])=>[id,room])
 // Two more apertures lie outside the original 2.25 m survey.
 const after513=stern513.filter(([id])=>![1933,1944].includes(id)).map(([id,,,,,,room])=>[id,room])
-const resolved=new Map([...after513,...crew,...linen,...spurs,...afterE,...fitted,...watches,...firemen,...lowerCrew,...sanitary,...cabins,...gForward,...court,...stern])
-assert.equal(resolved.size,139)
+const resolved=new Map([[1850,null],...after513,...crew,...linen,...spurs,...afterE,...fitted,...watches,...firemen,...lowerCrew,...sanitary,...cabins,...gForward,...court,...stern])
+assert.equal(resolved.size,140)
 assert.equal(baseline.length,223)
 assert.deepEqual(now,baseline.filter(([id])=>!resolved.has(+id)).map(row=>{
  if(row[0]==='151'){
@@ -139,7 +142,7 @@ assert.deepEqual(now,baseline.filter(([id])=>!resolved.has(+id)).map(row=>{
  assert.equal(row[4],'E007')
  return [...row.slice(0,4),'E121',...row.slice(5)]
 }))
-assert.equal(now.length,84)
+assert.equal(now.length,83)
 const output=['id,deck,side,station,atlas,depth,face,material,normal_x,same_face,method,matching_envelopes,study433']
 const counts={E:0,F:0,G:0}
 let rays=0

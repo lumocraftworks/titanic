@@ -267,7 +267,10 @@
     "survey": "Separate route sample",
     "pending": true,
     "next": "Trace the access down from G independently of the after tunnel escape",
-    "visit": "COVER6"
+    "visit": "COVER6",
+    "study": 559,
+    "kind": "Aft cargo",
+    "observation": "The raised cover is visible from G. A separate way into the hold remains unconfirmed."
   },
   {
     "id": "Orlop027",
@@ -276,7 +279,10 @@
     "survey": "No walking area",
     "pending": true,
     "next": "Check the tank boundary and inspection cover without adding a walking floor",
-    "visit": null
+    "visit": "PEAK561",
+    "study": 561,
+    "kind": "Afterpeak tank",
+    "observation": "These elevations belong to one tank beneath the watertight G deck. Inspection access is unlocated."
   },
   {
     "id": "Hold001",
@@ -285,7 +291,10 @@
     "survey": "No walking area",
     "pending": true,
     "next": "Identify the trimming tank inspection arrangement independently of cargo access",
-    "visit": null
+    "visit": "FOREPEAKORLOP",
+    "study": 562,
+    "kind": "Forepeak tank",
+    "observation": "Both slices lie below the dry Orlop store. No second deck is shown inside the tank. The inspection cover remains unlocated."
   },
   {
     "id": "Hold002",
@@ -336,7 +345,10 @@
     "survey": "No walking area",
     "pending": true,
     "next": "Check the tank boundary and inspection cover without adding a walking floor",
-    "visit": null
+    "visit": "PEAK561",
+    "study": 561,
+    "kind": "Afterpeak tank",
+    "observation": "These elevations belong to one tank beneath the watertight G deck. Inspection access is unlocated."
   },
   {
     "id": "Lower001",
@@ -345,7 +357,10 @@
     "survey": "No walking area",
     "pending": true,
     "next": "Locate the tank inspection cover without adding a floor inside the tank",
-    "visit": null
+    "visit": "FOREPEAKORLOP",
+    "study": 562,
+    "kind": "Forepeak tank",
+    "observation": "Both slices lie below the dry Orlop store. No second deck is shown inside the tank. The inspection cover remains unlocated."
   },
   {
     "id": "Lower002",

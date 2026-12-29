@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="620" viewBox="0 0 1140 620" role="img" aria-labelledby="title desc">
+<title id="title">No. 6 hatch on G Deck</title>
+<desc id="desc">A section shows a lined recess between a flat hold roof and the raised, shut hatch. A plan shows port and starboard passages beside the closed cover. Cabins separate the hatch from the stair.</desc>
+<rect width="1140" height="620" fill="#fffdf6"/>
+<g fill="#19394b" font-family="Helvetica, Arial, sans-serif" font-size="18">
+<text x="42" y="53" font-size="31">No. 6 hatch   /   One cover seen from two decks</text>
+<text x="42" y="106" font-size="22">Across the ship at 197.44 m</text>
+<text x="635" y="106" font-size="22">G Deck   ·   Bow to right</text>
+<path d="M48 156H562" stroke="#718495" stroke-width="5" stroke-dasharray="9 5"/>
+<text x="305" y="144" text-anchor="middle">Provisional overhead</text>
+<path d="M57 252H140V328H57 M553 252H470V328H553" fill="#dfe4e3" stroke="#19394b" stroke-width="3"/>
+<rect x="140" y="237" width="330" height="12" fill="#9c5727"/>
+<path d="M140 329V238 M470 329V238" stroke="#19394b" stroke-width="5"/>
+<path d="M91 194H519 M91 219H519" stroke="#0d7770" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="305" y="184" text-anchor="middle">Standing and seated sightlines</text>
+<text x="98" y="279" text-anchor="middle">G</text>
+<text x="512" y="279" text-anchor="middle">G</text>
+<text x="305" y="278" text-anchor="middle" fill="#9c5727">Closed boards on a raised rim</text>
+<text x="305" y="315" text-anchor="middle">Lined recess</text>
+<text x="305" y="377" font-size="24" text-anchor="middle">No. 6 cargo hold</text>
+<text x="305" y="406" text-anchor="middle">Orlop026</text>
+<path d="M56 485H554" stroke="#19394b" stroke-width="7"/>
+<text x="305" y="471" text-anchor="middle">Watertight flat</text>
+<text x="305" y="520" text-anchor="middle">After tunnel below</text>
+<rect x="641" y="150" width="453" height="367" fill="#e6f2ed"/>
+<g fill="#dfe4e3" stroke="#19394b" stroke-width="2">
+<rect x="750" y="201" width="94" height="260"/>
+<rect x="1016" y="201" width="78" height="260"/>
+<rect x="641" y="307" width="76" height="50"/>
+<path d="M654 307v50m13 0v-50m13 0v50m13 0v-50m13 0v50"/>
+</g>
+<rect x="844" y="201" width="172" height="260" fill="#fff0d8" stroke="#9c5727" stroke-width="3"/>
+<path d="M844 201V461 M1016 201V461" stroke="#19394b" stroke-width="6"/>
+<path d="M750 279h94m0 103h-94m266-51h78" stroke="#19394b" stroke-width="2"/>
+<text x="868" y="182" text-anchor="middle" fill="#0d7770">Port passage</text>
+<text x="868" y="496" text-anchor="middle" fill="#0d7770">Starboard passage</text>
+<text x="679" y="294" text-anchor="middle">Stair</text>
+<text x="797" y="337" text-anchor="middle">Cabins</text>
+<text x="1055" y="289" text-anchor="middle">Cabins</text>
+<text x="930" y="287" text-anchor="middle" fill="#9c5727" font-size="22">No. 6</text>
+<text x="930" y="329" text-anchor="middle">18 ft across</text>
+<text x="930" y="357" text-anchor="middle">10 ft long</text>
+<text x="930" y="428" text-anchor="middle" fill="#9c5727">Shut</text>
+<text x="570" y="580" text-anchor="middle">Diagrammatic. No confirmed ladder position. The separate C Deck weather hatch lies above this view.</text>
+</g></svg>

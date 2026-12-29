@@ -80,7 +80,8 @@ for(const [name,l,w] of [['Read',6.5,9],['Exchanged',9,6.5]]){
 // must lie outside the starboard aisle. Leave the route geometry untouched.
 const plan=trial('Court trial',N-1.5,8.65,9*ft,6.5*ft)
 assert.equal(plan.alleys.length,0)
-assert(plan.hits.length===7, "Revisit No. 4 after accommodation refits")
+// Study 558 clears the starboard cabin. Retain the exact outstanding conflicts.
+assert.deepEqual(plan.hits.map(r=>nav.lowerRooms.indexOf(r)+1),[19,20,61,62,120,222])
 console.log(plan.hits.map(r=>[r[0],r[1],r[2],r[5]]))
 
 // The trial door is an independent question from the cargo trunk.

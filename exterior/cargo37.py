@@ -43,7 +43,9 @@ def build(ctx):
                 nav['areas'].append([k,U,end,*sorted([hand*L,hand*(minwidth-margin)])])
                 wall([pt(inner,U,0),side(U,0),side(V,0),pt(inner,V,0)],'deck')
                 # Horizontal hatch cover study, distinguished by an inset and rim.
-                if no==4 and hand<0:
+                if no==6 and u<=U and V<=v:
+                    wall([pt(r,U,H),side(U,H),side(V,H),pt(r,V,H)])
+                elif no==4 and hand<0:
                     provision516.roof(q,wall,pt,U,V,inner,sections[U][-1],sections[V][-1],H)
                 else:
                     wall([pt(inner,U,H),side(U,H),side(V,H),pt(inner,V,H)])
@@ -73,11 +75,15 @@ def build(ctx):
                 beam(side(U,h),side(V,h),.095,.127)
             if offset or hand==1:
                 x=offset*hand
-                t.box('deck',x,-(u+v)/2,H-.042,2*r,v-u,.036,True)
+                if no==6:
+                    from hatch559 import cover
+                    cover(t,deck,z,H,u,v,r)
+                else:t.box('deck',x,-(u+v)/2,H-.042,2*r,v-u,.036,True)
                 for d in [-1,1]:
                     t.box('iron',x+d*r,-(u+v)/2,H-.18,.081,v-u,.18,True)
                 for S in [u,v]:t.box('iron',x,-S,H-.18,2*r,.09,.18,True)
-                for j in range(1,7):t.box('iron',x,-u-(v-u)*j/7,H-.064,2*r,.029,.025,True)
+                if no!=6:
+                    for j in range(1,7):t.box('iron',x,-u-(v-u)*j/7,H-.064,2*r,.029,.025,True)
             nav['lowerPaths'].append([[hand*lane,S,k] for S in [a+.54,(a+b)/2,b-.54]])
         if not inner:nav['lowerPaths'].append([[-lane,a+.54,k],[lane,a+.54,k]])
         if no==4:

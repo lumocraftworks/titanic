@@ -9,11 +9,11 @@ const [,startX,startY,,,level]=views[shortcuts.indexOf('BERTH59')]
 assert(clear(startX,startY,level))
 assert(nav.thirdWash59.some(([k,x,s])=>k===level&&x>startX&&Math.abs(startY+s)<.01))
 const beds=[...nav.thirdBerths59,...nav.fit482]
-assert.equal(rooms.length,57)
-assert.equal(beds.length,100)
+assert.equal(rooms.length,62)
+assert.equal(beds.length,106)
 assert.equal(nav.thirdWash59.length,24)
 const transverse=([k,x,s])=>[nav.transverse466,...nav.transverse501].some(([K,X,S])=>k===K&&x===X&&s===S)
-assert.equal(nav.thirdWash59.filter(transverse).length,5)
+assert.equal(nav.thirdWash59.filter(transverse).length,7)
 for(const [k,a,b,l,r] of rooms){
  const inside=([K,x,s])=>K===k&&x>l&&x<r&&s>a&&s<b
  const stacks=beds.filter(inside)
@@ -21,7 +21,7 @@ for(const [k,a,b,l,r] of rooms){
  const fixtures=[...stacks]
  for(const stand of nav.thirdWash59.filter(inside)){
    const [K,x,s]=stand
-   fixtures.push(transverse(stand)?[K,x,s+.15,.654,.50]:[K,x-Math.sign(x)*.15,s,.50,.654])
+   fixtures.push(transverse(stand)?[K,x,s+.15*(nav.stands558.find(([,u,t])=>u===x&&t===s)?.[3]??1),.654,.50]:[K,x-Math.sign(x)*.15,s,.50,.654])
  }
  for(const [K,x,s,w,d] of fixtures){
    assert(x-w/2>l+.04&&x+w/2<r-.04&&s-d/2>a+.04&&s+d/2<b-.04)
@@ -60,5 +60,5 @@ for(const region of ['well','bridge','after','stern']){
    }
  })
 }
-assert.equal(found.size,224)
-console.log('57 rooms, 200 mattress tiers and 24 washstands checked in four regional exports')
+assert.equal(found.size,236)
+console.log('62 rooms, 212 mattress tiers and 24 washstands checked in four regional exports')

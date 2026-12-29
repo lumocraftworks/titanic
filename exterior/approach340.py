@@ -36,7 +36,7 @@ def approach(nav,batches,z):
         for k in (.50,.98):walk.rod('buff',(l,-s,h+k),(u,-s,h+k),.017)
 
 def peak(q,nav,batches,hull):
-    # Only the part below the Orlop. P has no door in the inquiry table.
+    # The lower part includes the shaft. P has no door in the inquiry table.
     # Take the slope directly from the centre run used in study 51.
     ((x,a,h),(X,b,H),radius),=[r for r in nav['runs51'] if r[0][0]==0]
     def axis(t):
@@ -49,8 +49,12 @@ def peak(q,nav,batches,hull):
     hull.calc_loop_triangles()
     points=[tuple(v.co) for v in hull.vertices]
     candidates=[]
+    upper_faces=[]
     for tri in hull.loop_triangles:
         u,v,w=[points[i] for i in tri.vertices]
+        if (min(u[1],v[1],w[1])<=-PEAK+.05 and max(u[2],v[2],w[2])>=top-.1
+                and min(u[2],v[2],w[2])<=q.levels['i']):
+            upper_faces.append((u,v,w))
         if min(u[2],v[2],w[2])>top+1:continue
         for p,r in ((u,v),(v,w),(w,u)):
             if -p[1]<=PEAK+.05 and -r[1]>=PEAK-.05 and p[1]>r[1]:
@@ -96,3 +100,8 @@ def peak(q,nav,batches,hull):
             c,d=spoke(i)
             e,f=spoke(i+1)
             face(c,d,f,e)
+
+    # Study 561. Finish the bulkhead above the tunnel flat and close the
+    # afterpeak under G. Keep the existing dry landing and shaft gland.
+    from peak561 import closure
+    closure(q,nav,panel,PEAK,upper_faces)

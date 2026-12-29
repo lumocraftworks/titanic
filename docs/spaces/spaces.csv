@@ -395,7 +395,7 @@ E070,E,Working passage aft,R,165.1,189.21,-4.5,-2.9,-8.6868,Plate IV · N and O 
 E071,E,Port stair threshold,R,180.76,182.08,-2.9,-2.58,-8.6868,Plate IV · N and O passage fitted · adjoining divisions and aft return inferred,X116 X866 X1089
 E072,E,Starboard stair threshold,R,180.76,182.08,2.58,2.9,-8.6868,Plate IV · starboard alley fitted · cabin divisions and class unresolved,X120 X867 X1097
 E073,E,Starboard passenger alley aft,R,165.1,182.68,3.07,4.41,-8.6868,Plate IV · starboard alley fitted · cabin divisions and class unresolved,X120 X177 X864 X867 X1187 X1221
-E074,E,After starboard cabin bays and No. 4 hatch,C,165.1,182.68,4.41,14,-8.6868,Plate IV · starboard alley fitted · cabin divisions and class unresolved,X125 X864 X987
+E074,E,After starboard cabin bays and No. 4 hatch,C,165.1,182.68,4.41,14,-8.6868,Plate IV · eleven printed rooms · divisions fitted · Titanic class and occupancy unresolved,X125 X864 X987
 E075,E,Third-class after cabins · starboard,C,182.68,198.96,2.95,14,-8.6868,estimate,X865
 E076,E,"Linen, sanitary rooms and hatch trunk",S,165.1,179,-2.9,3.07,-8.6868,Plate IV · N and O passage fitted · adjoining divisions and aft return inferred,X1073 X1533
 E077,E,After second-class stair lobby,R,180.76,182.08,-2.58,2.58,-8.6868,Plate IV · N and O passage fitted · adjoining divisions and aft return inferred,X078 X081 X1089 X1097
@@ -550,7 +550,7 @@ G065,G,After third-class rooms · port,C,194.0836,211.4572,-14,-4.25,-13.4112,es
 G066,G,After third-class rooms · starboard,C,194.0836,211.4572,4.25,14,-13.4112,estimate,X902
 G067,G,After landing and hatch access,R,194.0836,211.4572,-2.95,2.95,-13.4112,plan envelope,X026 X027 X127 X1100 X1101
 G068,G,Afterpeak stores,H,211.4572,218,-14,14,-13.4112,plan envelope,X205 X289 X1540
-Hold001,Hold,Forepeak trimming tank,M,-31,-22.6292,-14,14,-22.5,plan envelope,X212
+Hold001,Hold,Forepeak trimming tank,M,-28.4806,-22.6292,-0.4429,0.4429,-22.5,Plate V and Wilding · trimming tank slice · no dry deck,X212
 Hold002,Hold,No. 1 cargo hold,H,-22.6292,-8.9132,-14,14,-22.5,plan envelope,X189 X331
 Hold003,Hold,No. 2 cargo hold,H,-8.9132,6.6316,-14,14,-22.5,plan envelope,X128 X332
 Hold004,Hold,No. 3 cargo or coal hold,H,6.6316,22.1764,-14,14,-22.5,plan envelope,X129 X148 X263 X333 X1858 X1859
@@ -599,7 +599,7 @@ Orlop024,Orlop,Cold stores and refrigerating machinery,H,158.422,177.6244,4,14,-
 Orlop025,Orlop,Refrigerated cargo hold,H,177.6244,194.0836,-14,14,-16,plan envelope,X126 X174 X336
 Orlop026,Orlop,Aft cargo hold,H,194.0836,211.4572,-14,14,-16,plan envelope,X127 X337
 Orlop027,Orlop,Afterpeak trimming tank,M,211.4572,215,-14,14,-16,plan envelope,X288 X289
-Lower001,Lower,Forepeak trimming tank · upper volume,M,-31,-22.6292,-14,14,-18.45,estimate,X211 X212
+Lower001,Lower,Forepeak trimming tank · upper volume,M,-31,-22.6292,-2.1232,2.1232,-18.45,Plate V and Wilding · trimming tank slice · no dry deck,X211 X212
 Lower002,Lower,No. 1 cargo lower,H,-22.6292,-8.9132,-14,14,-18.45,estimate,X188 X189
 Tunnel001,Tunnel,Firemen’s watertight passage and forward pipe tunnel,R,-11.73,22.1764,-0.76,0.76,-21.35,estimate,X241 X254 X263 X316
 Platform001,Platform,Standard compass platform,O,90.02,91.78,-0.9,0.9,9.2964,plan envelope,X092

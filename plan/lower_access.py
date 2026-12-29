@@ -21,6 +21,10 @@ visits['Orlop025'] = 'NSTORE520'
 visits['Orlop024'] = 'CROSS519'
 visits['Orlop007'] = 'MAIL518'
 visits['Orlop001'] = 'FOREPEAKORLOP'
+for key in ('Hold001','Lower001'):
+    visits[key]='FOREPEAKORLOP'
+for key in ('Orlop027','Hold022'):
+    visits[key]='PEAK561'
 visits['Orlop004'] = 'BAG529'
 visits['Orlop005'] = 'PARCEL530'
 visits['Orlop022'] = 'PROVISION516'
@@ -46,7 +50,12 @@ checks['Hold020']=(540,'Port shaft escape','The port tunnel is isolated. Near N 
 checks['Lower002']=(541,'Cargo access','The grating over No. 1 allows a view down to the closed cover. No separate descent to this level has been established.')
 checks['Hold003']=(541,'Cargo access','The No. 2 cover blocks the descent. The loading rules do not locate an independent crew door at sea.')
 checks['Orlop006']=(556,'Specie room','A single swing on Plate V points into No. 3 hatch from the specie room. The hatch platform and its approach remain unverified.')
-assert len(checks)==18
+checks['Orlop026']=(559,'Aft cargo','The raised cover is visible from G. A separate way into the hold remains unconfirmed.')
+for key in ['Orlop027','Hold022']:
+    checks[key]=(561,'Afterpeak tank','These elevations belong to one tank beneath the watertight G deck. Inspection access is unlocated.')
+for key in ['Lower001','Hold001']:
+    checks[key]=(562,'Forepeak tank','Both slices lie below the dry Orlop store. No second deck is shown inside the tank. The inspection cover remains unlocated.')
+assert len(checks)==23
 
 data = []
 for key in original:

@@ -1,5 +1,5 @@
 file,original_br,encoded_br,saved_br,local_matches,local_trial_saved,combined_matches,combined_trial_saved,dependencies
-stern-deck-main,1588306,813752,774554,10,-211,19,-178,stern-deck-cabins stern-deck-hold
+stern-deck-main,1588306,813752,774554,10,-211,19,-136,stern-deck-cabins stern-deck-hold
 stern-deck-cabins,759056,222822,536234,1,86,1,86,
 stern-deck-lower,514727,132524,382203,2,-1,4,41,stern-deck-cabins
-stern-deck-hold,284439,135823,148616,2,-52,2,-52,
+stern-deck-hold,284450,136340,148110,1,-22,1,-22,

@@ -1,5 +1,7 @@
 # Study 552 · The shaft escape beside the lavatory and cabin
 
+**Update from [study 557](sprint557.md).** The F and G floors and overheads now span the gap described below. Each level has a closed 700 mm square casing. The thirtieth rung of the test ladder intersects the new F floor. The old trial shows why a clear approach at either end cannot establish a working escape. Both new floors, the tunnel roof and the insulated hold cover remain intact.
+
 [Walk aft through the port tunnel](https://rmstitanic.app/explore/?start=SHAFT122), then [stand in the E passage facing O](https://rmstitanic.app/explore/?start=EO551). Two approaches lead to the same narrow strip of the ship. There is still no continuous climb between them.
 
 ![Plan readings on F and G, trial shaft, ladder and sealed boundaries in section](plan-552.svg)

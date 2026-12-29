@@ -17,16 +17,16 @@ assert(atlas.links[124].spaces.includes('E074')&&!atlas.links[124].spaces.includ
 assert.deepEqual(atlas.links[866].points,[['E',181.42,2.90]])
 assert(!clear(6.85,-N,'E'))
 let beds=0,stands=0
-for(let id=160;id<=165;id++){
+for(const [,id] of nav.bays558){
  const [k,a,b,l,r,label]=nav.lowerRooms[id-1]
  assert.equal(label,'E Deck · After starboard cabin bay')
- assert.equal(l,4.41)
+ assert(l>=4.41)
  const inside=([K,x,t])=>k===K&&x>l&&x<r&&t>a&&t<b
  beds+=nav.thirdBerths59.filter(inside).length
  stands+=nav.thirdWash59.filter(inside).length
  assert(b<=175.90||a>=177.8812)
 }
-assert.deepEqual([beds,stands],[12,6])
+assert.deepEqual([beds,stands],[18,6])
 const sys=doorSystem(nav.leaves,nav.accommodation,nav.obstacles)
 let count=0
 function walkPath(path,gate){
@@ -75,12 +75,12 @@ try{
  assert(second)
  walkPath([[3.74,181.42,'E'],[1.30,181.42,'k']],second)
  for(const path of nav.lowerPaths.filter(p=>p[0][0]===3.74&&p[0][1]===181.42&&p[0][2]==='E')){
-  const d=sys.leaves.find(o=>o.level==='E'&&Math.abs(o.x-4.41)<.001&&Math.abs(o.s-path.at(-1)[1])<.001)
+  const d=sys.leaves.find(o=>o.level==='E'&&o.bay558&&path.some(([x,s],i)=>i>0&&(o.us?Math.abs(o.s-s)<.001&&(o.x-path[i-1][0])*(o.x-x)<0:Math.abs(o.x-x)<.001&&(o.s-path[i-1][1])*(o.s-s)<0)))
   assert(d&&sys.set(d,true));sys.advance(1)
   walkPath(path)
   sys.set(d,false);sys.advance(1)
  }
- assert.equal(count,54)
+ assert.equal(count,84)
  console.log(count,'starboard trips')
 }finally{useDoorCollision(null)}
 

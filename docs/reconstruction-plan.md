@@ -390,3 +390,7 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Starboard approach to N](sprint550.md) restores the transverse connection. The [second N door](sprint553.md) now operates. Reconcile the individual cabin partitions and berth counts.
 * [Dining saloons](sprint555.md) repeat fittings locally. [Combining three table families](sprint560.md) saves more within a region than between regions. Keep the measurement offline.
 * [Moving door trials](sprint547.md) check whether small repeated parts save bytes when each opening still needs its own working leaf. Continue pricing fittings within the complete files as delivered.
+* [F and G around No. 5](sprint557.md) now meet a closed casing on the port side. Check the marks against a shaft-section drawing before opening an escape through either floor.
+* [Eleven E Deck rooms](sprint558.md) replace six provisional bays on the starboard side. Verify the 36 places against a cabin list before assigning passenger class or numbering.
+* [No. 6 hatch](sprint559.md) has a raised cover on G. Find the cargo access ladder independently of the route to the steering gear.
+* The [afterpeak](sprint561.md) and [forepeak](sprint562.md) each occupy two survey heights. The four survey marks remain available for review. Look for inspection fittings at the tank tops. Do not count a route through the tanks.

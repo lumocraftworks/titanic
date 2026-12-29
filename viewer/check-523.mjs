@@ -24,7 +24,7 @@ for(const id of ['Lower001','Hold001']){
 }
 assert.match(space('Orlop001').name,/chain locker/)
 assert.equal(link(210).kind,'ladder')
-for(const id of [211,212])assert.equal(link(id).kind,'proposed')
+for(const id of [211,212])assert.equal(link(id).kind,'review')
 for(const k of ['f','g']){
  assert(nav.areas.some(([l,a,b])=>l===k&&a===-28.22&&b===wall))
  assert(!clear(-1.22,24.42,k))

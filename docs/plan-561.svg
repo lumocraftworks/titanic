@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="655" viewBox="0 0 1140 655" role="img" aria-labelledby="title desc">
+<title id="title">Where the tunnel flat ends and the after peak begins</title>
+<desc id="desc">A schematic section shows the after peak under G beyond P. Two inventory records refer to separate heights in the same tank. The review points on the centreline have no opening.</desc>
+<rect width="1140" height="655" fill="#fffdf6"/>
+<g font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#183848">
+<text x="42" y="52" font-size="32">The after peak   /   One trimming tank below G</text>
+<text x="42" y="92">Longitudinal section   ·   Aft to right   ·   Schematic</text>
+<path d="M438 237L1057 220Q912 278 786 379L691 548H438Z" fill="#d6eae6"/>
+<path d="M65 378H438V548H65" fill="#edeae0"/>
+<path d="M65 236H438" stroke="#9aaab0" stroke-width="2"/>
+<path d="M65 378H349M438 378V548H65" fill="none" stroke="#183848" stroke-width="6"/>
+<path d="M349 378H438" stroke="#183848" stroke-width="6" stroke-dasharray="8 5"/>
+<path d="M349 236V378" stroke="#183848" stroke-width="4"/>
+<path d="M438 236V378 M438 236L1057 220" stroke="#12736f" stroke-width="7"/>
+<path d="M1057 220Q912 278 786 379L691 548H438" stroke="#183848" stroke-width="4" fill="none"/>
+<path d="M462 235L620 231" stroke="#183848" stroke-width="10"/>
+<path d="M438 125V232" stroke="#9aaab0" stroke-width="3" stroke-dasharray="6 6"/>
+<text x="424" y="144" text-anchor="end" font-size="21">Bulkhead P</text>
+<text x="424" y="169" text-anchor="end">211.46 m</text>
+<text x="68" y="219">G</text>
+<text x="68" y="363">Orlop</text>
+<text x="206" y="306" font-size="23" text-anchor="middle">No. 6 cargo</text>
+<text x="237" y="435" font-size="23" text-anchor="middle">Shaft tunnel</text>
+<path d="M66 482H725" stroke="#846c52" stroke-width="15"/>
+<text x="68" y="516">Centre shaft and stern tube</text>
+<text x="538" y="152" text-anchor="middle">Existing G landing</text>
+<path d="M538 161V225" stroke="#183848" stroke-width="2"/>
+<text x="848" y="152" fill="#12736f" font-size="22" text-anchor="middle">Watertight G flat</text>
+<path d="M848 162V221" stroke="#12736f" stroke-width="2"/>
+<text x="657" y="303" text-anchor="middle" font-size="22">Orlop027</text>
+<text x="625" y="367" fill="#12736f" text-anchor="middle">Continuous volume</text>
+<text x="627" y="430" text-anchor="middle" font-size="22">Hold022</text>
+<path d="M540 257V452" stroke="#a74e24" stroke-width="3" stroke-dasharray="5 6"/>
+<path d="M529 247l22 22m-22 0l22-22" stroke="#a74e24" stroke-width="4"/>
+<path d="M528 451L472 570H248" stroke="#a74e24" stroke-width="2" fill="none"/>
+<text x="56" y="601" fill="#a74e24">X289 and X288 at 213 m   ·   Review points only</text>
+<text x="913" y="424" fill="#12736f">New surfaces in teal</text>
+<text x="913" y="450">G and upper P</text>
+<text x="615" y="601">No dry floor between the two recorded levels</text>
+</g></svg>

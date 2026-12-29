@@ -48,6 +48,8 @@ assert 'G004' in component('G078') and links['X286']['kind']=='review'
 unlinked.extend({key} for key in 'D059 E062'.split())
 # 508. Both galley side doors lead to the service passage behind J.
 unlinked.append({'F051','F052'})
+# X211 and X212 are survey marks in one tank. Neither connects a dry room.
+unlinked.extend([{'Hold001'},{'Lower001'},{'Hold022'},{'Orlop027'}])
 for group in unlinked:
     assert component(min(group))==group,(group,component(min(group))-group)
 outside=occupied-component('C017')

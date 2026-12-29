@@ -558,7 +558,7 @@ for(const [id,name,x,s,yaw,pitch,k] of [
  ['LOCKER506','Boat Deck · Chart locker',-2.42,28.85,Math.PI-.30,-.44,'T'],
  ['NPORT500','F Deck · Bulkhead N door',-3.7338,176.61,Math.PI,-.15,'l'],
  ['NBACK500','F Deck · Return through bulkhead N',-3.7338,178.63,0,-.15,'l'],
- ['EPORT501','E Deck · Starboard cabin light',7.84,171.55,1.570796327,-.000685,'E'],
+ ['EPORT501','E Deck · Starboard cabin light',10.87,171.45,1.6086,.00730,'E'],
  ['GRILLE502','C Deck · C-80 entrance',-7.83,107.40,-Math.PI/2,-.45,'C'],
  ['FD496','F Deck · Port forward compartment',-5.65,22.6336,-Math.PI/2,-.2,'f'],
  ['FNECK496','F Deck · Forward cross passage',7.12,23.548,0,-.2,'f'],
@@ -2011,3 +2011,7 @@ views.push(['E Deck · Port sliding door at bulkhead O',-3.429,-192.35,Math.PI,-
 shortcuts.push('EO551')
 views.push(['E Deck · Starboard approach to bulkhead N',3.74,-175.89,Math.PI,-.12,'E'])
 shortcuts.push('ENS550')
+views.push(['G Deck · No. 6 hatch cover from port',-3.08,-197.436,Math.PI/2,-.41,'i'])
+shortcuts.push('HATCH559')
+views.push(['G Deck · Landing above the afterpeak',-.51,-212.22,2.56,-.97,'i'])
+shortcuts.push('PEAK561')

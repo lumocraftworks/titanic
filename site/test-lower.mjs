@@ -12,9 +12,14 @@ try{
   await page.goto(process.argv[2]||pathToFileURL('dist/pages/research/lower.html').href)
   assert.deepEqual(errors,[])
   assert.equal(await page.locator('li').count(),34)
-  assert.equal(await page.locator('li a[href*="start="]').count(),rows.filter(r=>r.visit).length+5)
+  assert.equal(await page.locator('li a[href*="start="]').count(),rows.filter(r=>r.visit).length+6)
   assert.equal(await page.locator('li').filter({hasText:'Hold003'}).locator('a[href="../explore/?start=GRATE546"]').count(),1)
+  for(const [study,start,n] of [[559,'HATCH559',1],[561,'PEAK561',2],[562,'FOREPEAKORLOP',2]]){
+    const group=page.locator('li').filter({has:page.locator('a[href="./?s='+study+'"]')})
+    assert.equal(await group.locator('a[href="../explore/?start='+start+'"]').count(),n)
+  }
   const shaft=page.locator('li').filter({hasText:'Hold020'})
+  assert.equal(await shaft.locator('a[href="./?s=557"]').count(),1)
   assert.equal(await shaft.locator('a[href="./?s=552"]').count(),1)
   for(const visit of ['SHAFT122','EN544','EO551','BRINE165']){
     assert.equal(await shaft.locator('a[href="../explore/?start='+visit+'"]').count(),1)
@@ -23,7 +28,8 @@ try{
     assert.equal(await page.locator('li').filter({hasText:'Orlop020'}).locator('a[href="../explore/?start='+visit+'"]').count(),1)
   }
   for(const [code,text] of [['FOREPEAKORLOP','Descend to the tank top'],['BAG529','Take the baggage stair'],['PARCEL530','Open the mail room door']]){
-    assert.equal(await page.locator('li a[href="../explore/?start='+code+'"]').textContent(),text)
+    assert.deepEqual(await page.locator('li a[href="../explore/?start='+code+'"]').allTextContents(),
+      Array(code==='FOREPEAKORLOP'?3:1).fill(text))
   }
   for(const row of rows)assert.equal(await page.locator('a[href="../explore/?review='+row.id+'"]').count(),1)
   for(const [n,label] of ['All','Isolated walks','Orlop','Hold','Lower'].entries()){
@@ -36,7 +42,7 @@ try{
     assert.equal(await page.locator('li:visible').count(),rows.filter(match).length)
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   }
-  for(const [label,study,n] of [['Ladder transit',531,6],['Coal storage',535,6],['Engine spaces',532,2],['Shaft escape',540,1],['Cargo access',541,2],['Specie room',556,1]]){
+  for(const [label,study,n] of [['Ladder transit',531,6],['Coal storage',535,6],['Engine spaces',532,2],['Shaft escape',540,1],['Cargo access',541,2],['Specie room',556,1],['Aft cargo',559,1],['Afterpeak tank',561,2],['Forepeak tank',562,2]]){
     await page.getByRole('button',{name:new RegExp('^'+label)}).click()
     assert.equal(await page.locator('li:visible').count(),n)
     assert.equal(await page.locator('li:visible a[href="./?s='+study+'"]').count(),n)

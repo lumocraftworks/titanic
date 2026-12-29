@@ -118,10 +118,10 @@ X205,1,F,216.5,0,proposed,Steering access,F074 G068,inferred,,Confirm opening on
 X205,2,G,216.5,0,proposed,Steering access,F074 G068,inferred,,Confirm opening on plan
 X208,2,F,-27,0,review,Forepeak access · see X1536,E001 F001,superseded centreline proposal · use fitted ladder,,Superseded forepeak approach · use X1536
 X209,1,F,-27,0,review,Forepeak access · see X1537,F001 G001,superseded centreline proposal · use fitted ladder,,Superseded forepeak approach · use X1537
-X211,1,Orlop,-27,0,proposed,Forepeak access,Orlop001 Lower001,inferred,,Confirm opening on plan
-X211,2,Lower,-27,0,proposed,Forepeak access,Orlop001 Lower001,inferred,,Confirm opening on plan
-X212,1,Lower,-27,0,proposed,Forepeak access,Lower001 Hold001,inferred,,Confirm opening on plan
-X212,2,Hold,-27,0,proposed,Forepeak access,Lower001 Hold001,inferred,,Confirm opening on plan
+X211,1,Orlop,-27,0,review,Forepeak tank · inspection cover unlocated,Orlop001 Lower001,Wilding Q19984 and Q20032 · old reference only · no through route,,Confirm opening on plan
+X211,2,Lower,-27,0,review,Forepeak tank · inspection cover unlocated,Orlop001 Lower001,Wilding Q19984 and Q20032 · old reference only · no through route,,Confirm opening on plan
+X212,1,Lower,-27,0,review,Forepeak tank · same volume at both elevations,Lower001 Hold001,Wilding Q19984 and Q20032 · old reference only · no through route,,Confirm opening on plan
+X212,2,Hold,-27,0,review,Forepeak tank · same volume at both elevations,Lower001 Hold001,Wilding Q19984 and Q20032 · old reference only · no through route,,Confirm opening on plan
 X213,1,E,27.1764,-4,proposed,Stokehold access D,E053 F011,Inferred · F marker moved to alley · flight unlocated,,Confirm opening on plan
 X214,2,G,27.1764,-4,proposed,Stokehold access D,F011 G017,Inferred · F marker moved to alley · flight unlocated,,Confirm opening on plan
 X215,1,G,27.1764,-4,proposed,Stokehold access D,G017 Orlop009,inferred,,Confirm opening on plan
@@ -201,10 +201,10 @@ X281,2,Orlop,110.4444,7,proposed,Wing bunker chute J,G037 Orlop018,inferred,,Con
 X284,2,Orlop,149,11.09,proposed,Stores,G045 Orlop021,inferred,,Confirm opening on plan
 X287,1,Orlop,164,0,proposed,Generator room,Orlop023 Hold019,inferred,,Confirm opening on plan
 X287,2,Hold,164,0,proposed,Generator room,Orlop023 Hold019,inferred,,Confirm opening on plan
-X288,1,Orlop,213,0,proposed,Tank inspection,Orlop027 Hold022,inferred,,Confirm opening on plan
-X288,2,Hold,213,0,proposed,Tank inspection,Orlop027 Hold022,inferred,,Confirm opening on plan
-X289,1,G,213,0,proposed,Afterpeak inspection,G068 Orlop027,inferred,,Confirm opening on plan
-X289,2,Orlop,213,0,proposed,Afterpeak inspection,G068 Orlop027,inferred,,Confirm opening on plan
+X288,1,Orlop,213,0,review,Afterpeak tank · same volume at both elevations,Orlop027 Hold022,Inquiry structure and Wilding Q20614 · old reference only · no through route,,Confirm opening on plan
+X288,2,Hold,213,0,review,Afterpeak tank · same volume at both elevations,Orlop027 Hold022,Inquiry structure and Wilding Q20614 · old reference only · no through route,,Confirm opening on plan
+X289,1,G,213,0,review,Afterpeak tank · inspection cover unlocated,G068 Orlop027,Inquiry structure and Wilding Q20614 · old reference only · no through route,,Confirm opening on plan
+X289,2,Orlop,213,0,review,Afterpeak tank · inspection cover unlocated,G068 Orlop027,Inquiry structure and Wilding Q20614 · old reference only · no through route,,Confirm opening on plan
 X290,1,E,30,4.3,proposed,Forward accommodation stair,E053 F012,Inferred · F marker moved to alley · flight unlocated,,Confirm opening on plan
 X291,1,C,-27,0,proposed,Forepeak stores hatch,C001 B001,inferred,,Confirm opening on plan
 X291,2,B,-27,0,proposed,Forepeak stores hatch,C001 B001,inferred,,Confirm opening on plan

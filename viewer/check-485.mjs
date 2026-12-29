@@ -4,6 +4,7 @@ import {Vector3} from 'three'
 import {meshes,name} from './sightlines457.mjs'
 import {nav,views,shortcuts,p as eye,clear,walk,travelSpeed,floor,useDoorCollision} from './walk.js'
 import {doorSystem} from './doors.js'
+import {visit558} from './branches558.mjs'
 import {marks485} from './marks485.mjs'
 
 const csv=file=>readFileSync('docs/spaces/'+file+'.csv','utf8').trim().split('\n').slice(1).map(r=>r.split(','))
@@ -29,15 +30,17 @@ const cast=await meshes(['well','fine-well','amidships','fine-amidships','after'
   }
 })
 // The earlier 246 cut now ends in the same panel as 142.
+const before558=new Map([[1740,160],[1755,161],[1764,161],[1776,162],[1796,163],[1828,164],[1839,165]])
 const retained=[131,1,-4.75,230,7.073,'G100',355,0,[6.825,-4.71,0,0],null]
 useDoorCollision(doors.blocks)
 try {
 for(const [id,k,s,D,face,atlas,n,offset,high,low] of [retained,...marks485]){
  const [deck,side,S,X,Z,,,d,mesh]=panes[id-1],x=k*X,r=.383*d
- const row=ports.find(a=>+a[0]===id),before=old.find(a=>+a[0]===id),room=roomId(n)
+ const row=ports.find(a=>+a[0]===id),before=old.find(a=>+a[0]===id),room=n===null?'':roomId(n)
  assert.deepEqual([deck,side,+S,+d,mesh,row[5],row[9]],[atlas[0],k<0?'port':'starboard',s,D/1000,'shell.Lights.glass',atlas,id===131?'Lining opened':'Recessed through port'],id)
  if(id===131)assert(!before)
  else if(deck==='G')assert.deepEqual([before[6],before[11]],['7.040',''])
+ else if(before558.has(id))assert.deepEqual([before[6],before[11]],[id>=1828?'11.437':'12.217',roomId(before558.get(id))])
  else if(before)assert.deepEqual([before[6],before[11]],[(k*(face+.074)).toFixed(3),room])
  else if(s>0)assert(x-face-.074>2.25,id)
  const point=(a,q=0,v=0)=>new Vector3(k*a,+Z+v,s+q)
@@ -93,14 +96,20 @@ assert.deepEqual([probes,rims],[1702,828])
 const stop=cast(new Vector3(8.6,-12.098,-2.25),new Vector3(6.9,-12.098,-2.25))
 assert.deepEqual(stop.filter(h=>name(h)==='shell.chalk').map(h=>h.point.x.toFixed(3)),['7.527','7.453'])
 for(const [id,k,station,D,face,,n,offset,high,low] of marks485.filter(row=>row[5][0]==='E')){
+ if(before558.has(id)){
+   // Check 501 identifies the new shoulder or passage for every light.
+   for(const mode of [high,low].filter(Boolean))for(const speed of [1,3,6])for(const hz of [20,30,60]){
+     const trial=visit558(doors,id,mode,mode===high?eye.standing:eye.seated,speed,hz)
+     returns++
+     targets+=trial.targets
+     sweep+=trial.sweep
+   }
+   continue
+ }
  const row=rooms.find(a=>a[0]==='R36-'+n)
  const flange=.383*D/1000*1.14,centre=station+offset
  assert(Math.abs(face-k*row[k>0?7:6]+.037)<.001,id)
  assert(Math.min(centre-row[4],row[5]-centre)>.037+flange,id)
- if([1740,1755,1764,1776,1828].includes(id)){
-   const stand=nav.transverse501.find(([,x,t])=>t>+row[4]&&t<+row[5])
-   assert(stand&&stand[1]+.327<face-.04&&offset===0,id)
- }
  if([1838,1853,1868,1899].includes(id))assert(Math.min(centre-row[4],row[5]-centre)>.037+flange+.027,id)
  const door=doors.leaves.find(d=>d.level==='E'&&Math.abs(d.x-row[9])<.001&&Math.abs(d.s-row[8])<.001)
  const {x,s,level}=door,hand=Math.sign(x),lane=hand<0?5.78:n>=160&&n<=165?3.74:6.85
@@ -141,11 +150,11 @@ for(const [id,k,station,D,face,,n,offset,high,low] of marks485.filter(row=>row[5
   }
  }
 }
-assert.deepEqual([returns,targets,sweep],[270,1080,43200])
+assert.deepEqual([returns,targets,sweep],[270,1008,40320])
 const file='docs/spaces/sightlines485.csv',result=data.join('\n')+'\n'
 if(process.argv.includes('--write485'))writeFileSync(file,result)
 assert.equal(readFileSync(file,'utf8'),result)
-console.log('20 E cabin lights, 3 inspection-only G lights including 131, 1702 rays, 828 rim checks, 270 round trips and 1080 door targets.')
+console.log('19 E cabin lights and one passage light, 3 inspection-only G lights including 131, 1702 rays, 828 rim checks, 270 round trips and 1008 door targets.')
 } finally {
  useDoorCollision(null)
 }

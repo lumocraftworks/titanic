@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1190 972" role="img" aria-labelledby="title desc">
+<title id="title">F and G returns behind No. 5 hatch</title>
+<desc id="desc">The port square between No. 5 and bulkhead O remains closed. A transverse reference taken proportionally from two G drawings leaves a wider potential passage. Both floor returns and the refrigerated hold roof are solid.</desc>
+<defs><pattern id="solid" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M1 0V9" stroke="#96642d" stroke-width="3"/></pattern></defs>
+<rect width="1190" height="972" fill="#faf8ef"/>
+<g font-family="system-ui,sans-serif" font-size="17" fill="#193845">
+ <text x="45" y="48" font-size="28" font-weight="700">557   /   Closed decks between No. 5 and O</text>
+ <text x="45" y="79">Two local anchors keep the hatch, the passage and the aft boundary in the same order.</text>
+ <path d="M45 100H1145M607 126V894" stroke="#809995"/>
+ <text x="45" y="143" font-size="21" font-weight="700">G Deck   /   proposed partition line</text>
+ <text x="45" y="175">Forward left   ·   Port above   ·   100 px/m</text>
+ <rect x="185" y="240" width="313.6" height="580" fill="#d0e7df" stroke="#365c68" stroke-width="2"/>
+ <path d="M185 207V843M498.6 207V843" stroke="#193845" stroke-width="3"/>
+ <path d="M188 240V820M496.7 240V820" stroke="#365c68" stroke-width="4"/>
+ <text x="132" y="219">190.9476</text><text x="433" y="219">O   194.0836</text>
+ <path d="M45 256H185V804H45" fill="#e7e5da" stroke="#55737a" stroke-width="2"/>
+ <text x="58" y="482">No. 5 hatch</text><text x="58" y="508">projection</text>
+ <path d="M44 530H560" stroke="#55737a" stroke-dasharray="8 5 2 5" stroke-width="1.7"/>
+ <text x="300" y="555">Centreline</text>
+ <path d="M229 240V820" stroke="#a34425" stroke-dasharray="3 4" stroke-width="2.5"/>
+ <path d="M268.4 240V820" stroke="#00766d" stroke-width="3" stroke-dasharray="7 5"/>
+ <path d="M267.4 248H269.5M267.4 812H269.5" stroke="#193845" stroke-width="5"/>
+ <rect x="417.2" y="272" width="70" height="70" fill="#f0d9b8" stroke="#96642d" stroke-width="2"/>
+ <rect x="417.2" y="272" width="70" height="70" fill="url(#solid)"/>
+ <text x="282" y="296">Port mark</text><text x="282" y="321">700 mm trial</text>
+ <text x="287" y="421" font-size="20" font-weight="700">Solid floor</text>
+ <text x="287" y="449">5.800 × 3.136 m</text>
+ <text x="298" y="624" fill="#00766d">191.782   ·   local fit</text>
+ <path d="M269 619H294" stroke="#00766d"/>
+ <text x="298" y="703" fill="#a34425">191.388   ·   Plate V</text>
+ <path d="M229 697H294" stroke="#a34425"/>
+ <path d="M191 759V775M191 767H264.7M264.7 759V775" stroke="#193845" stroke-width="1.5"/>
+ <text x="282" y="775">737 mm trial clear</text>
+ <path d="M45 854H145" stroke="#193845" stroke-width="5"/><text x="45" y="883">1 metre</text>
+ <text x="190" y="883">No partition or cabin door fitted</text>
+
+ <text x="646" y="143" font-size="21" font-weight="700">Port section   /   looking forward</text>
+ <text x="646" y="175">Vertical scale 65 px/m   ·   Width schematic</text>
+ <g stroke="#55737a" stroke-width="3" fill="none">
+  <path d="M646 214H790V190M646 380H740V266M646 539H740V428"/>
+ </g>
+ <g stroke="#00766d" stroke-width="5">
+  <path d="M740 380H1134M740 229H1134M740 539H1134M740 395H1134"/>
+ </g>
+ <g fill="url(#solid)" stroke="#96642d" stroke-width="2">
+  <rect x="790" y="232" width="69" height="145"/>
+  <rect x="790" y="398" width="69" height="138"/>
+ </g>
+ <text x="647" y="249">E passage</text>
+ <text x="648" y="367">F</text><text x="648" y="525">G</text>
+ <text x="893" y="284">F overhead</text><text x="893" y="310">near E floor</text>
+ <text x="893" y="364" fill="#00766d">New F floor</text>
+ <text x="893" y="459">Closed sides</text><text x="893" y="522" fill="#00766d">New G floor</text>
+ <path d="M646 607H1134M646 778H1134M646 789H1134" stroke="#a34425" stroke-width="5"/>
+ <path d="M646 624H1134" stroke="#809995" stroke-width="9"/>
+ <text x="646" y="594">Refrigerated hold overhead</text>
+ <text x="646" y="665">Insulation</text>
+ <text x="646" y="753">Hold floor</text>
+ <text x="646" y="820" fill="#a34425">Watertight roof intact</text>
+ <text x="646" y="883">Port shaft tunnel   ·   separate walk</text>
+ <path d="M45 906H1145" stroke="#809995"/>
+ <text x="45" y="942">Station readings in metres   ·   1911 Plate V and comparative G plan   ·   The square’s function remains uncertain</text>
+</g></svg>

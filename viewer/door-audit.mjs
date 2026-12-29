@@ -22,6 +22,8 @@ sys.advance(1)
 // Append the casing doors after the older families to preserve published numbers.
 const casingDoors=new Set(nav.casing50.map(([name])=>'E Deck · '+name))
 function edition({d,gate}){
+ // Retain the six earlier assembly IDs and append only the new partitions.
+ if(['A2','A3','B1','B3','C2'].includes(d.bay558))return 558
  if(d.gate530)return 530
  if(d.gate521)return 521
  if(d.gate520)return 520

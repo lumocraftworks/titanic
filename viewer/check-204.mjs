@@ -71,7 +71,10 @@ for(const [no,k,a,b,inner,H,u,v,offset,r,lane] of q.cargo37){
        minimum=Math.min(minimum,limit-x)
      }
      eq(ray(deck,h*lane,s,z+.115,0,0,-1),.115,[no,s,'floor'])
-     eq(ray(shell,h*lane,s,z+H-.12,0,0,1),.12,[no,s,'roof'])
+     if(no===6&&s>u&&s<v){
+       assert.equal(ray(shell,h*lane,s,z+H-.12,0,0,1),undefined)
+       eq(ray(shell,h*(r+.05),s,z+H-.12,0,0,1),.12,[no,s,'roof beside opening'])
+     }else eq(ray(shell,h*lane,s,z+H-.12,0,0,1),.12,[no,s,'roof'])
    }
    for(const S of frames){
      const opening=u-.08<S&&S<v+.08

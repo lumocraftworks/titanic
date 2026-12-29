@@ -827,7 +827,7 @@ def representative_door(gate,room,port=False,stores=False):
     deck='G' if stores else 'E'
     assert level==('i' if stores else 'E') and entry['kind']=='door'
     assert entry['points'][0][0]==deck and entry['points'][0][2]==x
-    if stores or gate in (849,851):
+    if stores or gate in (849,851,864):
         # Studies 157 and 259. Register the actual leaf for an offset entrance.
         leaf,=[d for d in nav['leaves'] if d['family']=='LowerLeaf' and d['label']==label
                and d['level']==level and a<d['s']<b and abs(d['x']-x)<.001]
@@ -1956,8 +1956,10 @@ links[124]['spaces']=['E074' if r=='E073' else r for r in links[124]['spaces']]
 assert links[176]['id']=='X177' and links[176]['spaces']==['E073']
 links[176].update(points=[['E',LIMITS['N'],3.7338,'E']],width=.9144,
                   grade='Inquiry count · Plate IV · Payne width and offset · pocket inferred')
-links[863].update(points=[['E',174.465,4.41,'E']],name='After starboard cabin bays',grade='model · R36-163 position inferred')
-representative_door(864,163)
+# 558. The passage directly serves the forward two-place room only.
+links[863].update(points=[['E',166.54,4.41,'E']],name='After starboard cabin bays')
+representative_door(864,160)
+cabin550['grade']='Plate IV · eleven printed rooms · divisions fitted · Titanic class and occupancy unresolved'
 links[119].update(spaces=['E072','E073'])
 links[866].update(points=[['E',181.42,2.90]],spaces=['E072','E073'])
 links[1096].update(points=[['E',181.42,2.58,'k']],spaces=['E072','E077'],
@@ -1965,6 +1967,39 @@ links[1096].update(points=[['E',181.42,2.58,'k']],spaces=['E072','E077'],
 links[1186].update(kind='review',name='Former starboard approach · duplicate of X1221',
                    grade='superseded · cross passage meets starboard alley here',spaces=['E068','E073'])
 links[1220].update(points=[['E',165.1,3.74,'E']],grade='model · starboard return inferred')
+# 561. One afterpeak below G. Keep both historical survey coordinates.
+for code,title in [(288,'Afterpeak tank · same volume at both elevations'),
+                   (289,'Afterpeak tank · inspection cover unlocated')]:
+    mark=links[code-1]
+    assert mark['id']==f'X{code}' and mark['kind']=='proposed'
+    mark.update(kind='review',name=title,grade='Inquiry structure and Wilding Q20614 · old reference only · no through route')
+# 562. No dry passage continues below the watertight forepeak flat.
+# Retain X211 and X212 as review references, including the old coordinates.
+for id562,title in [(211,'Forepeak tank · inspection cover unlocated'),
+                    (212,'Forepeak tank · same volume at both elevations')]:
+    mark=links[id562-1]
+    assert mark['id']==f'X{id562}' and mark['kind']=='proposed'
+    mark.update(kind='review',name=title,grade='Wilding Q19984 and Q20032 · old reference only · no through route')
+for id562 in ('Hold001','Lower001'):
+    tank=byid[id562]
+    tank['grade']='Plate V and Wilding · trimming tank slice · no dry deck'
+    # Where 120 mm inset reaches the centreline, do not continue the
+    # generic 100 mm minimum strip beyond the bow. Keep the fitted
+    # outline inside the exported hull at these two survey heights.
+    k=tank['deck']
+    front,back=tank['box'][:2]
+    lo,hi=front,back
+    if breadth(k,front)<.17:
+        for _ in range(32):
+            mid=(lo+hi)/2
+            if breadth(k,mid)<.17:lo=mid
+            else:hi=mid
+        front=round(hi,4)
+    n=math.ceil((back-front)/.25)
+    ends=[round(front+(back-front)*i/n,4) for i in range(n+1)]
+    tank['strip']=[[s,-w,w,levels[k]] for s in ends for w in [round(boundary(k,s),4)]]
+    edge=max(row[2] for row in tank['strip'])
+    tank['box']=[front,back,-edge,edge]
 for o in spaces:o['access']=[]
 for link in links:index(link)
 for o in spaces:

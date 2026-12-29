@@ -25,7 +25,7 @@ let trials=0,blocked=0,rays=0
 const openings=readFileSync('docs/spaces/openings53.csv','utf8')
 const targets=[
   [849,137],[850,139],[851,146,99],[852,151],
-  [854,154,132.42],[855,156,143.9],[857,158],[864,163,173.89],
+  [854,154,132.42],[855,156,143.9],[857,158],[864,160,173.89],
   [1529,null,34.71,1093],[1530,null,73.875,1090],[1531,null,107.95,1111]
 ]
 try{
@@ -68,7 +68,7 @@ try{
     if(cabin){
       const [level,a,b,left]=nav.lowerRooms[cabin-1]
       // Study 259 keeps X851 at its original station as the room narrows.
-      const station=cabin===137?51.91:cabin===146?100.956:(a+b)/2
+      const station=cabin===160?166.54:cabin===137?51.91:cabin===146?100.956:(a+b)/2
       assert(level==='E'&&left===x&&Math.abs(station-s)<.0001&&a+.43<s&&s<b-.43)
     }else{
       const record=atlas.links[duplicate-1]

@@ -3,14 +3,18 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {floor,nav,views,shortcuts} from './walk.js'
 import {deckPieces,plantRegion,preloadHeight} from './sections.js'
+import {packNormals} from './pack-normals.mjs'
 import {coded418} from './codec418.mjs'
 
 const engine='after-deck-engine',hold='after-deck-hold'
 const families=new Set(['Feeder64','Protection140','Dynamo','Allen123','Field132','HallDuplex'])
 const decks=JSON.parse(readFileSync('dist/form/decks.json'))
 const required=(h,s)=>deckPieces(decks,'after',h,undefined,s)
-function meshes(name){
- const data=readFileSync('dist/form/'+name+'.glb')
+// A static build packs normals on the split files only. Derive the matching
+// reference from the unsplit export without altering either file under test.
+function meshes(name,packed=false){
+ const raw=readFileSync('dist/form/'+name+'.glb')
+ const data=packed?packNormals(raw):raw
  const end=20+data.readUInt32LE(12)
  const g=JSON.parse(data.toString('utf8',20,end)),parts=new Map()
  function read(i){
@@ -24,13 +28,17 @@ function meshes(name){
    const primitives=g.meshes[n.mesh].primitives.map(p=>{
      const a=g.accessors[p.attributes.POSITION]
      if(name===engine)assert(a.min[1]>=-30&&a.max[1]<=-15.5)
+     const normal=g.accessors[p.attributes.NORMAL]
+     if(normal.componentType===5122)assert(normal.normalized&&g.extensionsRequired.includes('KHR_mesh_quantization'))
      return [g.materials[p.material].name,read(p.indices),read(p.attributes.POSITION),read(p.attributes.NORMAL)]
    })
    parts.set(n.name,primitives)
  }
  return parts
 }
-const combined=meshes('after'),lower=meshes(hold),parts=meshes(engine)
+const lower=meshes(hold),parts=meshes(engine)
+const packed=parts.values().next().value[0][3][0]===5122
+const combined=meshes('after',packed)
 assert(coded418.has(engine)&&coded418.has(hold))
 assert.deepEqual(new Set([...parts.keys()].map(n=>n.split('.')[1])),families)
 for(const [n,p] of combined){

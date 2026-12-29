@@ -3,7 +3,7 @@ Furnace92,119344,22060,26586
 Cabin,2077072,14669,59932
 ForwardLeaf,36568,14472,14472
 Shell / Fixed,67774,14320,14320
-LowerLeaf,144107,13862,15374
+LowerLeaf,145877,13222,14635
 Fixed,48230,12983,13742
 Dresser392,129049,12955,9620
 PassengerTable,23950,12733,14027
@@ -16,7 +16,7 @@ PlantMain,50720,8526,8526
 PassageTrim,34634,7228,6268
 ShelterLights,22666,6271,7342
 Cabin26Bed,53653,5718,7329
-Port244.E,85781,5640,5918
+Port244.E,85839,5618,5896
 Feed177,25030,5557,5557
 PressLeaf,28029,5530,5058
 Grid172,25662,4990,4990
@@ -37,8 +37,8 @@ Field132,29366,3708,3708
 Salon.Column,8716,3684,3138
 SteamRange76,13004,3611,4031
 Boiler,21520,3553,3882
+FixedJamb.LowerLeaf,32841,3462,4817
 CrewLeaf,11084,3445,3445
-FixedJamb.LowerLeaf,32254,3342,4727
 Ratlines,20296,3342,3342
 SecondFit364,24461,3229,4977
 Drive84,16590,3180,3359
@@ -62,7 +62,7 @@ Exercise.Cycle,22303,2515,2515
 RestaurantSideboard,6776,2513,2513
 FixedJamb.MidLeaf,11959,2446,2880
 SaloonGuide,32921,2424,4008
-Shell / LowerLeaf,9279,2370,2370
+Shell / LowerLeaf,9492,2411,2411
 Shell / Aerial,21237,2360,2360
 Detail.WinchBearings,6033,2355,2355
 CableEngine,23593,2317,2317
@@ -156,6 +156,7 @@ Detail.Sockets.172,1837,1125,1125
 Thrust87,3948,1101,1101
 KitchenDresser,2241,1099,1099
 Shell / SteamWinch,5018,1076,1076
+WashMount135,21498,1074,4283
 Shell / StayFeet,2842,1065,1065
 MainFeed,4052,1060,1060
 Port244.G,43744,1060,1122
@@ -279,7 +280,6 @@ Entrance.C,3009,577,577
 BerthEdge139,14449,574,911
 FixedJamb.WatchLeaf,1254,574,574
 Detail.MooringPlate,17374,572,572
-WashMount135,21702,572,4101
 D357Washstand,3504,571,571
 Detail.Fire236,12099,570,570
 Detail.Lift.B,52160,568,568
@@ -586,6 +586,7 @@ Detail.Craft.Detail.Stair.55,11588,213,213
 FixedJamb.ThirdFront,1098,213,213
 CafeReveal,757,209,209
 Detail.Stair.41,6952,208,208
+BerthEdge135,26850,207,1966
 Detail.PipeClip.10,2536,206,206
 Shell / MailReturn530,1822,205,205
 FanExhaust,6912,204,204
@@ -679,7 +680,6 @@ Detail.Sockets.-10,1072,145,145
 MessBench147,3099,145,145
 Shell / TankIntake,447,145,145
 Boat.D,6817,143,143
-Shell / iron,244095,143,143
 Shell / Saloon,749,143,143
 Third.Bar,3864,143,143
 Detail.Sockets.10,1070,142,142
@@ -921,7 +921,6 @@ Salon.Arch,12537,11,11
 Shell / Boat.05,7852,11,11
 Shell / Boat.08,7857,11,11
 Detail.DoorTrim.AfterAccess,2936,10,10
-Hold6,3535,10,10
 Shell / Boat.06,7855,10,10
 Shell / Stewards.Cover,2780,9,9
 Detail.DrainFrame,28708,7,44
@@ -1178,7 +1177,7 @@ Shell / Canvas.Boat.16,5196,0,0
 Shell / Capstan,7041,0,0
 Shell / Cargo,289,0,0
 Shell / CentreAnchor,3474,0,0
-Shell / chalk,1262268,0,0
+Shell / chalk,1266129,0,0
 Shell / ChartLocker,223,0,0
 Shell / Coal,1939,0,0
 Shell / CounterLight,2185,0,0
@@ -1217,7 +1216,7 @@ Shell / Davit.11.1,2176,0,0
 Shell / Davit.12.-1,2177,0,0
 Shell / Davit.12.1,2188,0,0
 Shell / Davit.15.-1,2185,0,0
-Shell / deck,768423,0,0
+Shell / deck,768078,0,0
 Shell / DockLead75,556,0,0
 Shell / DoorLights,276,0,0
 Shell / EngineEnds,132,0,0
@@ -1246,7 +1245,7 @@ Shell / Hold2,4674,0,0
 Shell / Hold3,4700,0,0
 Shell / Hold4,6246,0,0
 Shell / Hold5,5226,0,0
-Shell / Hold6,6217,0,0
+Shell / Hold6,6648,0,0
 Shell / hull,19375,0,0
 Shell / Hull stations,364679,0,0
 Shell / LampRoom,143,0,0
@@ -1265,8 +1264,9 @@ Shell / Officers.pane,491,0,0
 Shell / pane,298,0,0
 Shell / ParkDoor,150,0,0
 Shell / ParkVent,86,0,0
-Shell / Peak340,2400,0,0
+Shell / Peak340,5199,0,0
 Shell / PeakCover,149,0,0
+Shell / PeakRoof562,7548,0,0
 Shell / PoolFlat,964,0,0
 Shell / port,321,0,0
 Shell / Port.Sirocco,3216,0,0
@@ -1274,12 +1274,14 @@ Shell / Reading,107,0,0
 Shell / Reading.Sirocco,3279,0,0
 Shell / Registry,3563,0,0
 Shell / RestaurantWindow,554,0,0
+Shell / Returns557,3234,0,0
 Shell / Rudder,3302,0,0
 Shell / SaloonLights,1078,0,0
 Shell / Sash.pane,1324,0,0
 Shell / Screw.C,15370,0,0
 Shell / Screw.P,14836,0,0
 Shell / Screw.S,14875,0,0
+Shell / Seal562,5368,0,0
 Shell / Second.DiningLight,569,0,0
 Shell / Sheer,12711,0,0
 Shell / SideMark,312,0,0
@@ -1347,6 +1349,7 @@ Detail.Quadrant.Davit.16.-1,3178,-22,-22
 Hatch6,1365,-22,-22
 Shell / Cargo.4.S,10116,-22,-22
 Detail.Stair.22,6150,-23,-23
+Hold6,3834,-24,-24
 Shell / A.Door,8485,-24,-24
 Shell / red,8750,-25,-25
 AfterAccess,2629,-27,-27
@@ -1392,6 +1395,7 @@ Detail.Stair.106,5484,-63,-63
 Sorting162,2197,-67,-67
 ShelterBitts91,24196,-70,-70
 Detail.Stair.108,5781,-72,-72
+ThirdWash59,52107,-72,6515
 Detail.DoorTrim.PantryLeaf,4262,-74,-74
 Cable,1392,-75,-75
 LandingField242,1074,-76,-76
@@ -1481,13 +1485,13 @@ Detail.Stair.86,5783,-253,-253
 D332Washstand,16656,-254,-254
 Detail.Stair.115,4997,-256,-256
 D326Dressingtable,2388,-259,-259
+Shell / iron,244882,-262,-262
 Landing180,1420,-265,-265
 Baths.Backrest,4346,-266,-266
 Detail.Stair.113,5149,-266,-266
 Detail.Stair.112,5095,-268,-268
 FoldedLeaf,2912,-269,-269
 OfficersFit.Heater,2654,-269,-269
-BerthEdge135,18972,-275,497
 HawserReel,28523,-282,-282
 Trunks369,815,-284,-284
 Telemotor79,12496,-285,-285
@@ -1655,7 +1659,6 @@ WatchBerth179,120323,-814,-814
 Detail.Stair.23,5196,-818,-818
 Sash,5855,-818,-372
 D361Drawers,1726,-820,-820
-ThirdWash59,50853,-832,5665
 Detail.Oars.Boat.05,7222,-838,-838
 Detail.Oars.Boat.06,7313,-838,-838
 FixedJamb.QuarterLeaf,2696,-844,-844
@@ -1717,11 +1720,11 @@ Detail.Oars.Boat.13,7722,-1415,-1415
 Detail.Oars.Boat.10,8279,-1440,-1440
 Detail.Oars.Boat.16,7838,-1447,-1447
 Detail.Stair.02,4081,-1452,-1452
-Detail.Port244.E,55399,-1486,-1002
 Regulator156,17381,-1498,-1498
 Detail.Oars.Boat.15,7861,-1546,-1546
 Detail.WelinBed,12958,-1566,-1350
 Detail.Stair.64,24745,-1578,-1578
+Detail.Port244.E,55310,-1612,-1128
 InnerLight,7451,-1624,-268
 HatchBerth482,33926,-1638,-1638
 Detail.Oars.Boat.03,7289,-1640,-1640
@@ -1789,9 +1792,9 @@ BasinMirrorWash63,146894,-7732,18983
 A.Wire.Upper,67958,-7849,-7849
 Spandrel,78423,-8197,-7858
 Basin248,30676,-8734,-8652
-ThirdBerth59,145607,-10337,-779
+ThirdBerth59,170774,-9446,3363
 PermanentBerth496,49790,-10538,-9690
 A.Wire.Lower,67827,-11998,-11998
 RoomLeaf,155187,-13289,-18096
-Detail.DoorTrim.LowerLeaf,174380,-27780,-25894
+Detail.DoorTrim.LowerLeaf,178312,-27594,-25779
 CabinBunk63,275326,-52297,-43670

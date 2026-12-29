@@ -71,6 +71,7 @@ for(const id of [8,50,127]){
 // Check the physical passage at shoe height, between the hatch skirt and cabin lining,
 // and test the original inspection line with all the doors shut.
 const alley=lining.filter(o=>['shell.iron','shell.chalk'].includes(o.userData.name))
+scene.traverse(o=>{if(o.isMesh&&o.userData.name==='shell.Hold6.iron')alley.push(o)})
 for(const o of alley){
  o.material.side=DoubleSide
  o.geometry.boundsTree=new MeshBVH(o.geometry)
@@ -89,7 +90,7 @@ try{
        assert(hit,[hand,s,direction])
        return hit.distance
      })
-     assert(Math.abs(widths[0]-.229)<.001&&Math.abs(widths[1]-.383)<.001,[hand,s,widths])
+     assert(Math.abs(widths[0]-(s===198.64?.280:.229))<.001&&Math.abs(widths[1]-.383)<.001,[hand,s,widths])
    }
    for(const speed of [1,3,6]){
      const p={x:hand*3.08,y:-198.20,level:'i'}
@@ -101,4 +102,4 @@ try{
    }
  }
 }finally{useDoorCollision(null)}
-console.log('612 mm between G hatch skirt and lining at eight samples, six closed-door returns')
+console.log('663 mm at two G coaming samples, 612 mm at six lining samples, six closed-door returns')

@@ -10,7 +10,7 @@ import {doorSystem} from './doors.js'
 import {hinge,beyond,measure} from './fixture-audit.mjs'
 
 const sys=doorSystem(nav.leaves,nav.accommodation,nav.obstacles),group=new Group()
-// Retain the six provisional bays in the mechanical checks.
+// Retain the eleven starboard rooms in the mechanical checks.
 const cabin=/third-class.*(cabin|berth|room|pair)|After starboard cabin bay/i
 const census=nav.lowerRooms.flatMap(([k,,,,,label],i)=>cabin.test(label)?[i+1]:[])
 const aft=new Set([...nav.rooms370,...nav.rooms374].map(([label])=>label))
@@ -22,7 +22,7 @@ const list=doors.map(d=>{
  return {id,d,v:[]}
 })
 assert.deepEqual(new Set(list.map(t=>t.id)),new Set([...census,...aft]))
-assert.equal(list.length,138)
+assert.equal(list.length,143)
 const parts=new Map()
 const fitting=/\.(ThirdBerth59|BerthEdge\d+|ThirdWash59|WashMount\d+|CabinBunk63|CabinLocker63|BasinMirrorWash63|Edge1(24|29|31|34)|CabinEdge180|AftBerth159|AftEdge159|SternBerth181|SternEdge181|Berth37[04]|BasinMirror37[04]|Central(Berth|Edge)474|Forward(Berth|Edge)478|Hatch(Berth|Edge)482|Stair(Berth|Edge)484|Casing(Berth|Edge)492|Permanent(Berth|Edge|Wash|Mount)496)\./
 const names=new Set()

@@ -50,7 +50,7 @@ for(const [id,x,s,u,t] of [['O',-2.35,193.65,-1.4,192.9],['N',-2.55,177.17,-3.6,
  assert(clear(alley,-s,'E'))
  depth(ray(alley,s,ep(alley,s)+.2,0,0,-1,.4),'shell.deck',ep(alley,s))
  // Check the entire rise into standing space, without suppressing cold equipment.
- let base=0,near=0
+ let base=0,near=0,prior=0
  const inner=new Set(),outer=new Set()
  for(let i=-20;i<=20;i++)for(let j=-20;j<=20;j++){
    const v=x+i*.02,r=s+j*.02
@@ -58,13 +58,17 @@ for(const [id,x,s,u,t] of [['O',-2.35,193.65,-1.4,192.9],['N',-2.55,177.17,-3.6,
    assert(hits.length&&!clear(v,-r,'E'))
    if(clear(v,-r,'ER'))base++
    assert(ray(v,r,-21.2,0,0,-1,.35).length)
-   if(ray(v,r,ep(v,r)+.3,0,0,-1,.6).length)near++
+   // The 557 overhead is within 300 mm of E. Separate its
+   // footprint from the earlier E lining and floor measurements.
+   const around=ray(v,r,ep(v,r)+.3,0,0,-1,.6)
+   if(around.length)near++
+   if(around.some(o=>!nam(o).includes('.Returns557.')))prior++
    for(const h of hits){
     outer.add(nam(h))
     if(Math.abs(i)<=11&&Math.abs(j)<=11)inner.add(nam(h))
    }
  }
- assert.deepEqual([base,near],aft?[1008,587]:[1189,933])
+ assert.deepEqual([base,near,prior],aft?[1008,1681,587]:[1189,933,933])
  if(aft)assert(![...outer].some(n=>n.includes('.Brine165.')) && inner.has('stern.Cold208.chalk'))
  else{
    assert(inner.has('shell.deck')&&inner.has('shell.Cross519.chalk'))
