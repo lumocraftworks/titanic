@@ -573,7 +573,7 @@ Hold020,Hold,Shaft tunnel · port,sampled,ER,-4.5,178.3
 Hold021,Hold,Shaft tunnel · starboard,sampled,ER,2.096,177.871
 Hold022,Hold,Afterpeak trimming tank,unconfirmed,,,
 Orlop001,Orlop,Forepeak store and chain locker,sampled,Peak,-0.48,-26.85
-Orlop002,Orlop,No. 1 cargo orlop,unconfirmed,,,
+Orlop002,Orlop,No. 1 cargo orlop,sampled,Tween,0,-21.5
 Orlop003,Orlop,No. 2 cargo tween deck,sampled,Motor,0,-6.6
 Orlop004,Orlop,Baggage hold,sampled,Baggage,-4.4,9.64
 Orlop005,Orlop,Mail bags and parcels,sampled,Mail,3.848,12.64

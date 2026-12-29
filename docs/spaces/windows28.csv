@@ -2060,3 +2060,11 @@ A,port,54.570,-9.551,2.811,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A D
 A,starboard,54.570,9.551,2.811,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
 C,port,-0.838,-1.067,-1.008,0.305,0.305,,shell.Hospital616.pane,component,,sprint616,forward well · barred hospital light
 C,starboard,-0.838,1.067,-1.008,0.305,0.305,,shell.Hospital616.pane,component,,sprint616,forward well · barred hospital light
+C,port,161.320,,,0.780,0.860,,port.C.CoveredLights,open frame,,sprint623,covered promenade ahead of shell doors
+C,starboard,161.320,,,0.780,0.860,,starboard.C.CoveredLights,open frame,,sprint623,covered promenade ahead of shell doors
+C,port,162.690,,,0.780,0.860,,port.C.CoveredLights,open frame,,sprint623,covered promenade ahead of shell doors
+C,starboard,162.690,,,0.780,0.860,,starboard.C.CoveredLights,open frame,,sprint623,covered promenade ahead of shell doors
+C,port,164.060,,,0.780,0.860,,port.C.CoveredLights,open frame,,sprint623,covered promenade ahead of shell doors
+C,starboard,164.060,,,0.780,0.860,,starboard.C.CoveredLights,open frame,,sprint623,covered promenade ahead of shell doors
+C,port,165.430,,,0.780,0.860,,port.C.CoveredLights,open frame,,sprint623,covered promenade ahead of shell doors
+C,starboard,165.430,,,0.780,0.860,,starboard.C.CoveredLights,open frame,,sprint623,covered promenade ahead of shell doors

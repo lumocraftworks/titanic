@@ -1,5 +1,7 @@
 # Study 575 · Could the port shaft escape open into the working passage?
 
+[Study 624](sprint624.md) fits the forward controls at N and O and checks two lower return flights. Both trials would interrupt the inspection walks. Hold020 remains separate.
+
 **The port tunnel remains a separate inspection walk.** The inquiry describes a shaft escape, but the E Deck plans do not locate its landing. A straight climb at the fitted casing would miss the walk. The trial side exit clears the sampled geometry only after allowing cuts through several barriers, including a watertight roof.
 
 [Start in the port shaft tunnel](https://rmstitanic.app/explore/?start=SHAFT122) and follow the centre shaft aft. [Compare the working passage above](https://rmstitanic.app/explore/?start=EO551). The survey reaches the E passage from the main walk. The lower approach near O belongs to a separate group of points confined to port. The sliding door across E at O is distinct from both the trial side exit and the lower machinery door.

@@ -6,7 +6,7 @@
 
 ## Count the whole file once
 
-We tested cupboard fronts and the door family introduced in [study 331](sprint331.md) with [the existing cabin leaves](sprint538.md). On the export with [the new promenade entrance](sprint618.md), treating cupboard fronts alone appears to save 1,042 bytes in the aft cabin file. The earlier [combination with tables and trim](sprint576.md) already saves 9,315 there. The new choices did not beat it.
+We tested cupboard fronts and the door family introduced in [study 331](sprint331.md) with [the existing cabin leaves](sprint538.md). On the export with [the new promenade openings](sprint623.md), treating cupboard fronts alone appears to save 1,073 bytes in the aft cabin file. The earlier [combination with tables and trim](sprint576.md) already saves 9,034 there. The new choices did not beat it.
 
 Only one of five files improved. Amidships, the best independent choice dropped from 308,411 to 307,423 bytes. Sharing two recurring shapes reduced it to 306,824 bytes before paying 550 bytes for them. Those shapes came from ordinary room leaves. Despite matches in all three cabin regions, only the amidships file benefited. The extra request would save **49 bytes** in total. Keep the current viewer format.
 

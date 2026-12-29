@@ -45,3 +45,5 @@ def fit(w):
     from math import cos,sin,tau
     for v in (-.57,0,.57):
         t.pipe('iron',[(.27*cos(tau*i/20),v+.25*sin(tau*i/20),.9) for i in range(21)],.016,True)
+    from post621 import fit as handling
+    handling(w)

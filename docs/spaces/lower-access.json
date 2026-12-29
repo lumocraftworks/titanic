@@ -12,13 +12,13 @@
     "id": "Orlop002",
     "name": "No. 1 cargo orlop",
     "deck": "Orlop",
-    "survey": "No walking area",
+    "survey": "Separate route sample",
     "pending": true,
     "next": "Locate an opening to the hold independently of the crew spirals",
-    "visit": "GRATE528P",
-    "study": 563,
-    "kind": "No. 1 hold",
-    "observation": "The covered opening has no confirmed landing from either spiral."
+    "visit": "TWEEN622",
+    "study": 622,
+    "kind": "No. 1 tween deck",
+    "observation": "Both side bays are walkable in isolation. No independent ladder or landing from the crew stairs is verified."
   },
   {
     "id": "Orlop003",

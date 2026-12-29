@@ -54,7 +54,7 @@ for(let i=0;i<128;i++){
 }
 ranking.sort((a,b)=>b[0]-a[0])
 assert.equal(localGain,5082)
-assert.deepEqual(byCount,[-254,10,138,138])
-assert.deepEqual(ranking[0],[138,24,1151])
+assert.deepEqual(byCount,[-182,56,185,185])
+assert.deepEqual(ranking[0],[185,16,679])
 assert([...embedded.values()].every(v=>v===0))
 console.log('560 · joint dining trial, best shared net bytes / mask / price',ranking[0], 'embedded', [...embedded.values()])

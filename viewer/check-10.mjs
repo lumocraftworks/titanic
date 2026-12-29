@@ -52,7 +52,7 @@ part('amidships.Detail.PipeJoints.iron','fine-amidships')
 assert(box(part('shell.Fidley.3.iron','shell')).max.z<q.stewards[3]-.65)
 assert(Math.abs(q.stewards[3]-q.frameZero-26*.9144)<.001)
 assert.deepEqual(nav.stairs.find(([n])=>n==='Stewards'),q.stewards)
-assert.equal(q.coveredLights.length,8)
+assert.equal(q.coveredLights.length,12)
 for(const side of [-1,1]){
  const x=side*10.8,s=182.88
  const level=floor(x,-s,'B')
@@ -79,4 +79,4 @@ for(const side of [-1,1]){
    assert.deepEqual(ladder(top),foot)
  }
 }
-console.log('Passed both gate openings, 16 standing and seated sightlines, four ladder returns, cable, stern and casing checks')
+console.log('Passed both gate openings, 24 standing and seated sightlines, four ladder returns, cable, stern and casing checks')

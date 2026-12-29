@@ -439,6 +439,13 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * Compare the [paired ash hoppers at three bulkheads](sprint591.md). Open the [starboard coal slide](sprint593.md) in No. 4 and return to the firing floor. Locate the upper ladder independently before connecting the bunker to the escape route.
 * Compare [beds and washstands](sprint592.md) in the files that actually reach the viewer. Keep separate measurements for shared downloads, local savings and decoder memory.
 
+## Studies 621–625
+
+* Inspect [No. 1 hold from the Orlop](sprint622.md). The new walk reaches both sides of the hatch. Keep this sample separate until a ladder and its landing can be identified.
+* On G Deck, follow [registered mail through the sorting office](sprint621.md). On C Deck, compare [eight promenade windows](sprint623.md) with the disputed position of the entrance wall.
+* Try [the forward controls at bulkheads N and O](sprint624.md). The aft escape still needs evidence for a clear shaft through the deck above.
+* Compare [E Deck portlights and lower door frames](sprint625.md) after compression, including the cost of sending shared shapes.
+
 ## Studies 616–620
 
 * Walk [both returns past the mail stair](sprint617.md) and check the passage behind the registered sacks. Keep the doorway to the specie room under review until a landing can be identified.

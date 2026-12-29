@@ -637,6 +637,8 @@ roundTrip([[-axis608,202.60,'V'],[-axis608,join608,'V'],[axis608,join608,'V'],[a
 for(const path of nav.specie612)roundTrip(path)
 // 617. Round the after end of the mail-room stair.
 for(const path of nav.mail617.paths)roundTrip(path)
+// 621. The registered bay and both working faces on G.
+for(const path of nav.post621)roundTrip(path)
 // 613. Staff flight and both doors off its landing.
 for(const x of [9.015,8.895,9.135])roundTrip([[x,151.18,'d'],[x,154.70,'C']])
 roundTrip([[7.34,150.84,'d'],[9.015,150.84,'d'],[9.015,155.53,'C'],[11.38,155.53,'C']])
@@ -646,6 +648,7 @@ roundTrip([[9.015,150.84,'d'],[9.015,155.53,'C'],[9.015,159.18,'C'],[11.95,159.1
            [11.95,162.60,'C'],[7.68,162.60,'C']])
 roundTrip([[-7.68,156.18,'C'],[-7.68,159.18,'C'],[-11.95,159.18,'C']])
 roundTrip([[-3.59,-.40,'L'],[3.59,-.40,'L']])
+for(const path of nav.tween622.paths)roundTrip(path)
 results()
 if(process.argv.includes('--map'))(await import('./route-map.mjs')).drawRoutes(traces)
 if(process.argv.includes('--survey')){

@@ -217,6 +217,13 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
      if((d.kind==='suite'||d.kind==='wardrobe')&&level!=='B')continue
      if(d.kind==='shell'&&Math.abs(eye.x)<Math.abs(d.x))continue
      if((d.kind==='press'||d.kind==='wardrobe')&&(eye.x-d.x)*d.us*d.turn-(eye.z-d.s)*d.ux*d.turn<0)continue
+     // N and O. The hand gear is forward of the opening. Use the
+     // existing gate state and never reach it through the centre shaft.
+     if(d.control624&&eye.x>0&&dir.z>0){
+       const [u,s]=d.control624,t=(s-eye.z)/dir.z
+       const h=eye.y+t*(dir.y||0)-d.z
+       if(t>0&&t<=2.25&&Math.abs(eye.x+t*dir.x-u)<=.23&&h>=.79&&h<=1.58)return d
+     }
      // Aim at the leaf or the original opening to shut it from either side.
      for(const [x,s] of [[d.hx+d.dx*d.w*.55-(d.shift||0)*d.ux,d.hs+d.ds*d.w*.55-(d.shift||0)*d.us],[d.x,d.s]]){
        const a=x-eye.x,b=s-eye.z,r=Math.hypot(a,b)

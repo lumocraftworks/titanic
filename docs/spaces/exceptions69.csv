@@ -7,7 +7,6 @@ X121,3,D,-13.75,0,hatch,No. 1,B001 C360 D072 E113 F084 G071 Orlop002,mouth model
 X121,4,E,-13.75,0,hatch,No. 1,B001 C360 D072 E113 F084 G071 Orlop002,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X121,5,F,-13.75,0,hatch,No. 1,B001 C360 D072 E113 F084 G071 Orlop002,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X121,6,G,-13.75,0,hatch,No. 1,B001 C360 D072 E113 F084 G071 Orlop002,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
-X121,7,Orlop,-13.75,0,hatch,No. 1,B001 C360 D072 E113 F084 G071 Orlop002,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X122,1,C,2.69,0,hatch,No. 2,C011 D006 E120 F089 G005 Orlop003,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X122,2,D,2.69,0,hatch,No. 2,C011 D006 E120 F089 G005 Orlop003,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
 X122,3,E,2.69,0,hatch,No. 2,C011 D006 E120 F089 G005 Orlop003,mouth modeled · lower reach inferred,,Trace hatch trunk and protected edges
@@ -92,7 +91,6 @@ X186,1,B,128,2.95,review,Emergency engine access,B069 A057,projected route confl
 X186,2,A,128,5,review,Emergency engine access,B069 A057,projected route conflicts with B Deck light and air trunk · no opening traced,,Confirm opening on plan
 X187,1,A,128,5,review,Emergency engine access,A057 Boat066,unconfirmed · projected landing conflicts with cloakroom on 14b,,Confirm opening on plan
 X187,2,Boat,128,5,review,Emergency engine access,A057 Boat066,unconfirmed · projected landing conflicts with cloakroom on 14b,,Confirm opening on plan
-X188,1,Orlop,-13.75,0,proposed,Forward cargo access,Orlop002 Lower002,inferred,,Confirm opening on plan
 X188,2,Lower,-13.75,0,proposed,Forward cargo access,Orlop002 Lower002,inferred,,Confirm opening on plan
 X189,1,Lower,-13.75,0,proposed,Forward cargo access,Lower002 Hold002,inferred,,Confirm opening on plan
 X189,2,Hold,-13.75,0,proposed,Forward cargo access,Lower002 Hold002,inferred,,Confirm opening on plan

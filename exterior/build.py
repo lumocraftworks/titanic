@@ -125,7 +125,7 @@ def absolute(m,pts,section='shell',part=None):
 def upper(s):
     # Match the original foredeck camber at the sheer strake.
     return sheer(s)-camber(curve(s))
-# The eight square lights on each side open to the covered C promenades.
+# On each C promenade four lights precede the shell doors and eight follow.
 from covered import reveals
 reveals(q,batches,deck=lambda x,s:q.levels['C']+sheer(s)-camber(x),curve=curve)
 from grand import wells,heads304
@@ -597,7 +597,7 @@ stern463={
     'lower':{'CabinBunk63','ThirdBerth59','Edge129','BerthEdge135','BasinMirrorWash63',
              'AftBerth159','AftEdge159','ThirdWash59','WashMount129','WashMount135',
              'Case130','Trim130','SternBerth181','SternEdge181','BerthEdge104','Edge124','WashMount104'},
-    'hold':{'HoldFrame204','Brine165','Cold208','Seal161','Hold5','Hold6','TunnelFrame'}
+    'hold':{'HoldFrame204','Brine165','Cold208','Seal161','Hold5','Hold6','TunnelFrame','ShaftControl624'}
 }
 # Keep whole stationary sets together, including their control faces.
 # The gallery is open to the engine room, so use height alone here.

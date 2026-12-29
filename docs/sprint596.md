@@ -1,5 +1,7 @@
 # No. 1 hold beside the firemen’s stairs
 
+[Study 622](sprint622.md) adds the separate Orlop inspection and checks the paired side plates on both levels.
+
 [Start in the Lower Orlop](https://rmstitanic.app/explore/?start=HOLD1). Walk aft onto the No. 1 hatch boards. About half a metre before the end of the cover, turn towards either side of the ship. Step down beside the boards and continue aft to bulkhead B. Both routes return the same way. The stairs inside the central casing still bypass this level.
 
 ![No. 1 hold with the two side bays beside the closed staircase housing, the former stop and the location of bulkhead B](plan-596.svg)

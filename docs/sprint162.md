@@ -1,5 +1,7 @@
 # Study 162 · Where the letters were sorted
 
+[Study 621](sprint621.md) fits open mail bags and facing slips. The three-hoop stand is in the registered letters bay after the 174 revision.
+
 ## Reading the two labels
 
 The [National Postal Museum](https://postalmuseum.si.edu/exhibition/fire-ice-hindenburg-and-titanic-exhibition-ice-the-titanic-disaster/titanic%E2%80%99s-mail-clerks) places the post office on G Deck, describes sorting mail into bags and identifies an overturned table in the wreck footage. The [G Deck comparison plate](https://titanicverein.ch/wp-content/uploads/2012/12/plangdeck.pdf) gives a useful distinction within the office.

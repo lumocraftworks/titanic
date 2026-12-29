@@ -48,7 +48,7 @@ const items=rows.map(r=>{
  links.className='aboard'
  add(links,'a','Review in explorer').href='../explore/?review='+r.id
  if(r.visit){
-   const actions={SPECIE612:'Inspect the specie room',MOTOR601:'Inspect the tween deck',PUMP573:'Inspect the pump room',HOLD1:'Inspect the lower cargo deck',HOLD2:'Stand beside the passage',PEAK561:'Inspect G Deck above the tank',GRATE528P:'Look down from C Deck',COAL:'Inspect the lower pocket',ENGINEEXIT:'Try the engine-room ladder',TURBINEEXIT:'Inspect the turbine escape study',FOREPEAKORLOP:'Descend to the tank top',BAG529:'Take the baggage stair',PARCEL530:'Open the mail room door'}
+   const actions={TWEEN622:'Inspect No. 1 Orlop',SPECIE612:'Inspect the specie room',MOTOR601:'Inspect the tween deck',PUMP573:'Inspect the pump room',HOLD1:'Inspect the lower cargo deck',HOLD2:'Stand beside the passage',PEAK561:'Inspect G Deck above the tank',GRATE528P:'Look down from C Deck',COAL:'Inspect the lower pocket',ENGINEEXIT:'Try the engine-room ladder',TURBINEEXIT:'Inspect the turbine escape study',FOREPEAKORLOP:'Descend to the tank top',BAG529:'Take the baggage stair',PARCEL530:'Open the mail room door'}
    const text=actions[r.visit]??(r.visit==='COAL521'?'Enter No. 3':r.visit==='NSTORE520'?'Open the refrigerator door':r.visit.startsWith('COVER')?'Inspect closed cover':['PROVISION516','MAIL518'].includes(r.visit)?'Descend from G Deck':r.visit==='CROSS519'?'Cross to starboard':r.visit==='SHAFT122'?'Inspect port tunnel':'Try the ladder')
    add(links,'a',text).href='../explore/?start='+r.visit
  }
@@ -56,6 +56,10 @@ const items=rows.map(r=>{
  if(r.id==='Orlop026')add(links,'a','Study 605 · E Deck passage').href='./?s=605'
  if(r.id==='Orlop026')add(links,'a','Study 570 · Shaft tunnel roof').href='./?s=570'
  if(r.id==='Orlop026')add(links,'a','See the hatch from G Deck').href='../explore/?start=HATCH559'
+ if(r.id==='Orlop002')add(links,'a','Study 563 · Lower cover').href='./?s=563'
+ if(r.id==='Orlop002')add(links,'a','Look down from C Deck').href='../explore/?start=GRATE528P'
+ if(r.id==='Hold002')add(links,'a','Study 622 · Upper cargo space').href='./?s=622'
+ if(r.id==='Lower002')add(links,'a','Study 622 · Side plates').href='./?s=622'
  if(r.id==='Orlop003')add(links,'a','Study 564 · Passage beneath the deck').href='./?s=564'
  if(r.id==='Lower002')add(links,'a','See the four bullseyes').href='../explore/?start=BULL580'
  if(r.id==='Orlop020')add(links,'a','Study 581 · Engine gallery steps').href='./?s=581'
@@ -99,7 +103,7 @@ const items=rows.map(r=>{
  return li
 })
 const nav=document.querySelector('nav')
-for(const [label,test] of [['All',()=>true],['Connected',connected],['Under review',r=>r.pending],['Isolated walks',isolated],['Ladder transit',r=>r.study===531],['Coal storage',r=>r.study===535],['Turbine',r=>r.study===532],['Refrigeration',r=>r.study===573],['Shaft escape',r=>r.study===540],['Cargo access',r=>r.study===541],['Specie room',r=>r.id==='Orlop006'],['Aft cargo',r=>r.study===559],['Afterpeak tank',r=>r.study===561],['Forepeak tank',r=>r.study===562],['No. 1 hold',r=>r.study===563],['No. 2 hold',r=>r.study===601],...['Orlop','Hold','Lower'].map(d=>[d,r=>r.deck===d])]){
+for(const [label,test] of [['All',()=>true],['Connected',connected],['Under review',r=>r.pending],['Isolated walks',isolated],['Ladder transit',r=>r.study===531],['Coal storage',r=>r.study===535],['Turbine',r=>r.study===532],['Refrigeration',r=>r.study===573],['Shaft escape',r=>r.study===540],['Cargo access',r=>r.study===541],['Specie room',r=>r.id==='Orlop006'],['Aft cargo',r=>r.study===559],['Afterpeak tank',r=>r.study===561],['Forepeak tank',r=>r.study===562],['No. 1 hold',r=>['Orlop002','Lower002','Hold002'].includes(r.id)],['No. 2 hold',r=>r.study===601],...['Orlop','Hold','Lower'].map(d=>[d,r=>r.deck===d])]){
  const b=add(nav,'button',label+' · '+count(test))
  b.onclick=()=>{
    for(const button of nav.children)button.setAttribute('aria-pressed',String(button===b))

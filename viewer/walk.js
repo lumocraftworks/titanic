@@ -867,12 +867,12 @@ export function floor(x,y,level='W'){
    return lo==='ER'?h:base+h
  }
  if(level==='ER'&&s>footStart)return q.levels.ER+footRise*footFraction(s)
- if(level==='ForeLower'){
+ if(level==='ForeLower'||level==='Tween'){
    const [,rim,axis]=q.cargo563,[,,,,,,u,v,,r]=q.cargo37[0]
    // Ease the eye up over the final footfall before the square coaming.
    // At the edge the viewer is already at board height in either direction.
    const lift=rim*clamp(1+Math.min(s-u,v-s,r-Math.abs(x))/.21,0,1)
-   return q.levels.ForeLower+sheer(s)-q.camber*(2*axis/q.beam)**2+lift
+   return q.levels[level]+sheer(s)-q.camber*(2*axis/q.beam)**2+lift
  }
  if(level==='ER'||level==='EP'||['Motor','Specie','Baggage','Mail','Pipe','AftStore','Cargo','Bunker'].includes(level))return q.levels[level]
  if(level==='A'&&x< -3.3&&x> -8.65&&s>=q.publicA.forward[2]&&s<q.publicA.forward[3])
@@ -909,6 +909,7 @@ export function zone(x,y,level='W'){
    if(Math.abs(-y-q.hatchStations[2])<=12*.1524)return 'D Deck · No. 3 bunker hatch'
  }
  if(level==='Specie')return 'Orlop · Specie room'
+ if(level==='Tween')return 'Orlop · No. 1 cargo'
  if(level==='Motor')return 'Orlop · No. 2 cargo or motor cars'
  if(level==='Peak')return 'Orlop · Forepeak store above the tank'
  if(level==='Baggage'&&-y<q.cargo37[2][6])return 'Orlop · Forward baggage beside the specie room'
@@ -946,6 +947,7 @@ export function zone(x,y,level='W'){
    if(s<111.25&&x>3.15&&x<(s>109.83?6.9:5.55))return 'Boat Deck · Officers’ mess'
  }
  const bay=roomsAt(level).find(([k,a,b,l,r])=>level===k&&a<s&&s<b&&l<x&&x<r)
+ if(bay&&['G Deck · Sea post office','G Deck · Registered letters','G Deck · Mail sorting room'].includes(bay[5]))return bay[5]
  if(bay?.[5]==='E Deck · Fan store')return bay[5]+' · Plate IV · dimensions fitted'
  if(level==='E'&&s>149.4278&&s<151.25&&x> -4.4846&&x<= -2.8)return 'E Deck · Fan store recess · fitted'
  if(bay)return bay[5]+' · inferred'
@@ -1626,6 +1628,7 @@ export function guidance(pos){
  if(pos.level==='ER'&&pos.y< -36.0206&&pos.y> -38.5656&&pos.x>.32&&pos.x<3.55)return pos.x<2.004?'No. 6 auxiliary pump · coal overhead · return to starboard':'No. 6 pump room to port · keep right as the door opens'
  if(pos.level==='ER'&&pos.y< -106.4294&&pos.y> -108.9744&&pos.x>-.47&&pos.x<3.55)return pos.x<2.004?'Auxiliary pump · return to the starboard passage':'No. 2 pump room to port · step aside for the outward swing'
  if(pos.level==='Specie')return 'Inspection only · hatch approach unknown · leave via Viewpoints'
+ if(pos.level==='Tween')return 'Inspection only · both sides end at B · leave via Viewpoints'
  if(pos.level==='Motor')return 'Inspection only · no verified ladder · leave via Viewpoints'
  if(pos.level==='Peak')return 'Forepeak store · return by ladder to G · sealed tank below'
  if(pos.level==='g'&&pos.y>26.28)return 'G Deck · pass forward of the hatch · port for Orlop, starboard for F'
@@ -1756,6 +1759,9 @@ export function guidance(pos){
  if(pos.level==='f'&&s>22&&s<38.64&&pos.x> -3.73)return 'Cross to port at the forward end of the alley · use the port division door'
  if(pos.level==='i'&&s<178)
    return 'Inspection area · connecting route unconfirmed · choose Viewpoints to leave'
+ if(label==='G Deck · Sea post office')return 'Case facing aft · pass its port end for registered letters'
+ if(label==='G Deck · Registered letters')return 'Aft through the door · keep to port of the sorting case'
+ if(label==='G Deck · Mail sorting room')return 'Port door to the passage · aft to the mail hold stair'
  if(!['B','V'].includes(pos.level)&&label.endsWith(' · inferred'))return 'Return through the door to the passage · room boundaries estimated'
  if(pos.level==='g'&&s>11)return 'Starboard mail stair at the forward end of the post office · face forward to climb'
  if(pos.level==='f'&&s>0&&pos.x>0)return 'Aft to the mail stair · forward to the third-class stair'
@@ -2189,3 +2195,13 @@ views.push(['C Deck · Hospital stair and alley doors',10.30,-161.40,-.49,-.14,'
 shortcuts.push('RETURN618')
 views.push(['No. 2 · starboard ash discharge at J',7.90,-105.2244,3.00,-.77,'ER'])
 shortcuts.push('ASH620')
+views.push(['G Deck · Registered letters · Open bags',8.95,-13.53,-Math.PI/2,-.68,'g'])
+shortcuts.push('BAGS621')
+views.push(['G Deck · Sea post office · Facing slips',8.63,-18.23,0,-.67,'g'])
+shortcuts.push('SLIPS621')
+views.push(['Orlop · No. 1 cargo',0,19.5,Math.PI,-.24,'Tween'])
+shortcuts.push('TWEEN622')
+views.push(['C Deck · Covered promenade windows',11.95,-162.69,Math.PI/2,0,'C'])
+shortcuts.push('LIGHT623')
+views.push(['Shaft tunnel · O forward controls',1.5087,-192.88,Math.PI,-.26,'ER'])
+shortcuts.push('GEAR624')

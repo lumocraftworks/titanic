@@ -1,5 +1,7 @@
 # Study 174 · Registered letters and the sea post office
 
+[Study 621](sprint621.md) fits open mail bags and facing slips. The three-hoop stand is in the registered letters bay after the 174 revision.
+
 ## Reading the room beside the stair
 
 [Paul Lee’s G Deck comparison](https://paullee.com/titanic/g_deck_comp.jpg) shows the post office beside the racquet court. See [his notes on differences between the two ships](https://paullee.com/titanic/switch.php). On the Titanic half there is a letter case by the forward bulkhead, a table and another case on opposite faces of the registered letters division, and a transverse case in the main office. A short segmented mark at the after edge of the registered space is consistent with the gate discussed in [study 162](sprint162.md). The precise construction and hinge remain unresolved.

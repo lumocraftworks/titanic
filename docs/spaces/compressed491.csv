@@ -99,6 +99,7 @@ DualAir,8229,1637,1637
 Detail.CoverStrip,25332,1616,1616
 Joinery248,10696,1605,1605
 Berth416,13673,1600,1600
+TweenFrame622,25623,1578,1578
 BreakPalm,3849,1565,1565
 ForwardCloset163,40021,1561,1561
 MainStop80,9139,1549,1549
@@ -251,7 +252,6 @@ Shell / Signal,1971,661,661
 Salon.WritingDesk,3969,660,660
 CasingMount180,4104,659,659
 D324Basin,7802,654,654
-Detail.LightRims,5794,653,653
 Returns.V,2677,650,650
 Rise565,5226,648,648
 Accommodation.Sofa.T,7992,638,638
@@ -292,6 +292,7 @@ Detail.Stair.117,6610,564,564
 FixedJamb.OfficersDoor,1292,564,564
 Detail.Sockets.-7,1177,562,562
 Grand.Guard.forwardT,43983,557,557
+Detail.LightRims,7703,556,556
 Galley.Beam,1188,554,718
 Shell / B.Window,5653,547,547
 Baths.Electric bath,5626,545,545
@@ -814,6 +815,7 @@ Detail.Sockets.-38,2493,62,62
 GymService,1918,62,62
 ParkBench,3600,62,62
 Boat.12,4490,61,61
+ShaftControl624,8772,60,699
 Shell / CoalGuide593,406,60,60
 BelayingRail,1735,59,59
 Boat.11,4504,59,59
@@ -1230,7 +1232,7 @@ Shell / Davit.11.1,2176,0,0
 Shell / Davit.12.-1,2177,0,0
 Shell / Davit.12.1,2188,0,0
 Shell / Davit.15.-1,2185,0,0
-Shell / deck,771550,0,0
+Shell / deck,773938,0,0
 Shell / DHatch607,7036,0,0
 Shell / DHatch610,6890,0,0
 Shell / DockLead75,556,0,0
@@ -1265,7 +1267,7 @@ Shell / Hold5,5226,0,0
 Shell / Hold6,6623,0,0
 Shell / Hospital616,4422,0,0
 Shell / Hospital616.pane,441,0,0
-Shell / hull,19375,0,0
+Shell / hull,19610,0,0
 Shell / Hull stations,364679,0,0
 Shell / LampRoom,143,0,0
 Shell / Landing,531,0,0
@@ -1304,7 +1306,7 @@ Shell / Screw.P,14836,0,0
 Shell / Screw.S,14875,0,0
 Shell / Seal562,5368,0,0
 Shell / Second.DiningLight,569,0,0
-Shell / Sheer,12711,0,0
+Shell / Sheer,12908,0,0
 Shell / SideMark,312,0,0
 Shell / Sliding,228,0,0
 Shell / Spar,5604,0,0
@@ -1320,7 +1322,8 @@ Shell / ThirdFront,312,0,0
 Shell / ThirdRear,227,0,0
 Shell / ThirdSide,406,0,0
 Shell / Trunk608,228,0,0
-Shell / UpperSide,57818,0,0
+Shell / Tween622,5895,0,0
+Shell / UpperSide,58618,0,0
 Shell / Winch.1,2005,0,0
 Shell / Winch.2,2014,0,0
 Shell / Winch.3,1848,0,0
@@ -1389,7 +1392,6 @@ Detail.PipeClip.14,1508,-30,-30
 E444Washstand,7759,-30,-30
 A.Door,2563,-31,-31
 D360Washstand,5433,-31,-31
-Butts,132187,-32,-73
 Detail.Craft.Detail.Stair.59,11714,-33,-33
 Detail.Sockets.-6,1393,-34,-34
 Shell / BaggageHold529,1397,-36,-36
@@ -1487,7 +1489,9 @@ Beam168,21407,-183,-183
 Galley.PantryDresser,14320,-183,-183
 Hatch5,1501,-184,-184
 Detail.Dials,13734,-187,-187
+OpenBag621,21311,-187,-187
 Shell / BelayingRail,1182,-192,-192
+Butts,131977,-195,-207
 Detail.DoorTrim.SuiteLeaf,2803,-195,-195
 Detail.Stair.109,5828,-195,-195
 Detail.DoorTrim.OfficersDoor,4323,-197,-197
@@ -1542,18 +1546,17 @@ Shell / HawserReel,2768,-321,-321
 Edge131,7212,-322,-322
 Salon.Sash,14749,-324,-324
 Detail.Stair.57,108910,-328,-328
+Rivets.S.20,5099,-329,-329
 AuxFlat372,2808,-333,-333
 Detail.Stair.87,7608,-337,-337
 Detail.Stair.33,6113,-339,-339
 Second367Basin,4404,-339,-339
-Rivets.P.20,5387,-347,-347
 BrineHeader64,7179,-349,-349
 Reverse72,9342,-351,-351
 GrandBay,4464,-352,-352
 D326Wardrobe,1628,-353,-353
 Detail.Sockets.24,3622,-354,-354
 Detail.Stair.32,5907,-356,-356
-Rivets.S.20,5419,-357,-357
 Officers,2211,-359,-359
 Detail.Stair.83,5509,-360,-360
 SteeringSector,44094,-361,-361
@@ -1563,6 +1566,7 @@ Detail.Stair.25,5442,-363,-363
 CafeScreen,6832,-368,-368
 Rivets.S.21,5049,-370,-370
 Detail.Stair.20,5707,-376,-376
+Rivets.P.20,5074,-376,-376
 Third.Frame,1240,-377,-377
 Second367Wardrobe,1545,-388,-388
 StairLight,679,-390,-390
@@ -1633,6 +1637,7 @@ DoorPin,12712,-515,-515
 Stop68,8138,-522,-522
 Detail.DoorTrim.ChartLocker,2458,-523,-523
 Rivets.P.13,4611,-523,-523
+Letters621,10907,-526,-526
 Rivets.P.18,5498,-529,-529
 Baths.Cubicle seat,28099,-534,-453
 EngineerLocker143,3952,-535,-173
@@ -1717,12 +1722,12 @@ Detail.Oars.Boat.12,7760,-1072,-1072
 Second.PictureWindow,6530,-1072,-1072
 Coupling109,2551,-1102,-1102
 CabinLocker63,14063,-1111,2929
+CoveredLights,13262,-1127,-1127
 Detail.Stair.12,4150,-1131,-1131
 EngineerBerth143,14483,-1131,-710
 Detail.Stair.10,4339,-1161,-1161
 CasingEdge492,7485,-1168,-1168
 Grand.Skylight,2368,-1176,-1176
-CoveredLights,8851,-1182,-1182
 Detail.Stair.105,3829,-1188,-1188
 D332Wardrobe,5536,-1199,-1199
 Detail.Stair.03,4170,-1205,-1205

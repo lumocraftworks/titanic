@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="670" viewBox="0 0 1120 670">
+<title>G Deck sea post office, rack and facing slip</title>
+<rect width="1120" height="670" fill="#f9f7ef"/>
+<g font-family="Helvetica, Arial, sans-serif" fill="#173645">
+<text x="44" y="51" font-size="30" font-weight="bold">Mail in the sorting room</text>
+<text x="1072" y="50" text-anchor="end" font-size="18">G Deck   /   Study 621</text>
+<path d="M44 75H1076 M534 106V595" stroke="#9aacac"/>
+<text x="44" y="122" font-size="22" font-weight="bold">Registered letters · fitted plan</text>
+<text x="572" y="122" font-size="22" font-weight="bold">Facing slip · catalogue dimensions</text>
+<g font-size="17">
+<text x="67" y="163">↑ Forward</text>
+<text x="347" y="163">Starboard →</text>
+<path d="M66 186V546H465V186Z" fill="#e4e8e4"/>
+<path d="M81.6 175V553M200.4 175V553" stroke="#48636b" stroke-width="8"/>
+<ellipse cx="141" cy="239" rx="59.4" ry="55" fill="#f9f7ef" stroke="#546b77" stroke-width="6"/>
+<circle cx="141" cy="239" r="42.7" fill="#bcdfd8" stroke="#1e7974" stroke-width="3"/>
+<path d="M181.00 239.00L204.00 239.00" stroke="#af6230" stroke-width="4"/>
+<path d="M169.28 267.28L185.55 280.72" stroke="#af6230" stroke-width="4"/>
+<path d="M141.00 279.00L141.00 298.00" stroke="#af6230" stroke-width="4"/>
+<path d="M112.72 267.28L96.45 280.72" stroke="#af6230" stroke-width="4"/>
+<path d="M101.00 239.00L78.00 239.00" stroke="#af6230" stroke-width="4"/>
+<path d="M112.72 210.72L96.45 197.28" stroke="#af6230" stroke-width="4"/>
+<path d="M141.00 199.00L141.00 180.00" stroke="#af6230" stroke-width="4"/>
+<path d="M169.28 210.72L185.55 197.28" stroke="#af6230" stroke-width="4"/>
+<ellipse cx="141" cy="364" rx="59.4" ry="55" fill="#f9f7ef" stroke="#546b77" stroke-width="6"/>
+<ellipse cx="141" cy="489" rx="59.4" ry="55" fill="#f9f7ef" stroke="#546b77" stroke-width="6"/>
+<circle cx="141" cy="489" r="42.7" fill="#bcdfd8" stroke="#1e7974" stroke-width="3"/>
+<path d="M181.00 489.00L204.00 489.00" stroke="#af6230" stroke-width="4"/>
+<path d="M169.28 517.28L185.55 530.72" stroke="#af6230" stroke-width="4"/>
+<path d="M141.00 529.00L141.00 548.00" stroke="#af6230" stroke-width="4"/>
+<path d="M112.72 517.28L96.45 530.72" stroke="#af6230" stroke-width="4"/>
+<path d="M101.00 489.00L78.00 489.00" stroke="#af6230" stroke-width="4"/>
+<path d="M112.72 460.72L96.45 447.28" stroke="#af6230" stroke-width="4"/>
+<path d="M141.00 449.00L141.00 430.00" stroke="#af6230" stroke-width="4"/>
+<path d="M169.28 460.72L185.55 447.28" stroke="#af6230" stroke-width="4"/>
+<path d="M354 545V239H242m13 -8l-13 8 13 8" fill="none" stroke="#17716e" stroke-width="4"/>
+<circle cx="354" cy="239" r="8" fill="#17716e"/>
+<text x="316" y="217">View</text>
+<path d="M149 366H222 M157 482H222" stroke="#576f75"/>
+<text x="229" y="353">Bare hoop</text><text x="229" y="376">540 × 500</text>
+<text x="229" y="471">Open sack</text><text x="229" y="494">Ø 388</text>
+<text x="70" y="579">570 mm pitch along the rack</text>
+<path d="M632 220h395v237H632Z" stroke="#546b77" stroke-width="3" fill="#e2d5bd"/>
+<rect x="670.75" y="239.53" width="317.5" height="198.44" fill="#ffffff" stroke="#17716e" stroke-width="3"/>
+<path d="M829.5 217V460" stroke="#af6230" stroke-width="8"/>
+<path d="M670.75 204V174m0 14H988.25m0 -14V204 M1037 239.53H1060m-12 0V437.97m-11 0H1060" fill="none" stroke="#17716e" stroke-width="2"/>
+<text x="829" y="173" text-anchor="middle">127 mm</text>
+<text transform="translate(1071,339) rotate(-90)" text-anchor="middle">79.375 mm</text>
+<text x="743" y="344" text-anchor="middle">Slip</text>
+<path d="M829 470V498H895" fill="none" stroke="#af6230" stroke-width="2"/>
+<text x="903" y="504">String</text>
+<text x="632" y="546">Example packet · 158 × 95 mm</text>
+<text x="632" y="576">The position of the string is an estimate.</text>
+<path d="M44 604H1076" stroke="#9aacac"/>
+<text x="44" y="640">Separate scales · dimensions in mm · green arrow shows the approach from the gate aft</text>
+</g></g></svg>

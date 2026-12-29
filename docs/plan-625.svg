@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 460" role="img" aria-labelledby="title desc">
+<title id="title">Portlights and lower doors</title><desc id="desc">Four files together save 1,735 bytes locally. A separate template saves one more byte before overhead.</desc>
+<rect width="1020" height="460" fill="#fbf8ed"/>
+<g font-family="system-ui,sans-serif" font-size="20" fill="#1e3945">
+<text x="40" y="53" font-size="30" font-weight="bold">Additional bytes saved in each download</text>
+<text x="40" y="90">E Deck lights, fixed jambs and moving lower doors</text>
+<path d="M260 120h600v34H260z M260 174h406.4v34H260z M260 228h326.4v34H260z M260 282h55.2v34H260z" fill="#246969"/>
+<text x="40" y="145">Bow</text><text x="877" y="145">750</text>
+<text x="40" y="199">Well</text><text x="684" y="199">508</text>
+<text x="40" y="253">Aft lower deck</text><text x="605" y="253">408</text>
+<text x="40" y="307">Amidships lower</text><text x="334" y="307">69</text>
+<path d="M40 352h936" stroke="#b3ac98"/>
+<text x="40" y="393" font-weight="bold">Local total 1,735 bytes · three files unchanged</text>
+<text x="40" y="430">The well saves 142 bytes. Sending a separate jamb shape costs 141 bytes.</text>
+</g></svg>

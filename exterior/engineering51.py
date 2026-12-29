@@ -143,3 +143,5 @@ def shafts(q,nav,batches):
                 r=.305 if wing else (tunnel609.SLEEVE if t>210 else radius)
                 d.rod('port',point(t+.71),point(t+.84),r+.095,True,24)
     tunnel609.partitions(q,nav,batches)
+    import control624
+    control624.install(q,nav,batches)

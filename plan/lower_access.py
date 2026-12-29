@@ -29,7 +29,7 @@ visits['Orlop004'] = 'BAG529'
 visits['Orlop005'] = 'PARCEL530'
 visits['Orlop022'] = 'PROVISION516'
 visits['Hold020'] = 'SHAFT122'
-visits['Orlop002'] = 'GRATE528P'
+visits['Orlop002'] = 'TWEEN622'
 visits['Orlop008'] = 'COAL'
 visits['Orlop020'] = 'PUMP573'
 visits['Orlop021'] = 'TURBINEEXIT'
@@ -56,7 +56,7 @@ for key in ['Orlop027','Hold022']:
     checks[key]=(561,'Afterpeak tank','These elevations belong to one tank beneath the watertight G deck. Inspection access is unlocated.')
 for key in ['Lower001','Hold001']:
     checks[key]=(562,'Forepeak tank','Both slices lie below the dry Orlop store. No second deck is shown inside the tank. The inspection cover remains unlocated.')
-checks['Orlop002']=(563,'No. 1 hold','The covered opening has no confirmed landing from either spiral.')
+checks['Orlop002']=(622,'No. 1 tween deck','Both side bays are walkable in isolation. No independent ladder or landing from the crew stairs is verified.')
 checks['Hold002']=(563,'No. 1 hold','The projected ladder passes outside the hull before it reaches the tank top. Find an independent access detail.')
 checks['Orlop003']=(601,'No. 2 tween deck','The deck is walkable in isolation. No ladder to G or either side of the protected passage is verified.')
 visits['Hold002']='HOLD1'

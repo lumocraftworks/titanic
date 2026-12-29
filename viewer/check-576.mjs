@@ -43,8 +43,8 @@ for(const [mask,,,,f,,,a,b] of rows){
 const top=[...net].sort((a,b)=>b[1]-a[1])[0]
 console.log('576',rows.length,'trials',packets,top)
 assert.equal(masks.size,463)
-assert.deepEqual(top,[4194304n,22])
-assert.equal(packets.get('after-deck-cabins').prior-packets.get('after-deck-cabins').best,1647)
+assert.deepEqual(top,[24n,106])
+assert.equal(packets.get('after-deck-cabins').prior-packets.get('after-deck-cabins').best,1233)
 // Use the 560 treatment of dining furniture where it beats this one.
 // Both encoders independently check the same 5712 template bytes.
 const gains=new Map()
@@ -54,4 +54,4 @@ for(const [mask,,size,cost,file,,,a,b] of rows.concat(read('combined560'))){
  assert.equal(+cost,1151)
  gains.set(file,Math.max(gains.get(file)??0,packets.get(file).best-Math.min(+a,+b)))
 }
-assert.equal([...gains.values()].reduce((a,b)=>a+b,0)-1151,14)
+assert.equal([...gains.values()].reduce((a,b)=>a+b,0)-1151,234)

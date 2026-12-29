@@ -387,6 +387,11 @@ for(const [id,s,x,z] of [
 ])retire(id,'Lounge',s,x,z,1.19,1.59)
 // Append the recessed hospital pair without shifting any earlier light IDs.
 for(const [id,x] of [[2060,-1.0668],[2061,1.0668]])relocate(id,'shell.Hospital616.pane',-.8382,x)
+// 623. Append the four recovered pairs ahead of the C shell doors.
+for(const [i,s] of q.coveredLights.slice(0,4).entries()){
+ relocate(2062+2*i,'port.C.CoveredLights',s,null)
+ relocate(2063+2*i,'starboard.C.CoveredLights',s,null)
+}
 const moved=new Set(slots.values())
 const ordered=rows.filter(r=>r.status!=='other glass'&&!moved.has(r)).sort((a,b)=>(a.sourceStation??a.s)-(b.sourceStation??b.s)||a.x-b.x||a.z-b.z)
 for(const [id,r] of [...slots].sort(([a],[b])=>a-b))ordered.splice(id-1,0,r)
@@ -399,7 +404,8 @@ for(const r of ordered){
  const band=z==null?group.match(/(?:^|\.)(T|A|C)\./)[1]:
    height>=5.6388?'T+':height>=2.7432?'A':height>=0?'B':height>=-2.7432?'C':
    height>=-5.64?'D':height>=-8.4?'E':height>=-11?'F':'G'
- const ref=group==='former.Lounge'?[null,'sprint325','unsupported starboard copy of port gallery']:
+ const ref=group.endsWith('.C.CoveredLights')&&s<166?[null,'sprint623','covered promenade ahead of shell doors']:
+   group==='former.Lounge'?[null,'sprint325','unsupported starboard copy of port gallery']:
    group==='former.Cabin'?[null,'sprint289','former sash at expansion cover']:
    forwardA.includes(r)?[null,'sprint289','A Deck forward house · local fit']:
    group==='former.InnerLight'?[null,near(s,49.1)?'sprint284':near(s,118.5)?'sprint280':'sprint276','superseded lining']:

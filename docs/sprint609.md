@@ -1,5 +1,7 @@
 # Study 609 · The centre shaft at the after tunnel door
 
+[Study 624](sprint624.md) fits the forward controls at N and O and checks two lower return flights. Both trials would interrupt the inspection walks. Hold020 remains separate.
+
 [Stand near the last coupling before O](https://rmstitanic.app/explore/?start=LINE609). Look forward along the shaft, past the two flanges to the bearing. Try the seated view to see the lower part of the joint. [Enter the starboard side](https://rmstitanic.app/explore/?start=SHAFT) to approach the same bearing from the working door.
 
 The former shaft was **165.3 mm too wide** on the exposed line. Correcting it gives the tunnel watch another 82.65 mm of space on either side of the shaft between bearings. At the present floor height a standing visitor still cannot get across. **Hold020 remains a separate walk.**

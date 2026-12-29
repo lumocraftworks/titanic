@@ -42,6 +42,10 @@ export function evidence(place,d){
    add('Access','The inquiry names the hatch. The approach to the raised cover remains unknown. Use Viewpoints to leave.',inquiry)
    add('Shelving','An empty rack illustrates a period practice on another liner. Its presence, size and position here are uncertain.',['Guarding Gold at Sea · 1912','https://www.ggarchives.com/OT/InterestingFacts/1912-09-GuardingGoldAtSea-SteamshipsPreciousCargo.html'])
  }
+ if(title==='Orlop · No. 1 cargo'){
+   add('Use','The joint plan shows the cargo deck below G and a second Orlop below it. The frame pitch and linings are fitted.',plateV)
+   add('Hatch','Wilding described the hold decks as permeable. A closed cover still stops the walk. No ladder position or door to the crew stairs has been verified.',['Wilding · Q20381–97','https://www.titanicinquiry.org/BOTInq/BOTInq19Wilding03.php'])
+ }
  if(title==='Orlop · No. 2 cargo or motor cars'){
    add('Use','The joint plan reserves the space for cargo or motor cars. A particular vehicle or cargo is unconfirmed.',plateV)
    add('Hatches','The court profile shows a flush Orlop and raised edges above. Closed boards and frame details are fitted. No permanent ladder is located.',['Court exhibit 14b · profile',exhibit[1]])
@@ -102,6 +106,11 @@ export function evidence(place,d){
  }
  if(/^(G Deck · Baggage hold landing|Orlop · Baggage hold)/.test(title)){
    add('Port stair','The inquiry describes a port stair from G Deck to the baggage hold. Its alignment, slope and lower floor height are estimates.',['British inquiry · Progress of flooding','https://titanicinquiry.org/BOTInq/BOTReport/botRepGradEff.php'])
+ }
+ if(/^G Deck · (Sea post office|Registered letters|Mail sorting room|Sea post office · Facing slips|Registered letters · Open bags)$/.test(title)){
+   add('Layout','The G plan identifies the post office and registered letters. The partition positions, separate sorting bay and doors are estimated.', ['G Deck · Lee comparison','https://paullee.com/titanic/g_deck_comp.jpg'])
+   add('Bundles','Two facing slips recovered from a Titanic clerk were 5 × 3⅛ inches. The model uses their size. The piles and desk positions are illustrative.',['Facing slip · 10 April 1912','https://www.christies.com/en/lot/lot-5093806'])
+   add('Bags','A 1910 account describes stands holding bags open for sorted letters. The hoops, ties and count are a trial fit.',['Scientific American · The Sea Post Office','https://www.gutenberg.org/cache/epub/79935/pg79935-images.html'])
  }
  if(title.startsWith('Orlop · Mail hold')){
    add('Mail hold','Boxhall saw floating mail bags from the stair. This small sample shows one possible arrangement before flooding. The positions and sizes are estimates.',['Boxhall · Q15374–15377','https://www.titanicinquiry.org/BOTInq/BOTInq13Boxhall01.php'])
@@ -274,7 +283,9 @@ export function evidence(place,d){
    add('Use','The inquiry places third-class accommodation and lavatories aft and gives a landing at each deck.',inquiry)
    add('Layout','The D plan suggests side doors and two baths behind the landing. Passage widths, door swings and the centre enclosures are estimated.', plans('D'))
    add('Access','The two doors reach the rear cross passage. The centre of the landing remains closed. No connection to the steering escape is established.', ['Wilding · Questions 19924–28','https://www.titanicinquiry.org/BOTInq/BOTInq18Wilding01.php'])
- }else if(/^(Port shaft tunnel · |Shaft tunnel · N to O)/.test(title)){
+ }else if(/^(Port shaft tunnel · |Shaft tunnel · N to O|Shaft tunnel · O forward controls)/.test(title)){
+   add('Controls','Scott described opening the doors going aft using handles on their forward side.', ['Scott · Questions 5586–92','https://www.titanicinquiry.org/BOTInq/BOTInq06Scott01.php'])
+   add('Fittings','The crank, release lever and warning bell use estimated shapes and heights. Their inboard position is provisional.', ['Payne · Vertical watertight doors','https://www.encyclopedia-titanica.org/an-analysis-of-titanics-vertical-and-lateral-watertight-doors-20167.html'])
    add('Shaft','The joint specification gives the turbine line a 20½ inch diameter. The coupling sizes and bearing positions are estimated.', ['The Shipbuilder · page 56','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n247/mode/1up'])
    add('Access','One machinery door at each end is listed. The port inspection stays separate. No passage across the shaft has been located.',compartments)
  }else if(/^After shaft tunnel · /.test(title)){
