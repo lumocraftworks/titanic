@@ -51,7 +51,7 @@ def recesses(q,batches,deck):
         d.add('port',ring(.232,-.83),[tuple(range(24))])
         # The continuous cable is laid from the windlass in anchor.py.
 
-    # Study 546. Only the C slab inside the No. 2 coaming is removed.
+    # Studies 546 and 615. Only remove C inside the two coamings.
     # Keep D closed below, with no change to weather-deck collision.
     from hatch546 import rim,TRIM
     # Study 580. Remove the forecastle deck solely within the coaming.
@@ -61,5 +61,6 @@ def recesses(q,batches,deck):
     bpy.context.view_layer.objects.active=slab
     for mod in list(slab.modifiers):
         bpy.ops.object.modifier_apply(modifier=mod.name)
-    s=q.hatchStations[1]
-    cut([(x,y-s) for x,y in rim(10*.3048,8.25*.3048,TRIM)],-5,-1)
+    for i,half in [(1,8.25),(2,6)]:
+        s=q.hatchStations[i]
+        cut([(x,y-s) for x,y in rim(10*.3048,half*.3048,TRIM)],-5,-1)

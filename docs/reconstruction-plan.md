@@ -439,6 +439,13 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * Compare the [paired ash hoppers at three bulkheads](sprint591.md). Open the [starboard coal slide](sprint593.md) in No. 4 and return to the firing floor. Locate the upper ladder independently before connecting the bunker to the escape route.
 * Compare [beds and washstands](sprint592.md) in the files that actually reach the viewer. Keep separate measurements for shared downloads, local savings and decoder memory.
 
+## Studies 611–615
+
+* Inspect [the specie room](sprint612.md) below No. 3. Trace the landing outside its door before opening a route. The gap between Nos. 5 and 6 farther aft crosses a watertight division.
+* Follow the [medical stair](sprint613.md) from D to C and enter the surgery. Check the aft exit against both C plans.
+* Compare the [forward hatch spacing](sprint611.md) with the winches and hospital recesses. Look through [the No. 3 gratings](sprint615.md) to check the vertical alignment.
+* Measure [promenade furniture](sprint614.md) across cabin files before changing what a visitor downloads.
+
 ## Studies 606–610
 
 * Check the [port tunnel coupling and shaft seals](sprint609.md) from both eye heights. Preserve the separate port inspection until a watertight route is identified.

@@ -49,7 +49,8 @@ checks['Orlop021']=(532,'Turbine escape','The climb to E is documented. The ladd
 checks['Hold020']=(540,'Port shaft escape','The port tunnel is isolated. Near N the passage lining blocks the trial route. At O the revised brine bank clears the trial casing. The intervening decks still have no proved opening.')
 checks['Lower002']=(541,'Cargo access','The grating over No. 1 allows a view down to the closed cover. No separate descent to this level has been established.')
 checks['Hold003']=(541,'Cargo access','The No. 2 cover blocks the descent. The loading rules do not locate an independent crew door at sea.')
-checks['Orlop006']=(556,'Specie room','A single swing on Plate V points into No. 3 hatch from the specie room. The hatch platform and its approach remain unverified.')
+checks['Orlop006']=(612,'Specie room','The room can be inspected separately. A single swing points into No. 3 hatch, but no landing or steps to the raised cover are verified.')
+visits['Orlop006']='SPECIE612'
 checks['Orlop026']=(559,'Aft cargo','The raised cover is visible from G. A separate way into the hold remains unconfirmed.')
 for key in ['Orlop027','Hold022']:
     checks[key]=(561,'Afterpeak tank','These elevations belong to one tank beneath the watertight G deck. Inspection access is unlocated.')

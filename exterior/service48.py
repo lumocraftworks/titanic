@@ -16,7 +16,7 @@ ROOMS=[
  (42,'Hospital attendants',147,151.6,3.88,6.52,6.52,149.5,80,0),
  (39,'Ship’s hospital',138.23,146.25,8.16,12.91,8.16,143.68,80,1240),
  (81,'Hospital side ward',146.25,WARD_END,8.16,12.91,8.16,148.24,80,0),
- (43,'Isolation ward',WARD_END,154.69,8.16,12.91,8.16,152.72,80,819)]
+ (43,'Isolation ward',WARD_END,154.69,9.70,12.91,9.70,150.84,80,819)]
 
 def rooms(nav,slab,block):
     nav['service48']=ROOMS
@@ -52,24 +52,34 @@ def rooms(nav,slab,block):
     end(147,3.88,6.52)
     end(151.6,3.88,6.52)
     end(146.25,8.16,12.91)
-    end(WARD_END,8.16,12.91)
+    # D passage widens at the foot. Return the isolation entrance
+    # beside the stair, leaving the row of lights and beds undisturbed.
+    from surgery613 import FOOT
+    end(WARD_END,10.92,12.91)
+    wall(10.92,150.14,WARD_END)
+    end(150.14,8.16,10.92)
+    wall(8.33,FOOT,154.69)
+    end(154.58,8.33,9.70)
     end(154.69,3.88,12.91)
     opening(3.88,151.6,154.69,153.14)
     paths.append([[-1.8,153.14,'j'],[3.5,153.14,'j'],[7.34,153.14,'d'],[7.34,139.22,'d']])
     for num,name,a,b,l,r,x,s,src,old in ROOMS:
-        opening(x,a,b,s)
+        if num==43:opening(x,150.14,b,s)
+        else:opening(x,a,150.14 if num==81 else b,s)
         if src==29:
             u=-5.9 if x<0 else 6.85
             walk((u,125.8),(u,s),(x,s),(x+(-1.43 if x<0 else 1.43),s))
         elif src==33:walk((6.85,132.55),(6.85,s),(9.64,s))
         elif src==79:walk((-9.17,s),(-11.2,s))
+        elif num==43:walk((7.34,s),(10.31,s),(10.31,153.145))
         else:walk((7.34,s),(x+(1.28 if x>7 else -1.28),s))
 
 def fit(part,table):
     for num,name,a,b,l,r,x,s,src,old in ROOMS:
         d=part('ServiceDoor',x,s,axis=(0,1))
         d.name='ServiceLeaf'
-        door(d,.9,2.04)
+        if num==43:d.medical613=True
+        door(d,.86 if num==43 else .9,2.04)
         leaves[-1].update(level='d',kind='public',label=name,turn=1 if x==l else -1)
         if num in (39,43,81,42):
             for u in ([139.9,144.68] if num==39 else [148.08] if num==42 else [(a+b)/2]):

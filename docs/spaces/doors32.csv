@@ -272,8 +272,8 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 271,PressLeaf,C-91 wardrobe,13.031,146.601,-4.477,,,Complete,"Storage only, shelves behind paired panels"
 272,PressLeaf,C-93 wardrobe,13.031,150.679,-4.449,,,Complete,"Storage only, shelves behind paired panels"
 273,PressLeaf,C-93 wardrobe,13.031,150.291,-4.449,,,Complete,"Storage only, shelves behind paired panels"
-274,PressLeaf,Starboard surgery wardrobe,8.869,157.111,-4.358,,,Complete,"Storage only, shelves behind paired panels"
-275,PressLeaf,Starboard surgery wardrobe,8.869,157.499,-4.358,,,Complete,"Storage only, shelves behind paired panels"
+274,PressLeaf,Starboard surgery wardrobe,10.294,152.326,-4.405,,,Complete,"Storage only, shelves behind paired panels"
+275,PressLeaf,Starboard surgery wardrobe,10.294,152.714,-4.405,,,Complete,"Storage only, shelves behind paired panels"
 276,PressLeaf,C-104 wardrobe,-6.491,66.101,-4.202,,,Complete,"Storage only, shelves behind paired panels"
 277,PressLeaf,C-104 wardrobe,-6.491,66.489,-4.202,,,Complete,"Storage only, shelves behind paired panels"
 278,PressLeaf,C-106 wardrobe,-6.491,71.451,-4.260,,,Complete,"Storage only, shelves behind paired panels"
@@ -401,7 +401,7 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 402,ServiceLeaf,Hospital attendants,6.520,149.500,-7.484,X1493,D080 D042,Partial,"Service threshold clear, fit inferred"
 403,ServiceLeaf,Ship’s hospital,8.160,143.680,-7.599,X1240,D080 D039,Partial,"Service threshold clear, fit inferred"
 404,ServiceLeaf,Hospital side ward,8.160,148.240,-7.517,X1494,D080 D081,Partial,"Service threshold clear, fit inferred"
-405,ServiceLeaf,Isolation ward,8.160,152.720,-7.447,X819,D080 D043,Partial,"Service threshold clear, fit inferred"
+405,ServiceLeaf,Isolation ward,9.700,150.840,-7.480,X819,D080 D043,Partial,"Infectious ward beside hospital stair, return and threshold fitted"
 406,ThirdFront,Third-class after entrance,-3.540,198.960,-4.049,X811,C070 C068,Partial,"Clear centre line, passage or furnishing unconfirmed"
 407,ThirdFront,Third-class after entrance,3.540,198.960,-4.049,X812,C070 C068,Partial,"Clear centre line, passage or furnishing unconfirmed"
 408,LampRoom,Lamp room,-7.990,0.000,-2.768,X800,C006 C011,Complete,Lamp room racks and two-sided threshold
@@ -611,7 +611,7 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 612,RoomLeaf,Starboard bath 89,11.750,142.760,-4.656,X570,C254 C256,Partial,"14b paired baths, WC openings and hardware inferred"
 613,RoomLeaf,C-91,8.330,146.180,-4.603,X571,C046 C257,Complete,Clear centre line and fitted adjoining space
 614,RoomLeaf,C-93,8.330,149.370,-4.578,X572,C046 C258,Complete,Clear centre line and fitted adjoining space
-615,RoomLeaf,Starboard surgery,8.330,152.600,-4.553,X573,C046 C259,Complete,Clear centre line and fitted adjoining space
+615,RoomLeaf,Starboard surgery,8.330,155.530,-4.531,X573,C046 C379,Partial,"Plate IV alley access, after entrance on 14b differs"
 616,RoomLeaf,Starboard WC 57,11.920,73.630,-4.481,X574,C217 C218,Partial,"14b paired baths, WC openings and hardware inferred"
 617,RoomLeaf,Starboard bath 57,11.180,74.940,-4.489,X575,C217 C219,Partial,"14b paired baths, WC openings and hardware inferred"
 618,RoomLeaf,Starboard WC 61,11.920,82.940,-4.582,X576,C224 C225,Partial,"14b paired baths, WC openings and hardware inferred"
@@ -1639,3 +1639,4 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1641,LowerLeaf,Hold · No. 5 auxiliary pump room,2.004,55.220,-21.350,X1869,Hold008 Hold026,Partial,"Plate V swing at F and Barrett 2033–34, 2111 in No. 5, size and hand fitted"
 1642,CoalSlide593,Hold · No. 4 after starboard bunker,10.820,70.659,-21.350,X1870,Hold010 Hold009,Partial,"Cavell 4194–4209, No. 4 after starboard bunker, slide size secondary, position fitted"
 1643,AfterAccess,Waiting room to surgery,0.000,200.520,-6.913,X1872,D067 D069,Partial,"Plate IV waiting room and surgery, Titanic diagram supports door, width and furniture fitted"
+1644,ServiceLeaf,Landing to surgery,9.700,155.530,-4.541,X1874,C379 C259,Partial,"Surgery door on exhibit 14b, shelf and swing fitted"

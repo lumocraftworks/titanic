@@ -142,7 +142,7 @@ def door(d,w,h,light=False,*,reverse=False,sill=.16):
             d.rod('iron',(w*.35,-.085,1),(w*.35-.13,-.085,1),.019,True)
     fixed=Parts(d.batches,'FixedJamb.'+d.name,d.section,d.origin,d.axis[:2])
     if light:glazed_leaf(d,w,h)
-    elif d.name=='AfterAccess':
+    elif d.name=='AfterAccess' or getattr(d,'medical613',False):
         # Allow for the rising D Deck under the open stair-hall leaves.
         d.box('deck',0,.035,.024,w,.065,h-.009)
     else:d.box('deck',0,.035,.015,w,.065,h)
@@ -152,6 +152,13 @@ def door(d,w,h,light=False,*,reverse=False,sill=.16):
         fixed.box('iron',0,.038,0,.58,.073,.004,True)
         fixed.box('chalk',-(w/2+.0235),.038,0,.023,.073,h+.06,True)
         fixed.box('chalk',0,.038,h+.028,.58,.073,.079,True)
+    elif getattr(d,'medical613',False):
+        # The forward hinge stands on the outboard face.
+        medical_pivot=.105
+        leaf['hingeX']=d.origin.x+medical_pivot
+        fixed.box('iron',0,0,0,w+.06,.14,.008,True)
+        for j in (-1,1):fixed.box('chalk',j*(w/2+.041),0,0,.042,.12,h+.024,True)
+        fixed.box('chalk',0,0,h+.024,w+.13,.12,.070,True)
     elif d.name=='AfterAccess':
         from medical608 import jamb
         medical_pivot=jamb(fixed,leaf,w,h)
@@ -167,10 +174,10 @@ def door(d,w,h,light=False,*,reverse=False,sill=.16):
     else:
         fixed.box('iron',0,.075,0,w+sill,.18,.035,True)
     for j in [-1,1]:
-        if d.name not in ('ChartLocker','LobbyLeaf','GrandLobby','AfterAccess') and (d.name not in ('ThirdSide','GrandEntry') or j<0):
+        if not getattr(d,'medical613',False) and d.name not in ('ChartLocker','LobbyLeaf','GrandLobby','AfterAccess') and (d.name not in ('ThirdSide','GrandEntry') or j<0):
             fixed.box('chalk',j*(w/2+.025),.057,0,.066,.13,h+.06,True)
         d.box('deck',j*(w/2-.052),.079,.067,.066,.033,h-.13,True)
-    if d.name not in ('ChartLocker','LobbyLeaf','GrandLobby','AfterAccess'):fixed.box('chalk',0,.064,h,w+.14,.162,.079,True)
+    if not getattr(d,'medical613',False) and d.name not in ('ChartLocker','LobbyLeaf','GrandLobby','AfterAccess'):fixed.box('chalk',0,.064,h,w+.14,.162,.079,True)
     for z in [.066,.75,h-.118]:
         d.box('deck',0,.079,z,w-.09,.04,.058,True)
     pivot=.065 if d.name in ('LobbyLeaf','GrandLobby') else .105

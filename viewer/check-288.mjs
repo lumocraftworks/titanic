@@ -17,7 +17,8 @@ const project=x=>154.69+(1853-x)/24.25
 assert(near(divider,project(1928),.01))
 for(const [num,gate,start,end] of [[81,'X1494',146.25,divider],[43,'X819',divider,154.69]]){
  const room=atlas.spaces.find(r=>r.id==='D0'+num)
- assert.deepEqual(room.box,[start,end,8.16,12.91])
+ assert.deepEqual(room.box,num===81?[start,150.14,8.16,12.91]:[start,end,9.70,12.91])
+ if(num===81)assert.deepEqual(room.returnBox,[150.14,end,10.92,12.91])
  assert.deepEqual(room.access,[gate])
  const [,,a,b]=nav.service48.find(([n])=>n===num)
  assert(a===start&&b===end)
@@ -29,11 +30,11 @@ assert(margin(1613,150.55)<0&&margin(1613,divider)>.81&&margin(1628,divider)>.51
 // Do not infer another subdivision without the passage in the drawing.
 // The unadjusted forward line would cut the neighbouring retaining lip.
 assert(margin(1594,project(1994))<-.05&&margin(1594,149)>.06)
-// Separate C and D estimates for the unbuilt surgery stair. The D
+// 613. Compare the previous projections to the refitted entrance. The D
 // projection crosses the C-93 berth. The C one meets the surgery doorway.
 const court=x=>156.30+(4204-x)*138.18/5566
 const surgery=atlas.links.find(l=>l.id==='X573')
-assert(surgery.spaces.includes('C259')&&surgery.points[0][1]>court(4368)&&surgery.points[0][1]<court(4290))
+assert(surgery.spaces.includes('C379')&&surgery.points[0][1]>court(4290))
 const c93=atlas.spaces.find(s=>s.id==='C258')
 assert.equal(c93.name,'C-93')
 assert(project(1992)>c93.box[0]&&project(1921)<c93.box[1])
@@ -47,8 +48,8 @@ const trips=[
  [[9.51,123.05],[11.68,123.05],[11.68,123.1]],
  [[-5.90,126.11],[-10.85,126.11],[-10.85,126.75]],
  [[-9.17,140.40],[-11.68,140.40],[-11.68,142.30]],
- [[7.34,148.24],[9.50,148.24],[9.50,150.55]],
- [[7.34,152.72],[9.50,152.72],[9.50,152.35]]
+ [[7.34,148.24],[9.50,148.24],[9.50,149.72],[11.70,149.72],[11.70,150.55]],
+ [[7.34,150.84],[10.31,150.84],[10.31,153.145]]
 ]
 for(const pts of trips)for(const rev of [false,true])for(const speed of [1,3,6]){
  const path=pts.map(([x,s])=>[x,s,'d'])
@@ -111,7 +112,7 @@ useDoorCollision(sys.blocks)
 for(const id of [1349,1354,1355,1356,1397,1510,1512,1526,1528,1613]){
  const [,,S,X,Z,,,D]=rows[id-1],s=+S,x=+X,z=+Z,hand=Math.sign(x)
  const inside=id===1613?12.865:s===123.1?13.290:13.255
- const u=id===1613?9.50:id===1397?-10.85:hand*11.68
+ const u=id===1613?11.70:id===1397?-10.85:hand*11.68
  assert(clear(u,-s,'d'),id)
  for(const height of (+D===.52||id===1613?[p.seated,p.standing]:[p.standing])){
    const eye=new Vector3(u,floor(u,-s,'d')+height,s)
@@ -124,8 +125,8 @@ for(const id of [1349,1354,1355,1356,1397,1510,1512,1526,1528,1613]){
 }
 useDoorCollision(null)
 console.log(views,'seated lower and standing upper and lower views')
-// Confirm the room divider still exists across its full run.
-for(const x of [8.5,10.5,12.35]){
+// 613 retains the outboard run of the divider, beyond the ward return.
+for(const x of [11.15,11.70,12.35]){
  const ray=s=>new Vector3(x,floor(x,-divider,'d')+1.50,s)
  for(const j of [-1,1]){
    const hit=cast(ray(divider+j*.2),ray(divider-j*.2))[0]

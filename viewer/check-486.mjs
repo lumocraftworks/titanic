@@ -140,7 +140,10 @@ for(const {d,v} of list){
 }
 assert(controls.every(c=>c.verified))
 // Rehanding the starboard wardrobe entrances in 494 brings one more room within range.
-assert.deepEqual([distant,sweeps],[14,48508])
+// 613. The surgery entrance now opens onto the landing. Both
+// fixtures moved beyond this 1.4 m sample. Check the frame in 613.
+assert(!list.find(({d})=>d.label==='Starboard surgery').v.length)
+assert.deepEqual([distant,sweeps],[15,48327])
 console.log('486 · C Deck',{doors:list.length,distant,sweeps})
 
 // Extend the same check to identified second-class cabin groups.

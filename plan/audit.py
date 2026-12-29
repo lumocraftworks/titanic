@@ -25,6 +25,10 @@ record('F024 F026 F027 F028 F032 F033 F034 F035 F036 F037 F038 F075 F076 F077','
 record('F025','basin','SB87–89 S33','depth and ladder positions inferred','30 × 14 ft','9.144 × 4.2672 m',walk=False)
 record('D057 D068 D070','third-class after landing','D plate S35 S608','return dimensions and partitions provisional',walk=False)
 record('D067 D069','third-class waiting room and surgery','Plate IV S608','geometry and equipment fitted, basin and cupboard use uncertain',walk=False)
+clinical613='C259 C379 D043 D080 D081'
+record(clinical613,'hospital stair and landings','14b Plate IV S288 S613',
+       'ward returns, alley entrance, step count, width, absolute positions and furniture provisional')
+for key in clinical613.split():reviews[key][-2:]=['2026-12-29','2026-12-29']
 record('C069 C070 C071 C072 C073 C074 C336 C337 C338','third-class public rooms and entrances','14b S34','stair return dimensions, furniture and swings inferred')
 record('C006','lamp room','14b S11 S33','outboard lining and lamp inventory inferred')
 record('Boat040','gym opening and apparatus study','SB90 S16 S18 S31',

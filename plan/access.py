@@ -21,7 +21,7 @@ LIMITS=dict(zip('^ABCDEFGHJKLMNOP$', [START]+[round(START+v*FT,4) for v in accum
 # The additional D tunnel door is separate.
 DOORS={'C':'0010','D':'1010','E':'1000','F':'1020','G':'1000',
        'H':'1020','J':'1020','K':'1002','L':'1002','M':'1012','N':'1112','O':'1001'}
-LEVELS={'Bunker':'G','ForeLower':'Lower','Cargo':'Hold','AftStore':'Orlop','Motor':'Orlop','Mail':'Orlop','Peak':'Orlop','Baggage':'Orlop','Pipe':'Tunnel','CourtE':'E','Gallery':'F','Racquet':'G','Bath':'F',**dict.fromkeys('T','Boat'),'A':'A',
+LEVELS={'Bunker':'G','ForeLower':'Lower','Cargo':'Hold','AftStore':'Orlop','Motor':'Orlop','Specie':'Orlop','Mail':'Orlop','Peak':'Orlop','Baggage':'Orlop','Pipe':'Tunnel','CourtE':'E','Gallery':'F','Racquet':'G','Bath':'F',**dict.fromkeys('T','Boat'),'A':'A',
         **dict.fromkeys('WL','C'),**dict.fromkeys('UdV','D'),
         **dict.fromkeys('EewkNz','E'),**dict.fromkeys('fhlm','F'),**dict.fromkeys('gin','G'),
         **dict(zip('12345678','EDCBACBF')),
@@ -34,7 +34,7 @@ def connections(q,nav,layout):
     def point(level,s,x):
         return [LEVELS.get(level,level),s,x,level]
     for name,low,high,c,a,b,w,*axis in nav['stairs']:
-        if low=='ER' or name in ('Oil stores descent','Workshop descent') or name.startswith(('Engineers ','Provisions')) or name in ('Mail stair','Mail handling','Baggage handling','Court return','Crew mess stair'):continue
+        if name=='Hospital' or low=='ER' or name in ('Oil stores descent','Workshop descent') or name.startswith(('Engineers ','Provisions')) or name in ('Mail stair','Mail handling','Baggage handling','Court return','Crew mess stair'):continue
         if name in ('Baths upper','Linen service','Galley staff'):continue
         if name=='Baths':
             # X101 is the complete E–F stair, including its change of direction.

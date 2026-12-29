@@ -20480,31 +20480,31 @@
    "box": [
     151.6,
     154.69,
-    8.16,
+    9.7,
     12.91
    ],
    "strip": [
     [
+     150.14,
+     9.7,
+     10.92,
+     -7.4564
+    ],
+    [
      151.6,
-     8.16,
+     9.7,
+     10.92,
+     -7.4299
+    ],
+    [
+     151.6001,
+     9.7,
      12.91,
      -7.4299
     ],
     [
-     152.63,
-     8.16,
-     12.91,
-     -7.422
-    ],
-    [
-     153.66,
-     8.16,
-     12.91,
-     -7.4141
-    ],
-    [
      154.69,
-     8.16,
+     9.7,
      12.91,
      -7.4062
     ]
@@ -20513,7 +20513,13 @@
    "access": [
     "X819"
    ],
-   "grade": "inquiry · comparative D plan · fit inferred"
+   "grade": "1911 Plate IV and exhibit 14b · stair documented · partitions and landings fitted",
+   "returnBox": [
+    150.14,
+    151.6,
+    9.7,
+    10.92
+   ]
   },
   {
    "id": "D044",
@@ -51823,45 +51829,27 @@
    "box": [
     151.92,
     157.8,
-    8.33,
+    9.7,
     13.57
    ],
    "strip": [
     [
      151.92,
-     8.33,
+     9.7,
      13.57,
      -4.5318
     ],
     [
-     153.39,
-     8.33,
-     13.57,
-     -4.5205
-    ],
-    [
-     154.86,
-     8.33,
-     13.57,
-     -4.5093
-    ],
-    [
-     156.33,
-     8.33,
-     13.57,
-     -4.498
-    ],
-    [
      157.8,
-     8.33,
+     9.7,
      13.57,
      -4.4867
     ]
    ],
    "access": [
-    "X573"
+    "X1874"
    ],
-   "grade": "14b · arrangement inferred",
+   "grade": "1911 Plate IV and exhibit 14b · stair documented · partitions and landings fitted",
    "group": "D038"
   },
   {
@@ -58108,69 +58096,33 @@
      -7.663
     ],
     [
-     139.7264,
+     150.14,
      6.52,
      8.16,
-     -7.6438
+     -7.4564
     ],
     [
-     141.2227,
+     150.1401,
      6.52,
-     8.16,
-     -7.6181
+     9.7,
+     -7.4564
     ],
     [
-     142.7191,
+     151.5,
      6.52,
-     8.16,
-     -7.591
+     9.7,
+     -7.4317
     ],
     [
-     144.2155,
+     151.5001,
      6.52,
-     8.16,
-     -7.5638
-    ],
-    [
-     145.7118,
-     6.52,
-     8.16,
-     -7.5367
-    ],
-    [
-     147.2082,
-     6.52,
-     8.16,
-     -7.5095
-    ],
-    [
-     148.7045,
-     6.52,
-     8.16,
-     -7.4824
-    ],
-    [
-     150.2009,
-     6.52,
-     8.16,
-     -7.4552
-    ],
-    [
-     151.6973,
-     6.52,
-     8.16,
-     -7.4291
-    ],
-    [
-     153.1936,
-     6.52,
-     8.16,
-     -7.4176
+     8.33,
+     -7.4317
     ],
     [
      154.69,
      6.52,
-     8.16,
+     8.33,
      -7.4062
     ]
    ],
@@ -58181,9 +58133,22 @@
     "X1240",
     "X1493",
     "X1494",
-    "X1495"
+    "X1495",
+    "X1873"
    ],
-   "grade": "inquiry · comparative D plan · fit inferred"
+   "grade": "1911 Plate IV and exhibit 14b · stair documented · partitions and landings fitted",
+   "returnBox": [
+    150.14,
+    151.5,
+    8.16,
+    9.7
+   ],
+   "aftBox": [
+    151.5,
+    154.69,
+    8.16,
+    8.33
+   ]
   },
   {
    "id": "D081",
@@ -58192,7 +58157,7 @@
    "kind": "S",
    "box": [
     146.25,
-    151.6,
+    150.14,
     8.16,
     12.91
    ],
@@ -58204,26 +58169,20 @@
      -7.5269
     ],
     [
-     147.5875,
+     150.14,
      8.16,
      12.91,
-     -7.5027
+     -7.4564
     ],
     [
-     148.925,
-     8.16,
+     150.1401,
+     10.92,
      12.91,
-     -7.4784
-    ],
-    [
-     150.2625,
-     8.16,
-     12.91,
-     -7.4541
+     -7.4564
     ],
     [
      151.6,
-     8.16,
+     10.92,
      12.91,
      -7.4299
     ]
@@ -58232,7 +58191,13 @@
    "access": [
     "X1494"
    ],
-   "grade": "inquiry · comparative D plan · fit inferred"
+   "grade": "1911 Plate IV and exhibit 14b · stair documented · partitions and landings fitted",
+   "returnBox": [
+    150.14,
+    151.6,
+    10.92,
+    12.91
+   ]
   },
   {
    "id": "D082",
@@ -68151,6 +68116,57 @@
     "X1869"
    ],
    "grade": "Plate V and Barrett · stepped room below coal · steam valve location within room fitted"
+  },
+  {
+   "id": "C379",
+   "deck": "C",
+   "name": "Hospital stair and landing",
+   "kind": "R",
+   "box": [
+    151.92,
+    157.8,
+    8.33,
+    9.7
+   ],
+   "strip": [
+    [
+     151.92,
+     8.33,
+     9.7,
+     -4.5318
+    ],
+    [
+     153.39,
+     8.33,
+     9.7,
+     -4.5205
+    ],
+    [
+     154.86,
+     8.33,
+     9.7,
+     -4.5093
+    ],
+    [
+     156.33,
+     8.33,
+     9.7,
+     -4.498
+    ],
+    [
+     157.8,
+     8.33,
+     9.7,
+     -4.4867
+    ]
+   ],
+   "doors": [],
+   "access": [
+    "X573",
+    "X1873",
+    "X1874"
+   ],
+   "grade": "1911 Plate IV and exhibit 14b · stair documented · partitions and landings fitted"
   }
  ],
  "links": [
@@ -80413,15 +80429,15 @@
    "points": [
     [
      "C",
-     152.6,
+     155.53,
      8.33
     ]
    ],
    "width": 0.86,
-   "grade": "model · 14b · inferred",
+   "grade": "1911 Plate IV alley leaf · 14b entrance differs · fitted",
    "spaces": [
     "C046",
-    "C259"
+    "C379"
    ]
   },
   {
@@ -84980,12 +84996,12 @@
    "name": "Isolation ward",
    "kind": "door",
    "width": 0.94,
-   "grade": "model · comparative service fit inferred",
+   "grade": "Plate IV infectious ward · return and threshold fitted",
    "points": [
     [
      "D",
-     152.72,
-     8.16,
+     150.84,
+     9.7,
      "d"
     ]
    ],
@@ -105075,6 +105091,50 @@
    "width": 0.78,
    "face": "s",
    "grade": "1911 Plate IV and Titanic medical comparison · interconnecting door · width and station fitted"
+  },
+  {
+   "id": "X1873",
+   "kind": "flight",
+   "name": "Hospital",
+   "spaces": [
+    "D080",
+    "C379"
+   ],
+   "points": [
+    [
+     "D",
+     151.5,
+     9.015,
+     "d"
+    ],
+    [
+     "C",
+     154.38,
+     9.015,
+     "C"
+    ]
+   ],
+   "width": 1.24,
+   "grade": "1911 Plate IV and 14b · connecting stair · ends fitted"
+  },
+  {
+   "id": "X1874",
+   "kind": "door",
+   "name": "Landing to surgery",
+   "spaces": [
+    "C379",
+    "C259"
+   ],
+   "points": [
+    [
+     "C",
+     155.53,
+     9.7,
+     "C"
+    ]
+   ],
+   "width": 0.86,
+   "grade": "14b · surgery off landing · fitted"
   }
  ]
 }

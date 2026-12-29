@@ -49,7 +49,9 @@ for(const [l,n,s,m] of [[.001,61,6.70,52],[-3,121,9.401,72]]){
    for(const [name,y] of ray(X,S)){
      const lid=S>front&&S<back&&Math.abs(X)<r&&y<=q.levels.Mail+q.cover594[0]+.00001&&
        ['shell.Hold3.deck','well.Hold3.iron'].includes(name)
-     assert(lid||y< -16.37||y> -14.20,[X,S,name,y])
+     const enclosure=S>=6.72&&S<front&&X>=0&&X<r&&
+       /^(shell[.]Specie612[.](deck|chalk)|well[.]Specie(Rack)?612[.](deck|iron))$/.test(name)
+     assert(enclosure||lid||y< -16.37||y> -14.20,[X,S,name,y])
    }
    count++
  }

@@ -47,5 +47,5 @@ for(let i=0;i<47;i++){
 results.sort((a,b)=>b.net-a.net||a.mask-b.mask)
 const saving=[...embedded.values()].reduce((v,r)=>v+r.saved,0)
 assert.deepEqual(results[0],{mask:2**34,net:4133,used:1})
-assert.equal(saving,4425)
+assert.equal(saving,4407)
 console.log('Room door trials',results.slice(0,2),embedded,saving)

@@ -66,7 +66,8 @@ for(let i=1;i<=4;i++){
  const brake=part(area+'.Detail.Brake.'+i+'.iron','fine-'+area)
  assert(new Box3().setFromObject(assembly).intersectsBox(new Box3().setFromObject(brake)))
 }
-for(const area of ['bridge','after'])part(area+'.Detail.WelinBed.iron','fine-'+area)
+// These boat-deck supports belong in the upper half of each split pack.
+for(const area of ['bridge','after'])part(area+'.Detail.WelinBed.iron','fine-'+area+'-high')
 for(const area of ['well','stern'])part(area+'.Detail.DrainFrame.port','fine-'+area)
 part('bow.Detail.SteamBranch.iron','fine-bow')
 console.log('Passed',probes,'D/E mesh heights, five starts at three speeds, private door handedness, winches and regional fittings')

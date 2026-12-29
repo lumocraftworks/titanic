@@ -54,13 +54,13 @@
     "id": "Orlop006",
     "name": "Specie room",
     "deck": "Orlop",
-    "survey": "No walking area",
+    "survey": "Separate route sample",
     "pending": true,
     "next": "Verify the No. 3 hatch landing, grating and single door on a Titanic Orlop drawing",
-    "visit": null,
-    "study": 556,
+    "visit": "SPECIE612",
+    "study": 612,
     "kind": "Specie room",
-    "observation": "A single swing on Plate V points into No. 3 hatch from the specie room. The hatch platform and its approach remain unverified."
+    "observation": "The room can be inspected separately. A single swing points into No. 3 hatch, but no landing or steps to the raised cover are verified."
   },
   {
     "id": "Orlop007",

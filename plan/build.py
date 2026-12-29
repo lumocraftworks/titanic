@@ -2042,6 +2042,27 @@ assert len(links)==1871
 links.append(dict(id='X1872',kind='door',name=leaf608['label'],spaces=['D067','D069'],
     points=[['D',round(leaf608['s'],3),0,'V']],width=leaf608['w'],face='s',
     grade='1911 Plate IV and Titanic medical comparison · interconnecting door · width and station fitted'))
+# 613. Separate the upper landing from the treatment room. Keep the
+# fitted alley entrance and assign its original ID to the landing.
+_,lo,hi,x,u,v,w=next(f for f in nav['stairs'] if f[0]=='Hospital')
+fit282(259,(151.92,157.80,9.70,13.57),deck='C')
+fit282(80,(138.23,154.69,6.52,8.16),(150.14,u,8.16,9.70),(u,154.69,8.16,8.33),deck='D')
+fit282(81,(146.25,150.14,8.16,12.91),(150.14,151.60,10.92,12.91),deck='D')
+fit282(43,(151.60,154.69,9.70,12.91),(150.14,151.60,9.70,10.92),deck='D')
+add('C',151.92,157.8,8.33,9.70,'R','Hospital stair and landing')
+assert 'C379' not in byid
+spaces[-1]['id']='C379'
+byid['C379']=spaces[-1]
+for ident in ['D080','D081','D043','C379','C259']:
+    byid[ident]['grade']='1911 Plate IV and exhibit 14b · stair documented · partitions and landings fitted'
+assert links[572]['id']=='X573'
+links[572].update(spaces=['C046','C379'],name='Starboard surgery',grade='1911 Plate IV alley leaf · 14b entrance differs · fitted')
+links[818].update(grade='Plate IV infectious ward · return and threshold fitted')
+links.append(dict(id='X1873',kind='flight',name='Hospital',spaces=['D080','C379'],
+    points=[['D',u,x,lo],['C',v,x,hi]],width=w,grade='1911 Plate IV and 14b · connecting stair · ends fitted'))
+leaf613,=[d for d in nav['leaves'] if d.get('gate613')]
+links.append(dict(id='X1874',kind='door',name=leaf613['label'],spaces=['C379','C259'],
+    points=[['C',round(leaf613['s'],3),9.70,'C']],width=leaf613['w'],grade='14b · surgery off landing · fitted'))
 # 545. Preserve the cabin contour and step into the lane beside No. 5.
 # E071 is the portion of the stair threshold between the alley and lobby.
 cabin543=byid['E069']

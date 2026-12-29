@@ -156,7 +156,7 @@ def layout(p,casing):
         else:baths407.pair(cell,door,(baths407.WC89,baths407.B89))
         outer(145.5,148.69,98 if even else 91)
         outer(148.69,151.92,100 if even else 93)
-        outer(151.92,157.8,102 if even else 'surgery')
+        outer(151.92,157.8,102 if even else 'surgery',None if even else 155.53)
     u,v,w=p['crossings']
     g=p['crossWidth']/2
     for k in (-1,1):
@@ -281,7 +281,14 @@ def build(q,nav,floor,wall,box):
         if kind!='V':
             # The forward Grand slab already spans the inner strip.
             if not (a>=48 and b<=52.62 and 6.45<=abs(l)<=9.38 and 6.45<=abs(r)<=9.38):
-                floor('C',a,b,l,r)
+                if name=='Starboard surgery':
+                    # The first risers fit below C-93. Open the
+                    # upper part of the flight only, inside the lobby.
+                    from surgery613 import CUT,TOP,OUT
+                    floor('C',a,CUT,l,r)
+                    floor('C',CUT,TOP,OUT,r)
+                    floor('C',TOP,b,l,r)
+                else:floor('C',a,b,l,r)
             box('shell','chalk',(l+r)/2,(a+b)/2,q.levels['C']+2.537,r-l,b-a,.05)
         if name=='Starboard maids and valets station':
             # 396. Carry the saloon forward around the casing, keeping

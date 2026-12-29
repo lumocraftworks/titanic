@@ -72,6 +72,15 @@ def study(nav):
         def fixed(style,x,s,w,h,sign,axis,*,aft=None):
             nav['fit28'].append([name,style,x,s,w,h,sign,axis])
             nav['obstacles'].append(['C',s-h/2,s+(h/2 if aft is None else aft),x-w/2,x+w/2])
+        if name=='Starboard surgery':
+            # Restore the landing. Keep the desk, bed and seat beside
+            # the outer wall. Move the press and basin into the surgery.
+            fixed('Desk',13.19,152.59,.56,1.14,-1,0)
+            fixed('Seat',13.225,157.455,.49,.49,-1,0)
+            fixed('Press',10.11,152.52,.51,.79,1,0)
+            fixed('Bed',13.05,154.86,.84,1.97,-1,0)
+            fixed('Basin',10.10,153.66,.44,.64,1,0)
+            return
         if name in baths423.FITS:
             fixed(*baths423.FITS[name])
             return
@@ -631,6 +640,7 @@ def furnish(nav,batches,deck):
     # Threshold plates and door stops. Leave the swing clear in inspection mode.
     for _,s,x,width,name,axis in nav['roomDoors']+[nav['link410'],nav['link411'],nav['link415'],nav['link419'],nav['link423'],*nav['links431']]:
         d=Parts(batches,'PassageTrim',zone(s),(x,s,deck(x,s,'C')),(0,1) if axis=='x' else (1,0))
+        if name=='Starboard surgery':width+=.184
         d.box('buff',0,0,.003,width,.145,.009,True)
         for j in [-1,1]:
             for z in [.24,1.83]:

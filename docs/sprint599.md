@@ -8,7 +8,7 @@
 
 The [earlier comparison](sprint592.md) included B Deck washstands and beds. This one adds single bedsteads, parlour suite beds, C Deck beds and third-class basins. We [priced each family](whole495.csv), then tested [126 selections in 17 files](berth599.csv). Both decoders must put every byte back in place. The baseline is the best independent treatment already measured for each file, including earlier fittings in the same room.
 
-Ten files improve by **11,580 bytes** in total. The biggest single improvement is 3,283 bytes in the bridge B7 file. The bridge B5 file illustrates why the earlier comparison matters. Isolating the bedsteads appears to save 1,077 bytes there, yet the previous option already saves 2,657. The two alternatives cannot both be counted.
+After the [No. 3 grating](sprint615.md) changed the well file, ten files improve by **10,067 bytes** in total. The biggest single improvement is 3,283 bytes in the bridge B7 file. The bridge B5 file illustrates why the earlier comparison matters. Isolating the bedsteads appears to save 1,077 bytes there, yet the previous option already saves 2,657. The two alternatives cannot both be counted.
 
 ## Would sharing help?
 

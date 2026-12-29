@@ -204,7 +204,7 @@ X512,Moving assembly,C,143.445,-8.33,Port WC 96,C045 C208,model · 14b · inferr
 X513,Moving assembly,C,144.815,-8.33,Port bath 96,C045 C209,model · 14b · inferred,555,RoomLeaf,,No reflected match
 X514,Moving assembly,C,146.18,-8.33,C-98,C045 C210,model · 14b · inferred,556,RoomLeaf,X571,Matching families
 X515,Moving assembly,C,149.37,-8.33,C-100,C045 C211,model · 14b · inferred,557,RoomLeaf,X572,Matching families
-X516,Moving assembly,C,152.6,-8.33,C-102,C045 C212,model · 14b · inferred,558,RoomLeaf,X573,Matching families
+X516,Moving assembly,C,152.6,-8.33,C-102,C045 C212,model · 14b · inferred,558,RoomLeaf,,No reflected match
 X517,Moving assembly,C,73.19,-10.64,Port bath lobby 64,C176 C179,model · 14b · inferred,559,RoomLeaf,X520,Matching families
 X518,Moving assembly,C,73.19,-9.36,Port wardrobe 64 fore,C176 C177,model · 14b · inferred,560,RoomLeaf,X519,Matching families
 X519,Moving assembly,C,73.19,9.36,Starboard wardrobe 57 fore,C214 C215,model · 14b · inferred,561,RoomLeaf,X518,Matching families
@@ -261,7 +261,7 @@ X569,Moving assembly,C,144.69,12.42,Starboard WC 89,C256 C255,model · 14b · in
 X570,Moving assembly,C,142.76,11.75,Starboard bath 89,C254 C256,model · 14b · inferred,612,RoomLeaf,,No reflected match
 X571,Moving assembly,C,146.18,8.33,C-91,C046 C257,model · 14b · inferred,613,RoomLeaf,X514,Matching families
 X572,Moving assembly,C,149.37,8.33,C-93,C046 C258,model · 14b · inferred,614,RoomLeaf,X515,Matching families
-X573,Moving assembly,C,152.6,8.33,Starboard surgery,C046 C259,model · 14b · inferred,615,RoomLeaf,X516,Matching families
+X573,Moving assembly,C,155.53,8.33,Starboard surgery,C046 C379,1911 Plate IV alley leaf · 14b entrance differs · fitted,615,RoomLeaf,,No reflected match
 X574,Moving assembly,C,73.63,11.92,Starboard WC 57,C217 C218,14b · inferred lobby threshold,616,RoomLeaf,X525,Matching families
 X575,Moving assembly,C,74.94,11.18,Starboard bath 57,C217 C219,14b · inferred lobby threshold,617,RoomLeaf,X526,Matching families
 X576,Moving assembly,C,82.94,11.92,Starboard WC 61,C224 C225,14b · inferred lobby threshold,618,RoomLeaf,X527,Matching families
@@ -443,7 +443,7 @@ X809,Moving assembly,C,181.72,-7.25,After stair approach,C064 C062,model,1357,Pa
 X810,Moving assembly,C,181.72,7.25,After stair approach,C064 C063,model,1370,Panel55,X809,Matching families
 X811,Moving assembly,C,198.96,-3.54,Third-class after entrance,C070 C068,model,406,ThirdFront,X812,Matching families
 X812,Moving assembly,C,198.96,3.54,Third-class after entrance,C070 C068,model,407,ThirdFront,X811,Matching families
-X819,Moving assembly,D,152.72,8.16,Isolation ward,D080 D043,model · comparative service fit inferred,405,ServiceLeaf,,No reflected match
+X819,Moving assembly,D,150.84,9.7,Isolation ward,D080 D043,Plate IV infectious ward · return and threshold fitted,405,ServiceLeaf,,No reflected match
 X822,Moving assembly,D,193.03,-1.46,Second-class cabin · port inner forward,D085 D201,Comparative D plate · cross passage entrance · axis and swing estimated,1534,TandemLeaf331,,No reflected match
 X823,Moving assembly,D,193.03,2.235,Second-class cabin · starboard inner forward,D085 D202,Comparative D plate · cross passage entrance · axis and swing estimated,1535,TandemLeaf331,,No reflected match
 X824,Moving assembly,E,-4.2,-2.93,Seamen’s quarters,E006 E005,Inquiry · 44 seamen · comparative E · partition and paired berths inferred,970,LowerLeaf,,No reflected match
@@ -1059,3 +1059,4 @@ X1868,Moving assembly,Hold,89.87000274658203,2.003999948501587,Hold · No. 3 aux
 X1869,Moving assembly,Hold,55.220001220703125,2.003999948501587,Hold · No. 5 auxiliary pump room,Hold008 Hold026,Plate V · passage swing at F · width and hinge fitted,1641,LowerLeaf,,No reflected match
 X1870,Moving assembly,Hold,70.7328,10.819999694824219,Hold · No. 4 after starboard bunker,Hold010 Hold009,Cavell 4194–4209 · bunker and access attested · outer boiler alignment and slide fitted,1642,CoalSlide593,,No reflected match
 X1872,Moving assembly,D,200.52,0,Waiting room to surgery,D067 D069,1911 Plate IV and Titanic medical comparison · interconnecting door · width and station fitted,1643,AfterAccess,,Centreline
+X1874,Moving assembly,C,155.53,9.7,Landing to surgery,C379 C259,14b · surgery off landing · fitted,1644,ServiceLeaf,,No reflected match

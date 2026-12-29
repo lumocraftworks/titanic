@@ -91,7 +91,7 @@ X815,1,open edge,First-class reception room wing · port,65.15,-5.0,D016 D015,,y
 X816,1,open edge,First-class reception room wing · starboard,65.15,5.0,D017 D015,,yes,Study 377 · open room division at casing end · comparative plan
 X817,1,open edge,First-class dining entrance · port,80.15,-5.0,D019 D021,,yes,Study 377 · open room division at casing end · comparative plan
 X818,1,open edge,First-class dining entrance · starboard,80.15,5.0,D020 D021,,yes,Study 377 · open room division at casing end · comparative plan
-X819,1,door,Isolation ward,152.72,8.16,D080 D043,405,yes,model · comparative service fit inferred
+X819,1,door,Isolation ward,150.84,9.7,D080 D043,405,yes,Plate IV infectious ward · return and threshold fitted
 X820,1,review,Superseded cabin-bank mark · use X1701,187.495,-4.25,D051 D049,,no,Study 372 · passage entrance replaces former cabin estimate
 X821,1,review,Superseded cabin-bank mark · use X1708,187.495,4.25,D052 D050,,no,Study 372 · passage entrance replaces former cabin estimate
 X822,1,door,Second-class cabin · port inner forward,193.03,-1.46,D085 D201,1534,yes,Comparative D plate · cross passage entrance · axis and swing estimated
@@ -292,3 +292,4 @@ X1739,1,door,Third-class inner pair · starboard aft,215.75,2.48,D058 D210,1544,
 X1740,1,door,Third-class aft bath · port,210.45,-2.3,D058 D211,1545,yes,Access trial · lateral opening and hinge side inferred
 X1741,1,door,Third-class aft bath · starboard,210.45,2.3,D058 D212,1546,yes,Access trial · lateral opening and hinge side inferred
 X1872,1,door,Waiting room to surgery,200.52,0,D067 D069,1643,yes,1911 Plate IV and Titanic medical comparison · interconnecting door · width and station fitted
+X1873,1,flight,Hospital,151.5,9.015,D080 C379,,yes,1911 Plate IV and 14b · connecting stair · ends fitted

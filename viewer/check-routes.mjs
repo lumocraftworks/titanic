@@ -216,6 +216,7 @@ roundTrip([[9.6,6.22,'U'],[8.5,6.22,'U'],[8.5,9.45,'U']])
 roundTrip([[-4.12,6.22,'U'],[4.12,6.22,'U'],[4.12,-1,'U'],[5.1829,-1,'U'],[5.1829,-5.46,'E']])
 roundTrip([[-3.54,196,'C'],[-3.54,202,'C'],[3.54,202,'C'],[3.54,196,'C']])
 for(const [idx,[name,lo,hi,center,u,v,width,cross]] of nav.stairs.entries())
+if(name!=='Hospital') // Appended below to preserve recorded trace IDs.
 for(const offset of (nav.divided.includes(idx)?[-1,-.8,.8,1]:[0,-.12,.12])){
  const x=center+offset
  const d=Math.sign(v-u)*.32
@@ -632,6 +633,12 @@ roundTrip([[-9.65,134.27,'EP'],[-9.65,140.11,'EP'],[-12.78,140.11,'EP']])
 // 608. Cross the medical partition, returning through the other hall door.
 const axis608=q.lower.aftRooms[2],join608=nav.leaves.find(d=>d.gate608==='X1872').s
 roundTrip([[-axis608,202.60,'V'],[-axis608,join608,'V'],[axis608,join608,'V'],[axis608,202.60,'V']])
+// 612. Both routes stay inside the closed specie room.
+for(const path of nav.specie612)roundTrip(path)
+// 613. Staff flight and both doors off its landing.
+for(const x of [9.015,8.895,9.135])roundTrip([[x,151.18,'d'],[x,154.70,'C']])
+roundTrip([[7.34,150.84,'d'],[9.015,150.84,'d'],[9.015,155.53,'C'],[11.38,155.53,'C']])
+roundTrip([[7.68,155.53,'C'],[11.38,155.53,'C']])
 results()
 if(process.argv.includes('--map'))(await import('./route-map.mjs')).drawRoutes(traces)
 if(process.argv.includes('--survey')){

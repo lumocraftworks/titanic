@@ -1,4 +1,4 @@
-"""Fore well No. 2. Read, figs 8–9. Open ventilation slots, no walk.
+"""Fore well Nos. 2 and 3. Read, figs 8–11. Open ventilation slots, no walk.
 Local x to starboard, y forward. All plate and fitting gauges estimated.
 """
 from math import sin,cos,pi,sqrt
@@ -13,7 +13,7 @@ def rim(a,b,inset):
              v*(b-R)+(R-inset)*sin((j+k/6)*pi/2))
             for j,(u,v) in enumerate([(1,1),(-1,1),(-1,-1),(1,-1)]) for k in range(7)]
 
-def cover(d,f,a,b,H):
+def cover(d,f,a,b,H,bunker=False):
     def crown(x):
         return RISE*(1-abs(x)/a)
     def plate(m,l,r,p,q,z,h,near=False):
@@ -46,36 +46,42 @@ def cover(d,f,a,b,H):
     band('port',[(-.024,H-.046),(-.024,H),(0,H),(0,H-.046)],True)
     band('iron',[(TRIM,H-.043),(TRIM,H),(.072,H),(.072,H-.043)])
 
-    # Three beams. A joint halfway along the opening and one extra
-    # support under the centre of each bank of boards.
+    # Fig. 11 puts the No. 3 joint one-third of the way back. Fit a
+    # bearer there and another under the longer bank. Keep No. 2 intact.
     length=b-TRIM
-    for y in (-length/2,0,length/2):
+    joint=length/3 if bunker else 0
+    for y in ((-joint,joint) if bunker else (-length/2,0,length/2)):
         plate('iron',-a+TRIM,a-TRIM,y-.031,y+.031,H-.133,.133)
     # Aft reinforcement follows the length and height ratios in fig. 8.
-    f.box('iron',0,-b-.014,.257,4.67,.028,.102,True)
-    f.box('iron',0,-b-.071,.257,4.67,.114,.018,True)
+    if not bunker:
+        f.box('iron',0,-b-.014,.257,4.67,.028,.102,True)
+        f.box('iron',0,-b-.071,.257,4.67,.114,.018,True)
     field=a-TRIM
     pitch=field*.20
     edge=4*pitch
-    for sign in (-1,1):
+    for p,q in [(-length,joint),(joint,length)]:
         for i in range(8):
             x=(i-3.5)*pitch
-            y=sign*length/2
+            y=(p+q)/2
             plate('deck',x-pitch/2+.003,x+pitch/2-.003,
-                  y-length/2+.004,y+length/2-.004,H,SEAT)
-            # Circular end marks in fig. 9, represented as lifting eyes.
+                  p+.004,q-.004,H,SEAT)
+            # Circular end marks in figs 9 and 11, represented as lifting eyes.
             for j in (-1,1):
                 u=x-j*(pitch/2-.085)
-                v=y+j*(length/2-.085)
+                v=y+j*((q-p)/2-.085)
                 z=H+SEAT+crown(u)
                 f.rod('iron',(u,v,z-.002),(u,v,z+.003),.039,True,12)
                 f.rod('deck',(u,v,z+.003),(u,v,z+.006),.028,True,12)
-    # Gratings on both outside edges. Six columns, 24 rows per half.
+    # Both gratings sit outboard of the board field.
     # Interlock longitudinal and transverse bars at different depths.
     def extent(u,side,other):
         t=max(0,u-side+R)
         return other-R+sqrt(max(0,(R-TRIM)**2-t*t))
     for side in (-1,1):
+        if bunker:
+            from grate615 import grate
+            grate(d,a,b,side,H,crown,edge,field,length)
+            continue
         for j in range(7):
             x=edge+j*pitch/6
             l,r=max(edge,x-.025),min(field,x+.025)
@@ -89,7 +95,7 @@ def cover(d,f,a,b,H):
     # The bars rigged in heavy weather are omitted. Show the securing
     # points on the long sides and keep short cleat intervals on all faces.
     for sign in (-1,1):
-        for end,r,n in ((False,b,17),(True,a,19)):
+        for end,r,n in ((False,b,11 if bunker else 17),(True,a,19)):
             for j in range(n):
                 t=(r-.19)*(2*j/(n-1)-1)
                 def pt(delta,h):
@@ -97,6 +103,6 @@ def cover(d,f,a,b,H):
                     return x,y,H+crown(x)+h
                 f.girder('iron',pt(0,-.18),pt(.072,-.046),.046,.042,True)
                 f.girder('port',pt(.048,-.045),pt(.106,-.045),.076,.028,True)
-        for u in (-.89,-.19,.19,.89):
+        for u in ((-.67,-.06,.73) if bunker else (-.89,-.19,.19,.89)):
             f.pipe('port',[(sign*(a+.048),u*b+t,H+h) for t,h in
                    [(-.054,-.10),(-.054,-.015),(0,.018),(.054,-.015),(.054,-.10)]],.015,True,8)

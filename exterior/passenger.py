@@ -33,10 +33,13 @@ def rooms(q,routes,area,solid,box):
             X,S=(s,x) if axis else (x,s)
             box('shell',mat,X,S,Z[level]+z,t if axis else w,w if axis else t,H)
         for x,w,label in doors:
-            a,b=x-w/2,x+w/2
+            # The hospital landing is approached from the forward
+            # stair. Seat the jambs beyond the aft-hung moving leaf.
+            rough=w+.184 if label=='Starboard surgery' else w
+            a,b=x-rough/2,x+rough/2
             assert l<=a<b<=r,(label,a,b,l,r)
             piece(l,a)
-            trim(x,w,2*half,2.17,h-2.17,'chalk')
+            trim(x,rough,2*half,2.17,h-2.17,'chalk')
             for u in [a,b]:
                 trim(u,.095,.18,0,2.2,'deck')
                 trim(u,.15,.2,0,.22,'deck')

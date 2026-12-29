@@ -210,7 +210,7 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['DYNAMO','Electrical generating room',1.25,160.12,2.61,.03,'ER'],
  ...nav.service48.map(([num,name,a,b,l,r,x,s])=>[
    ({28:'SCULLERY',35:'LARDER',30:'VEG',31:'BAKERS',32:'BUTCHER',38:'SURGERY',42:'ATTENDANT',39:'HOSPITAL',81:'WARD',43:'ISOLATION'})[num],
-   'D Deck · '+name,...(num===31?[-10.76,143.32,-.62]:[x+(x===l?1.28:-1.28),s,x===l?1.26:-1.26]),-.28,'d']),
+   'D Deck · '+name,...(num===43?[10.31,153.145,1.57]:num===31?[-10.76,143.32,-.62]:[x+(x===l?1.28:-1.28),s,x===l?1.26:-1.26]),-.28,'d']),
  ['STOKE','No. 6 · Forward stokehold landing',0,25.92,0,-.1,'Pipe'],
  ['HOLD1','No. 1 · Lower cargo inspection',1.1,-20.31,Math.PI,-.06,'ForeLower'],
  ['HOLD2','No. 2 · Cargo inspection beside tunnel',-1.63,-7.9,Math.PI,.17,'Cargo'],
@@ -372,7 +372,7 @@ for(const [name,x,s,yaw] of nav.serviceStarts){
  const angle=bath?[Math.atan2(bath[2]-x,s-bath[3]),-.68]:
    name==='Starboard Marconi and postal staff'?[yaw,-.47]:name==='Port barber shop'?[-.79,-.32]:name==='Starboard doctor bedroom'?[-.66,-.73]:
    name.endsWith('valets saloon')?[yaw,-.31]:[yaw,/WC|bath|washroom|locker/.test(name)?-.57:-.35]
- views.push(['C Deck · '+name,x,-s,...angle,'C'])
+ views.push(['C Deck · '+name+(name==='Starboard surgery'?' landing':''),x,-s,...angle,'C'])
  shortcuts.push(serviceCode(name))
 }
 // Starts use the surveyed clear point inside each room. Retain B1/B2
@@ -854,6 +854,11 @@ export function floor(x,y,level='W'){
    if(lo==='Baggage')return q.levels[lo]+fraction*(floor(end,-nav.stairs[level][3],hi)-q.levels[lo])
    if((lo==='AftStore'&&hi==='i')||(lo==='Mail'&&hi==='g'))return q.levels[lo]+fraction*(floor(nav.stairs[level][3],-end,hi)-q.levels[lo])
    const name=nav.stairs[level][0]
+   if(name==='Hospital'){
+     const [a,b]=q.diningTaper
+     const foot=q.levels.d+(q.levels.j-q.levels.d)*clamp((u-a)/(b-a),0,1)
+     return base+foot+fraction*(q.levels.C-foot)
+   }
    const staff=lo==='f'&&hi==='E'&&u>=q.forwardGrade[1]
    const top=staff||name.startsWith('Engineers ')?interp(q.passage.profile,cross?nav.stairs[level][3]:end)
      :name==='Racquets D'?interp(q.passage.profile,end)+9*.3048
@@ -869,7 +874,7 @@ export function floor(x,y,level='W'){
    const lift=rim*clamp(1+Math.min(s-u,v-s,r-Math.abs(x))/.21,0,1)
    return q.levels.ForeLower+sheer(s)-q.camber*(2*axis/q.beam)**2+lift
  }
- if(level==='ER'||level==='EP'||['Motor','Baggage','Mail','Pipe','AftStore','Cargo','Bunker'].includes(level))return q.levels[level]
+ if(level==='ER'||level==='EP'||['Motor','Specie','Baggage','Mail','Pipe','AftStore','Cargo','Bunker'].includes(level))return q.levels[level]
  if(level==='A'&&x< -3.3&&x> -8.65&&s>=q.publicA.forward[2]&&s<q.publicA.forward[3])
    return base+q.levels.A+q.publicA.alcoveStep*clamp((q.publicA.forward[3]-s)/.42,0,1)
  if(level==='U'&&s>nav.shelter362[0]&&s<=nav.shelter362[1])
@@ -903,6 +908,7 @@ export function zone(x,y,level='W'){
    if(Math.abs(-y-q.hatchStations[1])<=16.5*.1524)return 'D Deck · No. 2 hatch and framing'
    if(Math.abs(-y-q.hatchStations[2])<=12*.1524)return 'D Deck · No. 3 bunker hatch'
  }
+ if(level==='Specie')return 'Orlop · Specie room'
  if(level==='Motor')return 'Orlop · No. 2 cargo or motor cars'
  if(level==='Peak')return 'Orlop · Forepeak store above the tank'
  if(level==='Baggage'&&-y<q.cargo37[2][6])return 'Orlop · Forward baggage beside the specie room'
@@ -913,6 +919,10 @@ export function zone(x,y,level='W'){
  if(level==='Mail')return 'Orlop · Mail hold · partial fit'
  if(level==='g'&&x>4.38&&x<5.34&&-y>=18.34&&-y<=19.40)return 'G Deck · Mail hold landing'
  const s=-y,ax=Math.abs(x)
+ if(level==='W'&&ax>=3.30&&ax<=3.80){
+   if(Math.abs(s-q.hatchStations[1])<2.51)return 'C Deck · No. 2 hatch ventilation grating'
+   if(Math.abs(s-q.hatchStations[2])<1.82)return 'C Deck · Bunker hatch grating'
+ }
  if(level==='A'&&s>22.1&&s<55.92&&ax<9.53){
    const room=houseRoom(x,s)??nav.house289.service.find(([,a,b,l,r])=>s>a&&s<b&&x>l&&x<r)
    if(room)return 'A Deck · '+room[0].replace(/^A Deck strip/,'Narrow compartment')+' · provisional layout'
@@ -1072,6 +1082,8 @@ export function zone(x,y,level='W'){
  if(level==='EP'&&wing573(x,s))return s<132.75?'Orlop · Brine pump inspection':'Orlop · Evaporator room inspection'
  if(level==='EP')return s>158?'Electrical switchboard gallery':'Engine gallery · inspection platform'
  if(level==='d'&&s>=124.51){
+   if(s>=150.14&&s<151.60&&x>=8.16&&x<10.92)
+     return x<9.70?'D Deck · Medical passage':'D Deck · Isolation ward'
    const room=nav.service48.find(([,,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
    if(room)return 'D Deck · '+room[1]
    if(s>=138.23&&x>=3.88)return 'D Deck · Medical passage'
@@ -1111,6 +1123,7 @@ export function zone(x,y,level='W'){
    }
    for(const [name,[a,b,l,r]] of branchEnds)
      if(s>=a&&s<=b&&x>=l&&x<=r)return 'C Deck · '+name
+   if(s>=151.92&&s<=157.80&&x>=8.33&&x<9.70)return 'C Deck · Starboard surgery landing'
    const room=nav.accommodation.find(([,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
    if(room)return 'C Deck · '+room[0]+(['C-55','C-62'].includes(room[0])?' · sitting room':'')
  }
@@ -1390,7 +1403,7 @@ export function clear(x,y,level='W'){
      const radius=nav.stairs[level][1]==='d'&&t<.26?.53:.15
      if(Math.abs(x)<pad+radius)return false
    }
-   const rail=['Baggage handling','Mail handling'].includes(nav.stairs[level][0])?.06:nav.stairs[level][0]==='Provisions orlop'?.10:nav.stairs[level][0].startsWith('Baths') ? .045 : 0
+   const rail=['Baggage handling','Mail handling','Hospital'].includes(nav.stairs[level][0])?.06:nav.stairs[level][0]==='Provisions orlop'?.10:nav.stairs[level][0].startsWith('Baths') ? .045 : 0
    return Math.abs((cross?s:x)-X)<=span(level,t)-pad-rail&&t>=0&&t<=1
  }
  if(!usable(x,s,level))return false
@@ -1607,6 +1620,7 @@ export function guidance(pos){
  if(pos.level==='ER'&&pos.y< -88.1414&&pos.y> -90.6864&&pos.x>-.55&&pos.x<3.55)return pos.x<2.004?'Auxiliary pump aft · forward ballast position under review':'No. 3 pump room to port · step aside for the outward swing'
  if(pos.level==='ER'&&pos.y< -36.0206&&pos.y> -38.5656&&pos.x>.32&&pos.x<3.55)return pos.x<2.004?'No. 6 auxiliary pump · coal overhead · return to starboard':'No. 6 pump room to port · keep right as the door opens'
  if(pos.level==='ER'&&pos.y< -106.4294&&pos.y> -108.9744&&pos.x>-.47&&pos.x<3.55)return pos.x<2.004?'Auxiliary pump · return to the starboard passage':'No. 2 pump room to port · step aside for the outward swing'
+ if(pos.level==='Specie')return 'Inspection only · hatch approach unknown · leave via Viewpoints'
  if(pos.level==='Motor')return 'Inspection only · no verified ladder · leave via Viewpoints'
  if(pos.level==='Peak')return 'Forepeak store · return by ladder to G · sealed tank below'
  if(pos.level==='g'&&pos.y>26.28)return 'G Deck · pass forward of the hatch · port for Orlop, starboard for F'
@@ -2149,3 +2163,13 @@ views.push(['No. 6 cargo trunk through D from E',-3.36,-197.14,Math.PI/2,.82,'E'
 shortcuts.push('HATCH608')
 views.push(['D Deck · No. 3 bunker hatch',4.45,-7.8,-2.13,-.40,'U'])
 shortcuts.push('BUNKER610')
+views.push(['Orlop · Specie room',1.78,-8.9,-.15,-.33,'Specie'])
+shortcuts.push('SPECIE612')
+views.push(['D Deck · Hospital stair to surgery',9.015,-150.84,Math.PI,.48,'d'])
+shortcuts.push('CLINIC613')
+views.push(['C Deck · Hospital stair down to D',9.015,-155.53,0,-.78,'C'])
+shortcuts.push('STAIR613')
+views.push(['C Deck · Surgery off the hospital stair',11.38,-155.53,-1.57,-.25,'C'])
+shortcuts.push('ROOM613')
+views.push(['C Deck · Bunker hatch grating',3.34,-9.10,-Math.PI/2,-.762,'W'])
+shortcuts.push('GRATE615')

@@ -1,5 +1,7 @@
 # Measuring the raised cover in No. 3
 
+[Study 612](sprint612.md) now fits the specie room on the Orlop plate. Inspection is separate. The hatch landing and proposed X292 door remain unverified.
+
 [Look up from the reserve hold](https://rmstitanic.app/explore/?start=COVER3). The cover now sits above a short rim around the opening. There is one closed lid. The old panel below the Orlop floor is gone. Both the seated and standing views look toward the underside.
 
 ![Court exhibit detail at No. 3 above a transverse view of the raised cover and the closed baggage and mail sides](plan-594.svg)

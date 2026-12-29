@@ -38,7 +38,7 @@ try{
   for(const visit of ['PUMP573','EVAP573','ENGINEEXIT','CONTROLS72']){
     assert.equal(await page.locator('li').filter({hasText:'Orlop020'}).locator('a[href="../explore/?start='+visit+'"]').count(),1)
   }
-  for(const [code,text] of [['FOREPEAKORLOP','Descend to the tank top'],['BAG529','Take the baggage stair'],['PARCEL530','Open the mail room door'],['MOTOR601','Inspect the tween deck']]){
+  for(const [code,text] of [['FOREPEAKORLOP','Descend to the tank top'],['BAG529','Take the baggage stair'],['PARCEL530','Open the mail room door'],['MOTOR601','Inspect the tween deck'],['SPECIE612','Inspect the specie room']]){
     assert.deepEqual(await page.locator('li a[href="../explore/?start='+code+'"]').allTextContents(),
       Array(code==='FOREPEAKORLOP'?3:1).fill(text))
   }

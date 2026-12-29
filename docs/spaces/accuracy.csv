@@ -232,7 +232,7 @@ C038,C,Service stair landing,plan envelope,3.05,5.6,X089 X090 X608 X655,,,,servi
 C040,C,Engine trunk,plan envelope,10.95,5.6,,,,,unreviewed,S18,,,,individual boundaries and access,,
 C044,C,After Grand Staircase,14b · starboard lining and entries fitted,7.2,17.18,X064 X065 X066 X340 X341 X342 X343 X547 X548 X549 X566 X588 X611 X656,,,,after Grand,S14 S19 S25,,,,return profile and openings,2026-12-15,2026-12-15
 C045,C,First-class after cabin alley · port,plan envelope,21.65,1.3,X342 X344 X510 X511 X512 X513 X514 X515 X516 X612 X613 X614 X615 X616 X617 X618 X619,,,,unreviewed,S18,,,,individual boundaries and access,,
-C046,C,First-class after cabin alley · starboard,plan envelope,21.65,1.3,X343 X345 X567 X568 X571 X572 X573 X657 X658 X659 X660 X661 X662 X663 X664,,,,unreviewed,S18,,,,individual boundaries and access,,
+C046,C,First-class after cabin alley · starboard,plan envelope,21.65,1.3,X343 X345 X567 X568 X571 X572 X657 X658 X659 X660 X661 X662 X663 X664,,,X573,unreviewed,S18,,,,individual boundaries and access,,
 C050,C,First-class after cross passage,plan envelope,1.0,14.06,X617 X631 X632 X633 X634 X662 X1453 X1454,,,,unreviewed,S18,,,,individual boundaries and access,,
 C052,C,Second-class covered promenade · port,plan envelope,25.08,4.45,X249 X346 X803 X805 X807,X948 X949,,X1173,unreviewed,S18,,,,individual boundaries and access,,
 C053,C,Second-class covered promenade · starboard,plan envelope,25.08,4.45,X262 X347 X804 X806 X808,X982 X983,,X1174,unreviewed,S18,,,,individual boundaries and access,,
@@ -300,7 +300,7 @@ D039,D,Ship’s hospital,inquiry · comparative D plan · fit inferred,8.02,4.75
 D040,D,Second-class pantry return,inquiry · comparative D plan · fit inferred,4.6,3.52,X396 X397 X1498,,,,unreviewed,S18,,,,individual boundaries and access,,
 D041,D,Second-class service lobby,plan envelope,3.09,8.76,X382 X389 X1237,,,,unreviewed,S18,,,,individual boundaries and access,,
 D042,D,Hospital attendants,inquiry · comparative D plan · fit inferred,4.6,2.64,X1493,,,,unreviewed,S18,,,,individual boundaries and access,,
-D043,D,Isolation ward,inquiry · comparative D plan · fit inferred,3.09,4.75,X819,,,,unreviewed,S18,,,,individual boundaries and access,,
+D043,D,Isolation ward,1911 Plate IV and exhibit 14b · stair documented · partitions and landings fitted,3.09,3.21,,,,X819,hospital stair and landings,14b Plate IV S288 S613,,,,"ward returns, alley entrance, step count, width, absolute positions and furniture provisional",2026-12-29,2026-12-29
 D044,D,Second-class dining saloon forward,plan envelope,3.11,28,X382 X905 X906,,,,unreviewed,S18,,,,individual boundaries and access,,
 D045,D,Second-class dining saloon · port,plan envelope,6.8,11,X385 X905 X907,,,,unreviewed,S18,,,,individual boundaries and access,,
 D046,D,Second-class dining saloon · starboard,plan envelope,6.8,11,X386 X906 X908,,,,unreviewed,S18,,,,individual boundaries and access,,
@@ -810,7 +810,7 @@ C255,C,Starboard WC 89,14b · WC doorway inferred,0.81,1.72,X569,,,,unreviewed,S
 C256,C,Starboard bath 89,14b · private bath · diagonal fitted,0.88,3.35,X569 X570,,,,unreviewed,S18,,,,individual boundaries and access,,
 C257,C,C-91,14b · arrangement inferred,3.19,5.24,X571 X1745,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C258,C,C-93,14b · arrangement inferred,3.23,5.24,X572,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
-C259,C,Starboard surgery,14b · arrangement inferred,5.88,5.24,X573,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
+C259,C,Starboard surgery,1911 Plate IV and exhibit 14b · stair documented · partitions and landings fitted,5.88,3.87,,,,X1874,hospital stair and landings,14b Plate IV S288 S613,,,,"ward returns, alley entrance, step count, width, absolute positions and furniture provisional",2026-12-29,2026-12-29
 C260,C,C-104,14b · arrangement inferred,3.17,3.98,X589,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C261,C,C-106,14b · arrangement inferred,3.17,3.98,X590,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
 C262,C,C-108,14b · arrangement inferred,3.17,3.98,X591,,,,C accommodation,NARA14B S28,,,,fit and individual fittings,2026-12-15,2026-12-15
@@ -953,8 +953,8 @@ D078,D,Starboard pantry return aft,inquiry · comparative D plan · fit inferred
 G069,G,Oil stores descent landing,model · inferred casing stair,1.26,1.43,X194,,,,unreviewed,S18,,,,individual boundaries and access,,
 G070,G,Workshop descent landing,model · inferred casing stair,1.26,1.43,X283,,,,unreviewed,S18,,,,individual boundaries and access,,
 D079,D,Stores passage,inquiry · comparative D plan · fit inferred,13.37,1.54,X1061 X1239 X1497 X1498,,,,unreviewed,S18,,,,individual boundaries and access,,
-D080,D,Medical passage,inquiry · comparative D plan · fit inferred,16.46,1.64,X819 X1063 X1240 X1493 X1494 X1495,,,,unreviewed,S18,,,,individual boundaries and access,,
-D081,D,Hospital side ward,inquiry · comparative D plan · fit inferred,5.35,4.75,X1494,,,,unreviewed,S18,,,,individual boundaries and access,,
+D080,D,Medical passage,1911 Plate IV and exhibit 14b · stair documented · partitions and landings fitted,16.46,1.64,X1063 X1240 X1493 X1494 X1495,,,X819 X1873,hospital stair and landings,14b Plate IV S288 S613,,,,"ward returns, alley entrance, step count, width, absolute positions and furniture provisional",2026-12-29,2026-12-29
+D081,D,Hospital side ward,1911 Plate IV and exhibit 14b · stair documented · partitions and landings fitted,3.89,4.75,X1494,,,,hospital stair and landings,14b Plate IV S288 S613,,,,"ward returns, alley entrance, step count, width, absolute positions and furniture provisional",2026-12-29,2026-12-29
 D082,D,Galley return,inquiry · comparative D plan · fit inferred,8.93,4.9,X1496,,,,unreviewed,S18,,,,individual boundaries and access,,
 D083,D,Medical lobby return,inquiry · comparative D plan · fit inferred,3.09,2.64,X1237 X1495,,,,unreviewed,S18,,,,individual boundaries and access,,
 F079,F,Cross passage forward of fans,Comparative F · casing alley · dimensions inferred,1.8288,8.68,,,,X1499 X1500,unreviewed,S18,,,,individual boundaries and access,,
@@ -1200,3 +1200,4 @@ Hold023,Hold,No. 2 auxiliary pump room,Plate V and VI · duplex pump room under 
 Hold024,Hold,No. 6 auxiliary pump room,Wilding 20468 and Plate V · after pump in No. 6 · limits and equipment fitted,2.65,1.759,,,,X1866,unreviewed,S18,,,,individual boundaries and access,,
 Hold025,Hold,No. 3 auxiliary pump room,Plate V · No. 3 pump room below coal · second machine position unresolved,2.65,2.629,,,,X1868,unreviewed,S18,,,,individual boundaries and access,,
 Hold026,Hold,No. 5 auxiliary pump room,Plate V and Barrett · stepped room below coal · steam valve location within room fitted,3.45,2.829,,,,X1869,unreviewed,S18,,,,individual boundaries and access,,
+C379,C,Hospital stair and landing,1911 Plate IV and exhibit 14b · stair documented · partitions and landings fitted,5.88,1.37,,,,X573 X1873 X1874,hospital stair and landings,14b Plate IV S288 S613,,,,"ward returns, alley entrance, step count, width, absolute positions and furniture provisional",2026-12-29,2026-12-29

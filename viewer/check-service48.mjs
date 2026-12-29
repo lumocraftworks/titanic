@@ -18,7 +18,7 @@ function checkWalks(paths){
  }
 }
 useDoorCollision(sys.blocks)
-const leaves=sys.leaves.filter(d=>d.family==='ServiceLeaf')
+const leaves=sys.leaves.filter(d=>d.family==='ServiceLeaf'&&d.level==='d')
 assert.equal(leaves.length,10)
 for(const d of leaves){
  assert(!clear(d.x,-d.s,'d'))

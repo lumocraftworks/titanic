@@ -17,7 +17,11 @@ def rooms(q,nav,area,box):
     def slab(u,v,l,h):
         area('d',u,v,l,h)
         block(l,h,u,v,.12,-.12,'deck',False)
-        block(l,h,u,v,.075,2.68,'chalk',False)
+        if (u,v,l,h)==(147,154.69,3.88,12.91):
+            from surgery613 import CUT,TOP,OUT
+            for left,right,a1,b1 in ((l,h,u,CUT),(l,8.33,CUT,TOP),(OUT,h,CUT,TOP),(l,h,TOP,v)):
+                block(left,right,a1,b1,.075,2.68,'chalk',False)
+        else:block(l,h,u,v,.075,2.68,'chalk',False)
     def door(s,l,h,x,width,name,side=False):
         def piece(u,v,H=2.72,base=0,mat='chalk',hit=True,t=.05):
             if side:block(s-t,s+t,u,v,H,base,mat,hit)

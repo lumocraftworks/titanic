@@ -894,7 +894,7 @@ X569,threshold,Starboard WC 89,model · 14b · inferred,0.66,C256 C255,1,C,144.6
 X570,threshold,Starboard bath 89,model · 14b · inferred,0.86,C254 C256,1,C,142.76,11.75,
 X571,threshold,C-91,model · 14b · inferred,0.86,C046 C257,1,C,146.18,8.33,
 X572,threshold,C-93,model · 14b · inferred,0.86,C046 C258,1,C,149.37,8.33,
-X573,threshold,Starboard surgery,model · 14b · inferred,0.86,C046 C259,1,C,152.6,8.33,
+X573,threshold,Starboard surgery,1911 Plate IV alley leaf · 14b entrance differs · fitted,0.86,C046 C379,1,C,155.53,8.33,
 X574,threshold,Starboard WC 57,14b · inferred lobby threshold,0.66,C217 C218,1,C,73.63,11.92,
 X575,threshold,Starboard bath 57,14b · inferred lobby threshold,0.66,C217 C219,1,C,74.94,11.18,
 X576,threshold,Starboard WC 61,14b · inferred lobby threshold,0.66,C224 C225,1,C,82.94,11.92,
@@ -1141,7 +1141,7 @@ X815,open edge,First-class reception room wing · port,Study 377 · open room di
 X816,open edge,First-class reception room wing · starboard,Study 377 · open room division at casing end · comparative plan,,D017 D015,1,D,65.15,5.0,
 X817,open edge,First-class dining entrance · port,Study 377 · open room division at casing end · comparative plan,,D019 D021,1,D,80.15,-5.0,
 X818,open edge,First-class dining entrance · starboard,Study 377 · open room division at casing end · comparative plan,,D020 D021,1,D,80.15,5.0,
-X819,door,Isolation ward,model · comparative service fit inferred,0.94,D080 D043,1,D,152.72,8.16,d
+X819,door,Isolation ward,Plate IV infectious ward · return and threshold fitted,0.94,D080 D043,1,D,150.84,9.7,d
 X820,review,Superseded cabin-bank mark · use X1701,Study 372 · passage entrance replaces former cabin estimate,,D051 D049,1,D,187.495,-4.25,
 X821,review,Superseded cabin-bank mark · use X1708,Study 372 · passage entrance replaces former cabin estimate,,D052 D050,1,D,187.495,4.25,
 X822,door,Second-class cabin · port inner forward,Comparative D plate · cross passage entrance · axis and swing estimated,0.7,D085 D201,1,D,193.03,-1.46,j
@@ -2223,3 +2223,6 @@ X1869,door,Hold · No. 5 auxiliary pump room,Plate V · passage swing at F · wi
 X1870,door,Hold · No. 4 after starboard bunker,Cavell 4194–4209 · bunker and access attested · outer boiler alignment and slide fitted,0.8382,Hold010 Hold009,1,Hold,70.7328,10.82,ER
 X1871,open edge,Oil tank return to the engineering passage,Plate V · shared passage · turn and oil group footprints fitted,,G038 G039,1,G,135.31,-11.26,i
 X1872,door,Waiting room to surgery,1911 Plate IV and Titanic medical comparison · interconnecting door · width and station fitted,0.78,D067 D069,1,D,200.52,0,V
+X1873,flight,Hospital,1911 Plate IV and 14b · connecting stair · ends fitted,1.24,D080 C379,1,D,151.5,9.015,d
+X1873,flight,Hospital,1911 Plate IV and 14b · connecting stair · ends fitted,1.24,D080 C379,2,C,154.38,9.015,C
+X1874,door,Landing to surgery,14b · surgery off landing · fitted,0.86,C379 C259,1,C,155.53,9.7,C

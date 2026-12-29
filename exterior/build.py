@@ -494,6 +494,8 @@ import coal593
 coal593.append(q,routes,batches)
 import medical608
 medical608.interior(q,routes,batches,deck_z)
+import surgery613
+surgery613.build(q,routes,batches,deck_z,box)
 assert len(routes['leaves'])==len(doors29.leaves)
 # Match the D after branch linings to the existing study 244 collars.
 import branches308
@@ -511,6 +513,7 @@ import fixtures395
 fixtures395.write(out)
 # Append to preserve all existing numeric stair IDs.
 routes['stairs'].append(['Engine gallery aft','ER','EP',*q.plant['stairAft']])
+routes['stairs'].append(surgery613.FLIGHT)
 (out/'routes.json').write_text(json.dumps(routes,ensure_ascii=False))
 colors={'port':(.21,.25,.26),'deck':(.63,.46,.30),'iron':(.055,.08,.10),'buff':(.66,.34,.13),
         'chalk':(.82,.82,.76),'glass':(.10,.20,.24),'hull':(.04,.065,.09),

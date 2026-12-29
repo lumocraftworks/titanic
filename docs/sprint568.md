@@ -1,5 +1,7 @@
 # Study 568 · The baggage stair and the door into the specie room
 
+[Study 612](sprint612.md) now fits the specie room on the Orlop plate. Inspection is separate. The hatch landing and proposed X292 door remain unverified.
+
 [Study 589](sprint589.md) restores the baggage turn up to the specie room. [Study 594](sprint594.md) tests clearance over the raised cover.
 
 [Study 577](sprint577.md) extended the mail room. [Study 585](sprint585.md) restored the missing span above the tunnel and moved the lower cover behind the tank at C. The original unsupported point below is now covered. The boarding and door thresholds remain unverified.

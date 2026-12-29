@@ -1,5 +1,7 @@
 # A single door into the specie room
 
+[Study 612](sprint612.md) now fits the specie room on the Orlop plate. Inspection is separate. The hatch landing and proposed X292 door remain unverified.
+
 [Study 585](sprint585.md) moves the lower cover behind the fresh-water tank at C. The proposed X292 swing now sits at 9.40 m. The original 9.30 m centre remains the weather-deck reference only.
 
 **The best lead is a door at Orlop level from No. 3 hatch.** Look at the last H in HATCH on the [1911 joint plan, Plate V](https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n320/mode/1up). Part of a small swing arc merges with the lettering. Enlarging the drawing reveals a diagonal line from the shared wall and a curve back to that wall. The leaf appears to swing into the hatch. The two pairs of leaves at the sides of the hatch are separate.

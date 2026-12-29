@@ -232,7 +232,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
  function prepare(pos,dx,dy){
    const length=Math.hypot(dx,dy)
    for(const d of rooms[pos.level]??[]){
-     if((!d.gate55&&d.study!==401&&d.gate488!=='X147'&&d.gate500!=='X175'&&d.gate504!=='X170'&&!d.gate508&&!d.gate512&&!d.gate544&&!d.gate551&&!d.gate553&&!d.gate519&&!d.gate520&&!d.gate521&&!d.gate530&&!d.gate593&&d.family!=='AfterAccess')||d.progress===1)continue
+     if((!d.gate55&&d.study!==401&&d.gate488!=='X147'&&d.gate500!=='X175'&&d.gate504!=='X170'&&!d.gate508&&!d.gate512&&!d.gate544&&!d.gate551&&!d.gate553&&!d.gate519&&!d.gate520&&!d.gate521&&!d.gate530&&!d.gate593&&!d.gate613&&d.label!=='Starboard surgery'&&d.label!=='Isolation ward'&&d.family!=='AfterAccess')||d.progress===1)continue
      const a=d.hx-pos.x,b=d.hs+pos.y
      const den=dx*d.us+dy*d.ux
      if(Math.abs(den)<1e-8)continue

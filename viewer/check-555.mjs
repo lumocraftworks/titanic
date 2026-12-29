@@ -20,5 +20,5 @@ for(const [family,file,,,original,,local] of before){
  assert(families.delete(family))
 }
 assert.equal(families.size,0)
-assert.deepEqual([saved,extra],[17902,3])
+assert.deepEqual([saved,extra],[18235,0])
 console.log('555 · local dining reuse, bytes saved relative to delivery and to previous local trial',saved,extra)

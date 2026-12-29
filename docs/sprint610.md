@@ -1,5 +1,7 @@
 # The bunker hatch in the D Deck promenade
 
+[Study 611](sprint611.md) checks the 1.78 m difference against the perpendiculars and forward frame grid. The trial exposes three conflicts in the fitted model. Both hatches remain at their existing stations.
+
 [Stand beside No. 3](https://rmstitanic.app/explore/?start=BUNKER610). The raised cover sits higher than [No. 2](sprint607.md). Turn forward and cross to port in the **2.267 m** space between the hatches. The third-class stairs still lead down on either side. The hatches remain closed.
 
 ![Two low covers in plan and section, with a comparison of hatch centres from two parts of court exhibit 14b](plan-610.svg)
@@ -12,7 +14,7 @@ The [inquiry report](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepAccom
 * On the [D comparison sheet](https://titanicverein.ch/wp-content/uploads/2012/12/planddeck.pdf) the corresponding bounds are columns 216–378 and rows 450–736. The apparent length is 3.45 m. Rounded corners are visible, though the stroke at the lower right reaches the construction corner. Keep the nominal [20 × 12 ft](https://rms-titanic.fr/otb/armement/otb_ecoutilles.pdf) projection with a fitted **0.508 m radius**.
 * On the [court profile, exhibit 14b page 2](https://commons.wikimedia.org/wiki/File:Deck_Views_of_RMS_Titanic_-_DPLA_-_d1f1d1cb8d7c33ec4579d41f41f74802_%28page_2%29.jpg), crop 1120 × 910 from (10020, 3000) in the 13249 × 11481 image. At columns 34 and 205 the deck lies near rows 238 and 232. The hatch line at columns 60 and 174 is near row 210. At 24.71 mm/px the steps are about 0.69 and 0.54 m. Fit **0.610 m** with about ±0.10 m uncertainty. This rise applies only on D.
 
-The [shared model](../exterior/hatch607.py) keeps independent heights and radii. It replaces the second solid box, cuts D and fills the four corners around the coaming. Two transverse beams and three banks of removable boards follow the shorter weather hatch by analogy. The twelve planks per bank, paired lifting rings, beam scantlings, plate thickness and cover state are provisional. The short return beneath C supports the visual ends of the promenade beams. The existing C Deck model still blocks the opening above. It needs an independent cover study.
+The [shared model](../exterior/hatch607.py) keeps independent heights and radii. It replaces the second solid box, cuts D and fills the four corners around the coaming. Two transverse beams and three banks of removable boards follow the shorter weather hatch by analogy. The twelve planks per bank, paired lifting rings, beam scantlings, plate thickness and cover state are provisional. The short return beneath C supports the visual ends of the promenade beams. [Study 615](sprint615.md) opens the C Deck gratings above this cover. The D Deck boards remain closed.
 
 ## Why the lower cover is nearly two metres aft
 

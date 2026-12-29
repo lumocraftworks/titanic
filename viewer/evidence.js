@@ -24,8 +24,19 @@ export function evidence(place,d){
  const recess=title==='D Deck · Port recess · use unknown'
  const sheetE=['White Star Line · E Deck · sheet 004','https://shiphistory.org/wp-content/uploads/2022/09/love_art_004.jpg']
  const plateV=['The Shipbuilder · joint plan, Plate V','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n320/mode/1up']
+ if(title==='C Deck · Bunker hatch grating'||title==='C Deck · No. 2 hatch ventilation grating'){
+   const bunker=title.includes('Bunker')
+   add('Use',bunker?'The inquiry associates this hatch with baggage, mails, specie and lower cargo.':'The inquiry places No. 2 beside the bunker hatch in the forward well.',inquiry)
+   add('Cover',bunker?'The joint lies a third of the way from the forward end. The second beam position is estimated.':'Two equal banks of boards lie between side grilles. Fitting gauges are estimated.',['Bob Read · weather covers','https://titanic-cad-plans.website/wp-content/uploads/2023/06/Hatches.pdf#page='+(bunker?7:6)])
+   add('View','The display exposes the gratings for inspection. The state of the coverings on the voyage remains uncertain.',['Overhead plan · sheet 3','https://titanic-cad-plans.website/wp-content/uploads/2026/12/Titanic3-website.pdf'])
+ }
  if(title.startsWith('C Deck · No. 1 hatch grating')){
    add('No. 1 hatch','Symons looked down through a grating from C Deck. The view to the covered hatch below is reconstructed. The grille spacing is estimated.',['Symons · Q11365–11410','https://www.titanicinquiry.org/BOTInq/BOTInq10Symons01.php'])
+ }
+ if(title==='Orlop · Specie room'){
+   add('Room','The joint plan places this secure store forward of No. 3 hatch. Two strips mark the possible entrance width.',plateV)
+   add('Access','The inquiry names the hatch. The approach to the raised cover remains unknown. Use Viewpoints to leave.',inquiry)
+   add('Shelving','An empty rack illustrates a period practice on another liner. Its presence, size and position here are uncertain.',['Guarding Gold at Sea · 1912','https://www.ggarchives.com/OT/InterestingFacts/1912-09-GuardingGoldAtSea-SteamshipsPreciousCargo.html'])
  }
  if(title==='Orlop · No. 2 cargo or motor cars'){
    add('Use','The joint plan reserves the space for cargo or motor cars. A particular vehicle or cargo is unconfirmed.',plateV)
@@ -235,6 +246,10 @@ export function evidence(place,d){
    add('Use','The inquiry puts the steering machinery behind the two third-class rooms.',inquiry)
    add('Layout','Both C plans show a central projection. Its function, height and the bench sizes are uncertain.', ['Exhibit 14b · Shelter deck',exhibit[1]])
    add('Access','The exhibit shows the emergency door to port. The comparative plan shows it to starboard, as fitted here. The shaft tunnel landing remains unknown.',plans('C'))
+ }else if(/^(C Deck · Starboard surgery( landing)?|D Deck · (Medical passage|Hospital side ward|Isolation ward)|Hospital stairs)$/.test(title)){
+   add('Use','The C surgery and the D hospital for first and second class were connected by a stair.', ['Titanic medical history','https://pmc.ncbi.nlm.nih.gov/articles/PMC13290243/'])
+   add('Access','The Titanic drawing marks the descent at the after end of the surgery. It shows an after entrance where the model still has a class boundary.', ['Court exhibit 14b · C Deck',exhibit[1]])
+   add('Layout','The alley door follows the joint plan. Stair length, landing positions, ward returns and furniture are estimates.', ['The Shipbuilder · Plate IV','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n318/mode/1up'])
  }else if(/^D Deck · Third-class (waiting room|surgery)$/.test(title)){
    add('Use','Third-class passengers had a separate dispensary aft on D. The surgery served as a consulting room.', ['Titanic medical study','https://pmc.ncbi.nlm.nih.gov/articles/PMC13290243/'])
    add('Layout','A later Titanic reconstruction suggests a corner bench, couch and cupboard. Dimensions are fitted and the basin is conjectural.', ['The Bonds of Service · page 13','https://www.aquietsea.org/pdfs/THE%20BONDS%20OF%20SERVICE.pdf#page=13'])

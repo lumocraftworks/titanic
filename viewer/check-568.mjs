@@ -33,14 +33,18 @@ for(const [name,l,r,a,b] of [
 ]){
  const lower=name==='hatch'?q.cover594[0]+.001:-.07
  const box=new Box3(new Vector3(l,z+lower,a),new Vector3(r,z+2.235,b))
- for(const o of tests)assert(!o.geometry.boundsTree.intersectsBox(box,o.matrixWorld.clone().invert()),[name,o.userData.name])
+ const hits=tests.filter(o=>o.geometry.boundsTree.intersectsBox(box,o.matrixWorld.clone().invert())).map(o=>o.userData.name)
+ assert.deepEqual(hits.sort(),name==='specie'?[
+   'shell.Specie612.chalk','shell.Specie612.deck','well.Specie612.iron','well.SpecieRack612.deck','well.SpecieRack612.iron'
+ ]:[],name)
 }
 for(const h of [.50,1.16,1.84]){
  assert(near(ray(-4.02,z+h,11.16,1,0,0,1)[0].point.x,-3.108))
  assert(near(ray(4.88,z+h,12.64,-1,0,0,2)[0].point.x,3.108))
 }
 const below=(x,s)=>ray(x,z-.01,s,0,-1,0,1.85)
-assert(near(below(1.78,9.30)[0].point.y,-16.39))
+assert(near(below(1.78,9.30)[0].point.y,-16.37))
+assert(below(1.78,9.30).some(r=>near(r.point.y,-16.39)))
 assert(!below(1.78,9.30).some(r=>near(r.point.y,-16.432)))
 const top=z+q.cover594[0]
 const closure=ray(.3,top+.01,11.18,0,-1,0,.65)

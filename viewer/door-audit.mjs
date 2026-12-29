@@ -65,6 +65,7 @@ function edition({d,gate}){
  if(d.brine196)return 196
  if(d.registered174)return 174
  if(d.service170)return 171
+ if(d.gate613)return 613
  if(d.gate608)return 608
  if(d.gate593)return 593
  if(d.gate586)return 586
@@ -102,6 +103,11 @@ for(const {d,level,closed,gate} of rows){
    basis='Storage only, shelves behind paired panels'
  }else if(d.kind==='shell'||['BoardingDoor','GangwayDogs','B.Gangway'].includes(d.family)){
    basis='Hull closure, not a passenger walk'
+ }else if(d.gate613||gate?.id==='X573'||gate?.id==='X819'){
+   const pass=closed&&gate?.spaces.length===2&&[-.31,0,.31].every(t=>clear(d.x+t,-d.s,level))
+   status=pass?'Partial':'Incorrect'
+   basis=pass?(d.gate613?'Surgery door on exhibit 14b, shelf and swing fitted':gate.id==='X573'?
+     'Plate IV alley access, after entrance on 14b differs':'Infectious ward beside hospital stair, return and threshold fitted'):'Check medical threshold'
  }else if(['PantryLeaf','ServiceLeaf'].includes(d.family)){
    const pass=closed&&gate?.spaces.length===2&&[-.31,0,.31].every(t=>clear(d.x+t,-d.s,level))
    status=pass?'Partial':'Incorrect'

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="744" viewBox="0 0 1000 744" role="img" aria-labelledby="title description">
+<title id="title">The forward hatches and the two origins</title>
+<desc id="description">Frame stations measured aft from the break. The model places both hatches closer together. A second registration anchored at lower bulkhead C fits the bunker hatch but misses No. 2. No common offset clears the present forward and aft walls.</desc>
+<style>
+text{font:16px system-ui,sans-serif;fill:#18364c}.label{font-size:13px;letter-spacing:1px;font-weight:700;fill:#136b69}
+.strong{font-size:17px;font-weight:700}.small{font-size:14px}
+.observed{fill:#f0dbb8;stroke:#91662d;stroke-width:2}.trial{fill:#d0eee8;stroke:#136b69;stroke-width:2}
+.guide{stroke:#86a3ab;stroke-dasharray:4 4}.warn{fill:#9c3a32;font-weight:700}
+</style>
+<rect width="1000" height="744" fill="#fbfaf6"/>
+<text x="32" y="35" class="label">RMS TITANIC   /   611   /   FORECASTLE BREAK</text>
+<text x="32" y="75" style="font-size:28px;font-weight:700">Two hatches, two measurement origins</text>
+<path stroke="#b9cbc9" d="M32 95H968M32 440H968M32 690H968"/>
+<text x="32" y="126" class="label">DISTANCE AFT FROM THE BREAK IN METRES   →</text>
+<text x="735" y="126" class="label">FORWARD FRAME NUMBERS</text>
+<g text-anchor="middle">
+<text x="207" y="164">101</text><text x="438.34" y="164">95 · C</text><text x="564.53" y="164">92</text><text x="732.78" y="164">88</text><text x="943.09" y="164">83</text>
+<path d="M207 179H943.09" stroke="#14384e"/>
+<path class="guide" d="M207 172V398M438.34 172V398M564.53 172V398M732.78 172V398M943.09 172V398"/>
+<text x="207" y="421">0</text><text x="438.34" y="421">5.029</text><text x="564.53" y="421">7.772</text><text x="732.78" y="421">11.430</text><text x="943.09" y="421">16.002</text>
+</g>
+<g class="trial">
+<rect x="207" y="201" width="231.34" height="47" rx="10"/><rect x="564.53" y="201" width="168.25" height="47" rx="10"/>
+<rect x="280.71" y="347" width="231.34" height="47" rx="10"/><rect x="638.24" y="347" width="168.25" height="47" rx="10"/>
+</g>
+<g class="observed">
+<rect x="215.07" y="274" width="231.34" height="47" rx="10"/><rect x="550.68" y="274" width="168.25" height="47" rx="10"/>
+</g>
+<text x="32" y="230" class="strong">Break trial</text><text x="32" y="303" class="strong">Current C and D</text><text x="32" y="376" class="strong">Lower C trial</text>
+<g text-anchor="middle">
+<text x="322.7" y="230">No. 2  ·  2.515</text><text x="648.7" y="230">No. 3  ·  9.601</text>
+<text x="331" y="303">No. 2  ·  2.690</text><text x="635" y="303">No. 3  ·  9.300</text>
+<text x="396" y="376">No. 2  ·  4.117</text><text x="722" y="376">No. 3  ·  11.204</text>
+<text x="836" y="229">15 ft crossing</text>
+<rect x="749.34" y="274" width="99.36" height="47" fill="#dce4e8" stroke="#6b8492"/>
+<text x="799" y="303" class="small">Winches</text>
+</g>
+<text x="32" y="475" class="label">CAN THE WHOLE PAIR MOVE TOGETHER?   /   REQUIRED SHIFT FROM THE BREAK TRIAL</text>
+<text x="32" y="514">Port service wall permits</text><text x="32" y="538" class="strong">at most −13 mm</text>
+<text x="32" y="579">Forward returns require</text><text x="32" y="603" class="strong">at least +152 mm</text>
+<rect x="324" y="506" width="166" height="22" fill="#136b69"/>
+<rect x="754" y="572" width="195" height="22" fill="#136b69"/>
+<rect x="490" y="500" width="264" height="102" fill="#f6dfd7"/>
+<path d="M490 500V613M754 500V613" stroke="#9c3a32" stroke-width="2"/>
+<text x="622" y="547" class="warn" text-anchor="middle">165 mm conflict</text>
+<text x="622" y="571" text-anchor="middle">No shared position</text>
+<text x="32" y="655">The winches also close the narrow walking lane if left in place. All trial positions remain off the live ship.</text>
+<text x="32" y="720" class="small">Court exhibit 14b, sheet 2   ·   1912 inquiry compartment table   ·   Bob Read, sheets 3, 7 and 9   ·   Trial dimensions only</text>
+</svg>

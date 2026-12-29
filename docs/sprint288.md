@@ -1,5 +1,7 @@
 # Study 288 · D Deck hospital and service windows
 
+[Study 613](sprint613.md) now fits the surgery stair at the C opening. It changes the inboard part of the D ward divider and X819 approach, retaining the outboard division and all light positions below.
+
 ## The ward divider
 
 Stand inside [D081](https://rmstitanic.app/explore/?start=WARD) and look aft along the starboard side. The light at station 150.55 m had clear glass on the outside. Inside, the end wall between D081 and D043 met its centre. The [study 275](sprint275.md) survey held this opening while extending twelve neighbouring sleeves.

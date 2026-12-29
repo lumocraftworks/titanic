@@ -48,7 +48,7 @@ const items=rows.map(r=>{
  links.className='aboard'
  add(links,'a','Review in explorer').href='../explore/?review='+r.id
  if(r.visit){
-   const actions={MOTOR601:'Inspect the tween deck',PUMP573:'Inspect the pump room',HOLD1:'Inspect the lower cargo deck',HOLD2:'Stand beside the passage',PEAK561:'Inspect G Deck above the tank',GRATE528P:'Look down from C Deck',COAL:'Inspect the lower pocket',ENGINEEXIT:'Try the engine-room ladder',TURBINEEXIT:'Inspect the turbine escape study',FOREPEAKORLOP:'Descend to the tank top',BAG529:'Take the baggage stair',PARCEL530:'Open the mail room door'}
+   const actions={SPECIE612:'Inspect the specie room',MOTOR601:'Inspect the tween deck',PUMP573:'Inspect the pump room',HOLD1:'Inspect the lower cargo deck',HOLD2:'Stand beside the passage',PEAK561:'Inspect G Deck above the tank',GRATE528P:'Look down from C Deck',COAL:'Inspect the lower pocket',ENGINEEXIT:'Try the engine-room ladder',TURBINEEXIT:'Inspect the turbine escape study',FOREPEAKORLOP:'Descend to the tank top',BAG529:'Take the baggage stair',PARCEL530:'Open the mail room door'}
    const text=actions[r.visit]??(r.visit==='COAL521'?'Enter No. 3':r.visit==='NSTORE520'?'Open the refrigerator door':r.visit.startsWith('COVER')?'Inspect closed cover':['PROVISION516','MAIL518'].includes(r.visit)?'Descend from G Deck':r.visit==='CROSS519'?'Cross to starboard':r.visit==='SHAFT122'?'Inspect port tunnel':'Try the ladder')
    add(links,'a',text).href='../explore/?start='+r.visit
  }
@@ -59,6 +59,7 @@ const items=rows.map(r=>{
  if(r.id==='Orlop003')add(links,'a','Study 564 · Passage beneath the deck').href='./?s=564'
  if(r.id==='Lower002')add(links,'a','See the four bullseyes').href='../explore/?start=BULL580'
  if(r.id==='Orlop020')add(links,'a','Study 581 · Engine gallery steps').href='./?s=581'
+ if(r.id==='Orlop006')add(links,'a','Study 556 · Single swing at No. 3').href='./?s=556'
  if(r.id==='Orlop006')add(links,'a','Study 585 · Water tank beside the hatch').href='./?s=585'
  if(r.id==='Orlop020')add(links,'a','Study 584 · Compressor approach').href='./?s=584'
  if(r.id==='Orlop004')add(links,'a','Study 589 · Port baggage turn').href='./?s=589'

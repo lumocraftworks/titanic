@@ -45,9 +45,9 @@ def install_hatches(q,p,routes,batches,deck,box):
                 from hood580 import cover
                 cover(d,f,a,b,H,deck,s)
                 continue
-            if i==2:
+            if i in (2,3):
                 from hatch546 import cover
-                cover(d,f,a,b,H)
+                cover(d,f,a,b,H,bunker=i==3)
                 continue
             d.sweep('iron',[rim(-.09,0),rim(H-.006,0)])
             d.sweep('port',[rim(H-.055,.035),rim(H,.035)],True)
@@ -68,8 +68,6 @@ def boards(d,f,a,b,count,i,side):
                 for m in range(-5,6):
                     f.box('deck',x,y+m*span/12,H+.025,pitch,.036,.048,True)
             else:d.box('deck',x,y,H,pitch-.009,span-.072,.076,True)
-    if i in (2,3):
-        d.box('iron',0,-b-.03,H-.115,2*a-.6,.065,.08,True)
     for sign in [-1,1]:
         for end,r in [(False,b),(True,a)]:
             if end and ((i==5 and sign==1) or (i==6 and sign==-1)):continue
