@@ -118,7 +118,20 @@ def repeat(q,batches,deck,curve):
         run('B',13.31,a,c,2.55,doors,-1)
         # C. Tie the existing shelter beams together. Follow the changing
         # shell breadth, and respect both library doors and the aft exit.
-        run('C',8.91,157.95,q.secondClass['library'][1],2.58,[(t-.59,t+.59) for t in q.libraryDoors])
+        # Follow the radiused corners on 14b, including the transverse
+        # returns. Keep these profiles in the existing regional batch.
+        from afterwell import corner618
+        arc=[(3.12,160.505,0,-1,.055),*corner618()]
+        d=part('Returns.C',160.62)
+        def cornerPoint(p,offset,h):
+            x,s,u,v,t=p
+            return pt('C',x+(offset+t)*u,s+(offset+t)*v,h)
+        for offset,h,W,H,m in ((.018,.083,.044,.145,'port'),(.018,2.58,.067,.085,'chalk'),
+                                (.041,2.523,.027,.033,'chalk')):
+            d.sweep(m,[[cornerPoint(p,offset+j*W/2,h+k*H/2) for j,k in
+                        [(-1,-1),(1,-1),(1,1),(-1,1)][::side]] for p in arc],True)
+        d.pipe('chalk',[cornerPoint(p,.018,.163) for p in arc],.021,True,6)
+        run('C',8.91,160.805,q.secondClass['library'][1],2.58,[(t-.59,t+.59) for t in q.libraryDoors])
         run('C',7.315,q.secondClass['library'][1],182.82,2.58,[(181.12,182.32)])
         for s in q.libraryDoors:casing('C',8.85,s,1.18,2.15)
         for i in range(12):

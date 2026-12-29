@@ -1,5 +1,7 @@
 # Four ash hoppers at bulkhead F
 
+[Study 620](sprint620.md) keeps all four centres at F and replaces the high barrels with low grated receivers and inclined discharge stubs.
+
 [Study 591](sprint591.md) measures the other six hoppers separately. The offsets at F do not apply throughout the ship.
 
 [Look past the port ladder in No. 4](https://rmstitanic.app/explore/?start=ASH588) or [see the opposite firing face in No. 5](https://rmstitanic.app/explore/?start=ASH). The two pairs face away from each other across the coal bunkers. Each has a port and starboard hopper.

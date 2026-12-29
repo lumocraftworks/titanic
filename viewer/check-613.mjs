@@ -50,7 +50,7 @@ for(const d of doors){
  assert(points.length)
  const part=new BufferGeometry()
  part.setAttribute('position',new Float32BufferAttribute(points,3))
- for(let i=0;i<=90;i++){
+ for(let i=0;i<=(d.stop618??90);i++){
    const pose=new Matrix4().makeTranslation(d.hx,0,d.hs)
      .multiply(new Matrix4().makeRotationY(d.turn*i*Math.PI/180))
      .multiply(new Matrix4().makeTranslation(-d.hx,0,-d.hs))

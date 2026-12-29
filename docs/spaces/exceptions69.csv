@@ -408,8 +408,8 @@ X1143,1,F,79.26,0,review,Uptake and dining access 73.3828 ↔ Uptake and dining 
 X1144,1,F,94.5,0,review,Uptake and dining access 79.26 ↔ Uptake and dining access 94.5,F044 F047,model · no through route at casing or stair centre,,Casing overlap · establish whether a passage exists
 X1149,1,C,160.505,0,open edge,Second-class lift and turn ↔ Library forward stair and lift,C056 C057,inferred · circulation study,,Confirm shared edge on plan
 X1150,1,C,182.88,0,open edge,After stair approach ↔ After stair landing,C064 C065,inferred · circulation study,,Confirm shared edge on plan
-X1153,1,C,160.505,-5.955,open edge,Class division lobby · port ↔ Library forward stair and lift,C054 C057,inferred · circulation study,,Confirm shared edge on plan
-X1154,1,C,160.505,5.955,open edge,Class division lobby · starboard ↔ Library forward stair and lift,C055 C057,inferred · circulation study,,Confirm shared edge on plan
+X1153,1,C,160.505,-5.955,review,Open promenade return · port ↔ Library forward stair and lift,C054 C057,14b · wall beside second-class entrance · no crossing shown,,Confirm opening on plan
+X1154,1,C,160.505,5.955,review,Open promenade return · starboard ↔ Library forward stair and lift,C055 C057,14b · wall beside second-class entrance · no crossing shown,,Confirm opening on plan
 X1155,1,Boat,48,-10.447,open edge,Officers’ walk and forward boats · port ↔ Forward first-class promenade · port,Boat010 Boat035,inferred · circulation study,,Confirm shared edge on plan
 X1156,1,Boat,48,10.447,open edge,Officers’ walk and forward boats · starboard ↔ Forward first-class promenade · starboard,Boat011 Boat036,inferred · circulation study,,Confirm shared edge on plan
 X1157,1,Boat,59.75,-10.447,review,Former crosswalk · continuous side deck,Boat035 Boat037,14b · no opening to the enclosed return here,,Confirm opening on plan
@@ -426,8 +426,8 @@ X1176,1,E,57.825,6.18,review,Forward Grand · duplicate approach to X859,E017 E0
 X1187,1,E,165.1,4.5649999999999995,review,Former starboard approach · duplicate of X1221,E068 E073,superseded · cross passage meets starboard alley here,,Confirm opening on plan
 X1188,1,E,125.0908,-5.864599999999999,review,Working passage 122.5 ↔ Reciprocating engine access,E012 E063,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
 X1189,1,E,146.8,-5.864599999999999,review,Working passage 146.8 ↔ Turbine access and sanitary rooms,E014 E064,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
-X1190,1,C,159.1775,-3.06,open edge,Class division lobby · port ↔ Second-class lift and turn,C054 C056,inferred · circulation study,,Confirm shared edge on plan
-X1191,1,C,159.1775,3.06,open edge,Class division lobby · starboard ↔ Second-class lift and turn,C055 C056,inferred · circulation study,,Confirm shared edge on plan
+X1190,1,C,159.1775,-3.06,review,Open promenade return · port ↔ Second-class lift and turn,C054 C056,14b · wall beside second-class entrance · no crossing shown,,Confirm opening on plan
+X1191,1,C,159.1775,3.06,review,Open promenade return · starboard ↔ Second-class lift and turn,C055 C056,14b · wall beside second-class entrance · no crossing shown,,Confirm opening on plan
 X1198,1,E,116.13,6.18,open edge,Starboard passenger alley 55.9 ↔ Stewards’ stair foot,E017 E059,inferred · circulation study,,Confirm shared edge on plan
 X1209,1,E,123.84,6.91,review,Starboard passenger alley 122.5 ↔ Reciprocating engine access,E018 E062,casing overlap · no through route established,,Casing overlap · establish whether a passage exists
 X1210,1,E,146.8,6.91,review,Starboard passenger alley 146.8 ↔ Turbine access and sanitary rooms,E020 E064,casing overlap · no through route established,,Casing overlap · establish whether a passage exists

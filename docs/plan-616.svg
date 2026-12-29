@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="735" viewBox="0 0 1040 735" role="img" aria-labelledby="title desc">
+<title id="title">Forward well, looking down on C Deck</title>
+<desc id="desc">Forward is up. A transverse route now connects the two recessed weather entrances between No. 2 hatch and the round corners of the hospitals. Each hospital light looks aft over the closed hatch. The straight old wall is dashed.</desc>
+<style>
+text{font:16px system-ui,sans-serif;fill:#143446} .big{font-size:28px;font-weight:700}.b{font-weight:650}.note{font-size:14px}
+.wall{stroke:#143446;stroke-width:7;fill:none;stroke-linejoin:round}.route{stroke:#087b66;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.door{fill:#f9e8d3;stroke:#b75f1f;stroke-width:2}.thin{stroke:#617486;stroke-width:1.5;fill:none}.dashed{stroke:#a9553e;stroke-width:2;stroke-dasharray:9 5}
+</style>
+<rect width="1040" height="735" fill="#fafaf6"/>
+<text class="big" x="34" y="40">A passage in front of No. 2 hatch</text>
+<text x="34" y="69">C Deck  /  616   ·   Dimensions in metres from the forecastle break</text>
+<text class="b" x="845" y="44">FORWARD ↑</text>
+<g transform="translate(20,0)">
+ <path fill="#e2ebef" d="M112 102H888V319H709V365Q709 395 681 395H319Q291 395 291 365V319H112Z"/>
+ <path fill="#e2f4ed" d="M112 319H291V365Q291 395 319 395H681Q709 395 709 365V319H888V470H112Z"/>
+ <path fill="#f7f0df" d="M291 187H709V365Q709 395 681 395H319Q291 395 291 365Z"/>
+ <g text-anchor="middle" class="b">
+  <text x="398" y="135">Galley store</text><text x="603" y="135">Surgery</text>
+  <text x="398" y="162">C008</text><text x="603" y="162">C365</text>
+  <text x="201" y="130">Port passage</text><text x="201" y="154">C361</text>
+  <text x="799" y="130">Starboard passage</text><text x="799" y="154">C362</text>
+ </g>
+ <path class="wall" d="M112 102V470H15M888 102V470H985M291 102V187H709V102M500 102V395M112 319H199M280 319H291M709 319H720M801 319H888M291 187V214M709 187V214M291 296V367Q291 395 319 395H681Q709 395 709 367V296"/>
+ <g fill="#fdfaf2" stroke="#aa9565" stroke-width="2">
+  <rect x="413" y="202" width="72" height="177" rx="5"/>
+  <rect x="515" y="202" width="72" height="177" rx="5"/>
+  <rect x="420" y="210" width="58" height="31" rx="5"/>
+  <rect x="522" y="210" width="58" height="31" rx="5"/>
+ </g>
+ <g class="door">
+  <path d="M201 319H279A78 78 0 0 1 201 397ZM799 319H721A78 78 0 0 0 799 397Z"/>
+  <path d="M291 216V294A78 78 0 0 0 369 216ZM709 216V294A78 78 0 0 1 631 216Z"/>
+ </g>
+ <path stroke="#b75f1f" stroke-width="5" d="M201 319V397M799 319V397M291 216H369M709 216H631"/>
+ <g text-anchor="middle">
+  <text x="353" y="320">Hospital</text><text x="353" y="343">C363</text>
+  <text x="647" y="320">Hospital</text><text x="647" y="343">C364</text>
+  <text x="449" y="309" transform="rotate(-90 449 309)">Berth</text>
+  <text x="551" y="309" transform="rotate(-90 551 309)">Berth</text>
+  <text class="b" x="150" y="301">X1467</text><text class="b" x="850" y="301">X1472</text>
+ </g>
+ <path stroke="#4581aa" stroke-width="12" d="M390 395H418M582 395H610"/>
+ <path stroke="#143446" stroke-width="2" d="M396 389V403M404 389V403M412 389V403M588 389V403M596 389V403M604 389V403"/>
+ <path class="route" d="M177 558V434H823V558M240 434V255H198V184M760 434V255H802V184"/>
+ <g fill="#087b66"><path d="M188 189L198 172L208 189ZM792 189L802 172L812 189Z"/></g>
+ <path class="dashed" d="M112 470H888"/>
+ <rect x="226" y="486" width="548" height="100" rx="27" fill="#cedbe2" stroke="#143446" stroke-width="3"/>
+ <path d="M226 577V591H774V577" fill="#fafaf6"/>
+ <g text-anchor="middle">
+  <text class="b" x="500" y="524">No. 2  ·  present coaming +0.1754</text>
+  <text x="500" y="551">Forward edge of the fitted cover, unchanged</text>
+  <text class="note" x="60" y="324">−1.6764</text><text class="note" x="60" y="400">−0.8382</text>
+  <text class="note" x="60" y="457">0.0000</text>
+  <text class="note" x="941" y="324">103 F</text><text class="note" x="941" y="400">102 F</text><text class="note" x="941" y="457">101 F</text>
+ </g>
+ <path class="thin" d="M93 319H111M889 319H914M94 395H165M834 395H913"/>
+ <path class="route" d="M18 612H65"/><text x="78" y="618">Walk at −0.40</text>
+ <path class="dashed" d="M272 612H319"/><text x="332" y="618">Previous wall</text>
+ <path stroke="#4581aa" stroke-width="10" d="M532 612H567"/><text x="581" y="618">Guarded light</text>
+ <path class="thin" d="M814 603V614H904V603"/><text x="920" y="618">1 m</text>
+ <text x="18" y="662">The court plan shows the returns. Frame assignments and lights follow Read’s reconstruction.</text>
+ <text x="18" y="690">Door arcs are fitted. Side doors farther forward and the two passenger stair banks are outside this detail.</text>
+</g>
+</svg>

@@ -34,7 +34,7 @@ try{
      await page.locator('#list button').first().click()
      assert((await page.innerText('#item')).includes(term))
    }
-   for(const [term,view] of [['shaft tunnel · port','SHAFT122'],['shaft tunnel · starboard','SHAFT'],['electrical generating room','DYNAMO123'],['port private bath 114','BATH125'],['starboard private bath 113','BATH120'],['third-class waiting room','WAIT608'],['third-class surgery','SURGERY608'],['third-class after stair hall','AFTERD'],['class division lobby','R9'],['after grand staircase','R10'],['café parisien','R8'],['restaurant kitchen','R11'],['second-class smoking room','P2'],['second-class library','P3'],['second-class dining saloon','P4'],
+   for(const [term,view] of [['shaft tunnel · port','SHAFT122'],['shaft tunnel · starboard','SHAFT'],['electrical generating room','DYNAMO123'],['port private bath 114','BATH125'],['starboard private bath 113','BATH120'],['third-class waiting room','WAIT608'],['third-class surgery','SURGERY608'],['third-class after stair hall','AFTERD'],['open promenade return · port','R9'],['open promenade return · starboard','RETURN618'],['after grand staircase','R10'],['café parisien','R8'],['restaurant kitchen','R11'],['second-class smoking room','P2'],['second-class library','P3'],['second-class dining saloon','P4'],
        ['reading and writing room','A2'],['first-class lounge','A4'],['port after gallery','A6'],
        ['smoking room and hearth','A11'],['smoking room bar','A12'],['smoking room pantry','A13'],['verandah café and palm court · port','A10']]){
      await page.fill('#search',term)

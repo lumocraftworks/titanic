@@ -48,8 +48,8 @@ for(const [mask,,,,file,,,a,b] of rows){
 const best=[...shared].sort((a,b)=>b[1]-a[1])[0]
 console.log('582',rows.length,files,gain,best)
 assert.equal(rows.length,904)
-assert.equal(gain,170)
-assert.equal(files.get('bow').best,1207832)
-assert.deepEqual(best,[281474976710657n,389])
-assert.equal(shared.get(1n),337)
-assert.equal(shared.get(2251799813685249n),236)
+assert.equal(gain,0)
+assert.equal(files.get('bow').best,1214955)
+assert.deepEqual(best,[1n,312])
+assert.equal(shared.get(281474976710657n),276)
+assert.equal(shared.get(2251799813685249n),183)

@@ -66,7 +66,8 @@ def fit(q,nav,batches,deck):
     for i in range(370,376):
         at(i,toward=-1)
     for i in (344,345,348,349,361,365,390,391,392,393,394,396,397):
-        at(i,toward=-1 if i in (361,365,390,392,393,396) else 1,hand=-1 if i in (345,390) else 1)
+        # 618. Both alley leaves swing aft on the inboard jamb in 14b.
+        at(i,toward=-1 if i in (361,365,390,392,393,396) else 1,hand=-1 if i in (344,390) else 1)
     for i in (352,355,363,364,382,385,386,387,388):
         at(i,mode='pair',glass=i<380,toward=-1 if i in (352,355,364,382,385) else 1)
     for inner,x,a,b in branches(q):

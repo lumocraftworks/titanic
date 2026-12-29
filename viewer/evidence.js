@@ -24,6 +24,10 @@ export function evidence(place,d){
  const recess=title==='D Deck · Port recess · use unknown'
  const sheetE=['White Star Line · E Deck · sheet 004','https://shiphistory.org/wp-content/uploads/2022/09/love_art_004.jpg']
  const plateV=['The Shipbuilder · joint plan, Plate V','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n320/mode/1up']
+ if(title==='C Deck · Forward well hospital lights'||/^C Deck · (Port|Starboard) crew (hospital|passage)$/.test(title)){
+   add('Rooms','The court plan labels two crew hospitals between the well entrances. The berth arrangements and fittings remain estimates.',['Court exhibit 14b · C Deck','https://commons.wikimedia.org/wiki/File:Deck_Views_of_RMS_Titanic_-_DPLA_-_d1f1d1cb8d7c33ec4579d41f41f74802_%28page_2%29.jpg'])
+   add('Recess','Two guarded lights and stepped entrances follow the later reconstruction. The doors retain low inspection thresholds.',['Bob Read · forward well elevation','https://titanic-cad-plans.website/wp-content/uploads/2026/06/Titanic7-website.pdf'])
+ }
  if(title==='C Deck · Bunker hatch grating'||title==='C Deck · No. 2 hatch ventilation grating'){
    const bunker=title.includes('Bunker')
    add('Use',bunker?'The inquiry associates this hatch with baggage, mails, specie and lower cargo.':'The inquiry places No. 2 beside the bunker hatch in the forward well.',inquiry)
@@ -44,6 +48,11 @@ export function evidence(place,d){
  }
  const firing=/^Boiler room [1-6] · firing floor$/.test(title)
  const grating=title.match(/^Boiler room ([1-6]) · (port|starboard) grating below G Deck$/)
+ if(title==='Boiler room 2 · firing floor'||title==='No. 2 · starboard ash discharge at J'){
+   add('Equipment','The two See’s ash ejectors were recessed in the coal bank. The guards and castings use estimated sizes.',['The Shipbuilder · Fig. 44','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n236/mode/1up'])
+   add('Operation','Ash went through a low grating to a water jet. The model stops the discharge pipe at the side of the recess.',['Art Braunschweiger · ash ejectors','https://www.titanicmodel.net/uploads/4/1/6/0/41607523/titanics_ash_ejectors.pdf'])
+   add('Escape','The after ladder marks do not identify a side or an Orlop landing. The two forward flights end on inspection gratings.',['Longitudinal section · Plate VI','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n322/mode/1up'])
+ }
  const cavell=['Cavell · Q4194–4210, 4228–31','https://www.titanicinquiry.org/BOTInq/BOTInq05Cavell01.php']
  if(grating){
    // Measured against each wing strip at the ladder head. See check 597.
@@ -93,6 +102,10 @@ export function evidence(place,d){
  }
  if(/^(G Deck · Baggage hold landing|Orlop · Baggage hold)/.test(title)){
    add('Port stair','The inquiry describes a port stair from G Deck to the baggage hold. Its alignment, slope and lower floor height are estimates.',['British inquiry · Progress of flooding','https://titanicinquiry.org/BOTInq/BOTReport/botRepGradEff.php'])
+ }
+ if(title.startsWith('Orlop · Mail hold')){
+   add('Mail hold','Boxhall saw floating mail bags from the stair. This small sample shows one possible arrangement before flooding. The positions and sizes are estimates.',['Boxhall · Q15374–15377','https://www.titanicinquiry.org/BOTInq/BOTInq13Boxhall01.php'])
+   add('Registration','The 1906 rules required seals and labels for sea mail. An F on a letter sack marked the registered packet inside. The fittings are illustrative.',['Postal regulations · Article XXIV','https://dheller.org/Timeline-files/US-Statutes/v35/treaties/UPU-Regulations-1906.pdf#page=30'])
  }
  if(/^(Orlop · (Baggage hold|Mail bags|Mail hold)|No[.]? 3 baggage to mail room)/.test(title)){
    add('Mail room','The joint drawing shows a centreline door swinging into the mail room. The fit and hardware are estimates. No partition separates the mail functions.',plateV)
@@ -248,8 +261,11 @@ export function evidence(place,d){
    add('Access','The exhibit shows the emergency door to port. The comparative plan shows it to starboard, as fitted here. The shaft tunnel landing remains unknown.',plans('C'))
  }else if(/^(C Deck · Starboard surgery( landing)?|D Deck · (Medical passage|Hospital side ward|Isolation ward)|Hospital stairs)$/.test(title)){
    add('Use','The C surgery and the D hospital for first and second class were connected by a stair.', ['Titanic medical history','https://pmc.ncbi.nlm.nih.gov/articles/PMC13290243/'])
-   add('Access','The Titanic drawing marks the descent at the after end of the surgery. It shows an after entrance where the model still has a class boundary.', ['Court exhibit 14b · C Deck',exhibit[1]])
+   add('Access','The Titanic drawing marks the descent at the after end of the surgery. A separate door opens aft to the promenade beside the cabin alley.', ['Court exhibit 14b · C Deck',exhibit[1]])
    add('Layout','The alley door follows the joint plan. Stair length, landing positions, ward returns and furniture are estimates.', ['The Shipbuilder · Plate IV','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n318/mode/1up'])
+ }else if(title==='C Deck · open promenade return'){
+   add('Access','The inquiry describes doors from the promenade into the first-class alleys on both sides.',inquiry)
+   add('Layout','The plan shows open turns around the second-class entrance on both sides. Their widths are fitted.',['Court exhibit 14b · C Deck',exhibit[1]])
  }else if(/^D Deck · Third-class (waiting room|surgery)$/.test(title)){
    add('Use','Third-class passengers had a separate dispensary aft on D. The surgery served as a consulting room.', ['Titanic medical study','https://pmc.ncbi.nlm.nih.gov/articles/PMC13290243/'])
    add('Layout','A later Titanic reconstruction suggests a corner bench, couch and cupboard. Dimensions are fitted and the basin is conjectural.', ['The Bonds of Service · page 13','https://www.aquietsea.org/pdfs/THE%20BONDS%20OF%20SERVICE.pdf#page=13'])
@@ -445,6 +461,10 @@ export function evidence(place,d){
      add('Opening','The plan shows an opening at the inboard end. The recess, 700 mm leaf and inward swing are estimates.',exhibit)
    }else if(d.gate325){
      add('Opening','Exhibit 14b shows the starboard door and room. The width, hinge hand and solid panel are estimates.',exhibitA)
+   }else if(d.stop618){
+     add('Opening','The 1911 plan shows a door into the alley. Its presence on Titanic is uncertain. The angle keeps the stair landing clear.', ['The Shipbuilder · Plate IV','https://archive.org/details/the_shipbuilder_special_numbers_images_201909/page/n318/mode/1up'])
+   }else if(d.gate618||['X344','X345'].includes(d.gate55)){
+     add('Opening',d.gate618?'A separate door opens aft from the hospital stair to the promenade. Width and panel are estimated.':'The cabin alley opens aft onto the promenade return. Width and panel are estimated.',['Court exhibit 14b · C Deck',exhibit[1]])
    }else if(d.gate55){
      const id=Number(d.gate55.slice(1))
      const k=d.across||({d:'D',j:'D',L:'C',T:'Boat'})[d.level]||d.level

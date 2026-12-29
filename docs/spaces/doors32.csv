@@ -405,16 +405,16 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 406,ThirdFront,Third-class after entrance,-3.540,198.960,-4.049,X811,C070 C068,Partial,"Clear centre line, passage or furnishing unconfirmed"
 407,ThirdFront,Third-class after entrance,3.540,198.960,-4.049,X812,C070 C068,Partial,"Clear centre line, passage or furnishing unconfirmed"
 408,LampRoom,Lamp room,-7.990,0.000,-2.768,X800,C006 C011,Complete,Lamp room racks and two-sided threshold
-409,CrewLeaf,Port crew passage,-3.590,0.000,-2.748,X1467,C361 C011,Partial,"Crew threshold clear, swing and fit inferred"
-410,CrewLeaf,Galley store,-2.320,-3.650,-2.596,X1052,C361 C008,Partial,"Crew threshold clear, swing and fit inferred"
-411,CrewLeaf,Port crew hospital,-2.320,-1.500,-2.684,X1469,C361 C363,Partial,"Crew threshold clear, swing and fit inferred"
+409,CrewLeaf,Port crew passage,-2.890,-1.676,-2.678,X1467,C361 C011,Partial,"Crew threshold clear, swing and fit inferred"
+410,CrewLeaf,Galley store,-2.320,-3.970,-2.583,X1052,C361 C008,Partial,"Crew threshold clear, swing and fit inferred"
+411,CrewLeaf,Port crew hospital,-2.320,-2.390,-2.647,X1469,C361 C363,Partial,"Crew threshold clear, swing and fit inferred"
 412,CrewLeaf,Carpenter’s shop,-2.320,-10.520,-2.315,X1470,C361 C368,Partial,"Crew threshold clear, swing and fit inferred"
 413,CrewLeaf,Seamen’s mess,-4.315,-11.420,-2.283,X1049,C361 C003,Partial,"Crew threshold clear, swing and fit inferred"
 414,CrewLeaf,Crew galley,-4.315,-7.270,-2.453,X1050,C361 C004,Partial,"Crew threshold clear, swing and fit inferred"
 415,CrewLeaf,Deck hands’ cabin,-4.315,-17.260,-2.044,X1471,C361 C369,Partial,"Crew threshold clear, swing and fit inferred"
-416,CrewLeaf,Starboard crew passage,3.590,0.000,-2.748,X1472,C362 C011,Partial,"Crew threshold clear, swing and fit inferred"
-417,CrewLeaf,Starboard crew hospital,2.320,-1.500,-2.684,X1053,C362 C364,Partial,"Crew threshold clear, swing and fit inferred"
-418,CrewLeaf,Crew surgery,2.320,-3.820,-2.589,X1474,C362 C365,Partial,"Crew threshold clear, swing and fit inferred"
+416,CrewLeaf,Starboard crew passage,2.890,-1.676,-2.678,X1472,C362 C011,Partial,"Crew threshold clear, swing and fit inferred"
+417,CrewLeaf,Starboard crew hospital,2.320,-2.390,-2.647,X1053,C362 C364,Partial,"Crew threshold clear, swing and fit inferred"
+418,CrewLeaf,Crew surgery,2.320,-4.220,-2.572,X1474,C362 C365,Partial,"Crew threshold clear, swing and fit inferred"
 419,CrewLeaf,Firemen’s mess,4.315,-7.270,-2.453,X1051,C362 C005,Partial,"Crew threshold clear, swing and fit inferred"
 420,CrewLeaf,Greasers’ mess,4.315,-14.450,-2.159,X1475,C362 C370,Partial,"Crew threshold clear, swing and fit inferred"
 421,CrewLeaf,Lamp trimmer and storekeeper,4.315,-17.260,-2.044,X1476,C362 C371,Partial,"Crew threshold clear, swing and fit inferred"
@@ -611,7 +611,7 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 612,RoomLeaf,Starboard bath 89,11.750,142.760,-4.656,X570,C254 C256,Partial,"14b paired baths, WC openings and hardware inferred"
 613,RoomLeaf,C-91,8.330,146.180,-4.603,X571,C046 C257,Complete,Clear centre line and fitted adjoining space
 614,RoomLeaf,C-93,8.330,149.370,-4.578,X572,C046 C258,Complete,Clear centre line and fitted adjoining space
-615,RoomLeaf,Starboard surgery,8.330,155.530,-4.531,X573,C046 C379,Partial,"Plate IV alley access, after entrance on 14b differs"
+615,RoomLeaf,Starboard surgery,8.330,155.530,-4.531,X573,C046 C379,Partial,Plate IV alley opening · folded-back stop fitted · 14b unclear
 616,RoomLeaf,Starboard WC 57,11.920,73.630,-4.481,X574,C217 C218,Partial,"14b paired baths, WC openings and hardware inferred"
 617,RoomLeaf,Starboard bath 57,11.180,74.940,-4.489,X575,C217 C219,Partial,"14b paired baths, WC openings and hardware inferred"
 618,RoomLeaf,Starboard WC 61,11.920,82.940,-4.582,X576,C224 C225,Partial,"14b paired baths, WC openings and hardware inferred"
@@ -1305,8 +1305,8 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1307,Panel55,Kitchen to pantry,-4.000,140.700,-1.881,X373,B033 B037,Partial,Study 55 · hinged opening · fit estimated
 1308,Panel55,Kitchen return,-7.450,143.000,-1.879,X374,B033 B039,Partial,Study 55 · hinged opening · fit estimated
 1309,Panel55,Waiters’ pantry,-1.850,143.000,-1.858,X375,B037 B039,Partial,Study 55 · hinged opening · fit estimated
-1310,Panel55,Class division,-7.680,157.850,-4.509,X344,C045 C054,Partial,Study 55 · hinged opening · fit estimated
-1311,Panel55,Class division,7.680,157.850,-4.509,X345,C046 C055,Partial,Study 55 · hinged opening · fit estimated
+1310,Panel55,Class division,-7.680,157.850,-4.509,X344,C045 C054,Partial,"Exhibit 14b · aft swing onto open return, width and panel fitted"
+1311,Panel55,Class division,7.680,157.850,-4.509,X345,C046 C055,Partial,"Exhibit 14b · aft swing onto open return, width and panel fitted"
 1312,Panel55,Purser,9.380,53.390,-4.154,X348,C019 C334,Partial,Study 55 · hinged opening · fit estimated
 1313,Panel55,Enquiry,9.380,57.100,-4.222,X349,C021 C334,Partial,Study 55 · hinged opening · fit estimated
 1314,Panel55,Reading and writing room,3.150,82.350,0.962,X361,A043 A044,Partial,Study 55 · hinged opening · fit estimated
@@ -1640,3 +1640,4 @@ assembly,family,label,starboard_m,station_m,elevation_m,link,spaces,status,basis
 1642,CoalSlide593,Hold · No. 4 after starboard bunker,10.820,70.659,-21.350,X1870,Hold010 Hold009,Partial,"Cavell 4194–4209, No. 4 after starboard bunker, slide size secondary, position fitted"
 1643,AfterAccess,Waiting room to surgery,0.000,200.520,-6.913,X1872,D067 D069,Partial,"Plate IV waiting room and surgery, Titanic diagram supports door, width and furniture fitted"
 1644,ServiceLeaf,Landing to surgery,9.700,155.530,-4.541,X1874,C379 C259,Partial,"Surgery door on exhibit 14b, shelf and swing fitted"
+1645,Panel55,Hospital stair to promenade,9.015,157.850,-4.518,X1875,C379 C053,Partial,"Exhibit 14b · aft swing onto open return, width and panel fitted"

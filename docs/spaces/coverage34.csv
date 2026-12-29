@@ -215,7 +215,7 @@ C004,C,Crew galley,sampled,L,-5.1,-8.214
 C005,C,Firemen’s mess,sampled,L,5.1,-8.214
 C006,C,Lamp room,sampled,L,-7.99,-0.152
 C007,C,Third-class port entrance,sampled,L,-6.46,-0.213
-C008,C,Galley store,sampled,L,-2.08,-3.65
+C008,C,Galley store,sampled,L,-2.08,-3.97
 C009,C,Third-class starboard entrance,sampled,L,6.46,-0.213
 C010,C,Firemen’s mess return,sampled,L,8.16,-6.302
 C011,C,Forward well and third-class promenade,sampled,W,-6.46,2.9
@@ -236,8 +236,8 @@ C046,C,First-class after cabin alley · starboard,sampled,C,7.275,153.18
 C050,C,First-class after cross passage,sampled,C,-6.87,153.18
 C052,C,Second-class covered promenade · port,sampled,C,-11.95,182.685
 C053,C,Second-class covered promenade · starboard,sampled,C,11.95,182.685
-C054,C,Class division lobby · port,sampled,C,-7.68,158.047
-C055,C,Class division lobby · starboard,sampled,C,7.68,158.047
+C054,C,Open promenade return · port,sampled,C,-7.68,158.047
+C055,C,Open promenade return · starboard,sampled,C,7.68,158.047
 C056,C,Second-class lift and turn,sampled,M,1.85,159.426
 C057,C,Library forward stair and lift,sampled,C,-1.85,161.524
 C058,C,Second-class library,sampled,C,-3.65,166.052
@@ -930,18 +930,18 @@ D068,D,After stair side return · port,sampled,V,-3.45,201.015
 D069,D,Third-class surgery,sampled,V,1.35,201.01
 D070,D,After stair side return · starboard,sampled,V,3.45,201.015
 C360,C,No. 1 hatch trunk,void,,,
-C361,C,Port crew passage,sampled,L,-3.59,-0.253
-C362,C,Starboard crew passage,sampled,L,3.59,-0.253
-C363,C,Port crew hospital,sampled,L,-2.08,-1.5
-C364,C,Starboard crew hospital,sampled,L,2.08,-1.5
-C365,C,Crew surgery,sampled,L,2.08,-3.82
+C361,C,Port crew passage,sampled,L,-2.89,-1.933
+C362,C,Starboard crew passage,sampled,L,2.89,-1.933
+C363,C,Port crew hospital,sampled,L,-2.08,-2.39
+C364,C,Starboard crew hospital,sampled,L,2.08,-2.39
+C365,C,Crew surgery,sampled,L,2.08,-4.22
 C366,C,Crew stair enclosure,void,,,
 C367,C,Forward fan casing,void,,,
 C368,C,Carpenter’s shop,sampled,L,-2.08,-10.52
 C369,C,Deck hands’ cabin,sampled,L,-4.546,-17.26
 C370,C,Greasers’ mess,sampled,L,4.546,-14.45
 C371,C,Lamp trimmer and storekeeper,sampled,L,4.546,-17.26
-C372,C,Crew passage around No. 1,sampled,L,-2.15,-16.38
+C372,C,Crew passage around No. 1,sampled,L,-2.124,-16.38
 D071,D,Crew landing and spiral heads,sampled,U,-5.1,-10.89
 D072,D,No. 1 hatch trunk,void,,,
 D073,D,Wine steward,sampled,d,-10.796,110.56

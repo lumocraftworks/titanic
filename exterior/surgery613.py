@@ -31,6 +31,17 @@ def build(q,nav,batches,deck,box):
     leaves[-1].update(kind='public',turn=1,label='Landing to surgery',level='C',gate613='X1874')
     nav['leaves'].append(leaves[-1])
 
+    # 618. Opposing arcs on 14b place this hinge outboard of the
+    # hospital door. Use the same estimated joinery as the alley.
+    from public55 import panel
+    from doors29 import record
+    _,s,x,w,label,_=nav['return618']
+    d=Parts(batches,'Panel55','after',(x,s,deck(x,s,'C')),(-1,0))
+    record(d,w-.12,2.09,label,'public')
+    leaves[-1].update(level='C',turn=1,gate618='X1875')
+    nav['leaves'].append(leaves[-1])
+    panel(d,w-.12,2.09,False,False)
+
     # The D floor has tapered to the second-class height here.
     lower=height(vars(q),FOOT)
     def up(s,f):

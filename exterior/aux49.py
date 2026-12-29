@@ -145,13 +145,7 @@ def build(q,nav,batches):
             x,inset=ASH[number][hand>0]
             s=a-inset if number==4 else c+inset
             d=item('AshEjector',hand*x,s,.94,1.02)
-            d.box('iron',0,0,0,.84,.84,.12,True)
-            drum(d,0,0,.12,.49,.225)
-            d.sweep('port',[[(r*cos(j*tau/16),r*sin(j*tau/16),h) for j in range(16)]
-                            for h,r in [(.55,.17),(.93,.42),(1.02,.42),(1.02,.37),(.57,.125)]],True)
-            d.pipe('iron',[(0,0,.34),(0,pipe,.34),(0,pipe,2.63),
-                           (0,pipe,3.28),(hand*1.15,pipe,4.32)],.102,True,12)
-            for z in [1.27,2.5]:
-                d.rod('buff',(0,pipe,z),(0,pipe,z+.067),.15,True,16)
+            from ash620 import hopper
+            hopper(d,hand,pipe,nav)
         if number in [2,4,6]:
             direct('BallastBilge',-3.66,c-.47,12,18,14)

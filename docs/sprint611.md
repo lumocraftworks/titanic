@@ -1,5 +1,7 @@
 # What moved the two forward hatches by 1.78 m?
 
+[Study 616](sprint616.md) completes the C Deck part of the first step below. The former +0.046 m wall has been replaced by the recessed hospital boundary. The E, F and G limits and the remaining offset conflict still apply.
+
 [Look through the grating on No. 2](https://rmstitanic.app/explore/?start=GRATE546). The [cover one deck below](https://rmstitanic.app/explore/?start=HATCH366) sits under it. Walk aft past [the bunker hatch](https://rmstitanic.app/explore/?start=BUNKER610). The two hatches look farther apart on the drawings than in the model. Is the ship missing a turn in the cargo shaft?
 
 **The evidence supports a difference in measurement origins.** The [earlier 1.78 m comparison](sprint610.md) used a deck break on one part of the court exhibit and a bulkhead on another. Almost all of the difference can be explained without using either hatch to set the scale. The present model also has a separate error in the distance between the openings. The pair should be about **7.09 m apart** on the frame trial, compared with 6.61 m today.

@@ -1926,3 +1926,5 @@ primary_light,band,side,station_m,mesh,review,member_lights,related_lights
 2057,A,starboard,52.741,shell.Cabin.pane,Through opening tested,2057,
 2058,A,port,54.570,shell.Cabin.pane,Through opening tested,2058,
 2059,A,starboard,54.570,shell.Cabin.pane,Through opening tested,2059,
+2060,C,port,-0.838,shell.Hospital616.pane,Component review,2060,
+2061,C,starboard,-0.838,shell.Hospital616.pane,Component review,2061,

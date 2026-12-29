@@ -94,7 +94,7 @@ function moving(d){
 }
 function sweep(d,panel,fixture,limit){
  let gap=limit,first=null
- for(let j=0;j<=180;j++){
+ for(let j=0;j<=2*(d.stop618??90);j++){
    const t=hinge(d,j)
    if(beyond(fixture,panel,t,gap))continue
    gap=Math.min(gap,measure(fixture,panel,t))
@@ -109,7 +109,7 @@ for(const {d,v} of list){
  if(!v.length){distant++;continue}
  const trial=controls.find(c=>c.label===d.label)
  const {gap}=sweep(d,panel,mesh(v),trial?.10:.010)
- sweeps+=181
+ sweeps+=2*(d.stop618??90)+1
  assert(gap>=.010,[d.label,gap])
  if(!trial)continue
  assert(Math.abs(gap-trial.gap)<.0001,[d.label,gap])
@@ -140,10 +140,10 @@ for(const {d,v} of list){
 }
 assert(controls.every(c=>c.verified))
 // Rehanding the starboard wardrobe entrances in 494 brings one more room within range.
-// 613. The surgery entrance now opens onto the landing. Both
-// fixtures moved beyond this 1.4 m sample. Check the frame in 613.
-assert(!list.find(({d})=>d.label==='Starboard surgery').v.length)
-assert.deepEqual([distant,sweeps],[15,48327])
+// 618. Moving the pivot inboard brings an alley fixture within the
+// 1.4 m selection. Sweep the full throw and test the jamb in 613.
+assert(list.find(({d})=>d.stop618).v.length)
+assert.deepEqual([distant,sweeps],[14,48672])
 console.log('486 · C Deck',{doors:list.length,distant,sweeps})
 
 // Extend the same check to identified second-class cabin groups.

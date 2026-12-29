@@ -35,17 +35,25 @@ def rooms(q,routes,area,solid,box):
         for x,w,label in doors:
             # The hospital landing is approached from the forward
             # stair. Seat the jambs beyond the aft-hung moving leaf.
-            rough=w+.184 if label=='Starboard surgery' else w
+            return618=label in ('Class division','Hospital stair to promenade')
+            rough=w+.184 if label=='Starboard surgery' else w+.078 if return618 else w
             a,b=x-rough/2,x+rough/2
             assert l<=a<b<=r,(label,a,b,l,r)
             piece(l,a)
             trim(x,rough,2*half,2.17,h-2.17,'chalk')
             for u in [a,b]:
                 trim(u,.095,.18,0,2.2,'deck')
-                trim(u,.15,.2,0,.22,'deck')
-                trim(u,.16,.2,2.05,.13,'buff')
+                trim(u,.11 if return618 else .15,.2,0,.22,'deck')
+                trim(u,.12 if return618 else .16,.2,2.05,.13,'buff')
+            if return618:
+                # Plant stops on the forward face. Clear both arcs and
+                # close the gap between the moving panel and lining.
+                for j in (-1,1):
+                    box('shell','deck',x+j*(w/2-.035),s-.059,Z[level],.079,.024,2.105)
+                for z,height in [(0,.034),(2.07,.108)]:
+                    box('shell','deck',x,s-.059,Z[level]+z,w-.136,.024,height)
             trim(x,w+.24,.18,2.18,.112,'deck')
-            trim(x,w+.34,.205,2.29,.043,'deck')
+            trim(x,w+(.24 if return618 else .34),.205,2.29,.043,'deck')
             routes[group].append([level,x if axis else s,s if axis else x,w,label,'x' if axis else 's'])
             l=b
         piece(l,r)
@@ -75,14 +83,21 @@ def rooms(q,routes,area,solid,box):
     routes['passenger'].append(['C',129,c,w,'Cabin alley','s'])
     wall('C',129,-2.8,2.8)
     wall('C',136.2,-rear,c+w/2,[(sign*c,w,'Cabin alley') for sign in [-1,1]])
-    wall('C',157.85,-rear,rear,[(sign*c,1.12,'Class division') for sign in [-1,1]])
+    # 618. Exhibit 14b shows a second leaf aft of the hospital stair.
+    # Keep the old threshold ordinals by recording this one separately.
+    from surgery613 import X,OUT
+    wall('C',157.85,-rear,OUT,[(sign*c,1.12,'Class division') for sign in [-1,1]]+
+         [(X,1.00,'Hospital stair to promenade')])
+    routes['return618']=routes['passenger'].pop()
+    area('C',157.8,157.96,8.33,OUT)
     for sign in [-1,1]:
         l,r=sorted([sign*(c-w/2),sign*(c+w/2)])
         floor('C',59.75,129,l,r)
         floor('C',136.2,157.8,l,r)
         # The adjacent promenade floor begins at 157.8.
         area('C',157.8,157.96,l,r)
-        wall('C',sign*rear,157.95,160.56,[(p['classDoor'],1.14,'Promenade return')],True)
+        # The transverse returns are open to both flanking promenades.
+        routes['passenger'].append(['C',p['classDoor'],sign*rear,2.50,'Promenade return','x'])
     cabins26.rooms(q,routes,floor,wall,box)
     accommodation.build(q,routes,floor,wall,box)
     floor('C',52.62,59.75,front,13.24)

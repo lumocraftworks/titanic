@@ -665,10 +665,10 @@ X340,threshold,Cabin alley,model · position inferred,1.3,C022 C044,1,C,129,-7.6
 X341,threshold,Cabin alley,model · position inferred,1.3,C023 C044,1,C,129,7.68,
 X342,threshold,Cabin alley,model · position inferred,1.3,C044 C045,1,C,136.2,-7.68,
 X343,threshold,Cabin alley,model · position inferred,1.3,C044 C046,1,C,136.2,7.68,
-X344,threshold,Class division,model · position inferred,1.12,C045 C054,1,C,157.85,-7.68,
-X345,threshold,Class division,model · position inferred,1.12,C046 C055,1,C,157.85,7.68,
-X346,threshold,Promenade return,model · position inferred,1.14,C052 C054,1,C,159.18,-8.85,
-X347,threshold,Promenade return,model · position inferred,1.14,C053 C055,1,C,159.18,8.85,
+X344,threshold,Class division,model · position inferred · 14b alley door,1.12,C045 C054,1,C,157.85,-7.68,
+X345,threshold,Class division,model · position inferred · 14b alley door,1.12,C046 C055,1,C,157.85,7.68,
+X346,threshold,Promenade return,model · position inferred · 14b open turn,2.5,C052 C054,1,C,159.18,-8.85,
+X347,threshold,Promenade return,model · position inferred · 14b open turn,2.5,C053 C055,1,C,159.18,8.85,
 X348,threshold,Purser,model · position inferred,0.95,C019 C334,1,C,53.39,9.38,
 X349,threshold,Enquiry,model · position inferred,1.1,C021 C334,1,C,57.1,9.38,
 X350,threshold,D entrance,model · position inferred,2.25,D012 D013,1,D,56.95,-7.6,
@@ -894,7 +894,7 @@ X569,threshold,Starboard WC 89,model · 14b · inferred,0.66,C256 C255,1,C,144.6
 X570,threshold,Starboard bath 89,model · 14b · inferred,0.86,C254 C256,1,C,142.76,11.75,
 X571,threshold,C-91,model · 14b · inferred,0.86,C046 C257,1,C,146.18,8.33,
 X572,threshold,C-93,model · 14b · inferred,0.86,C046 C258,1,C,149.37,8.33,
-X573,threshold,Starboard surgery,1911 Plate IV alley leaf · 14b entrance differs · fitted,0.86,C046 C379,1,C,155.53,8.33,
+X573,threshold,Starboard surgery,1911 Plate IV alley leaf · 14b unclear · fitted stop,0.86,C046 C379,1,C,155.53,8.33,
 X574,threshold,Starboard WC 57,14b · inferred lobby threshold,0.66,C217 C218,1,C,73.63,11.92,
 X575,threshold,Starboard bath 57,14b · inferred lobby threshold,0.66,C217 C219,1,C,74.94,11.18,
 X576,threshold,Starboard WC 61,14b · inferred lobby threshold,0.66,C224 C225,1,C,82.94,11.92,
@@ -1374,8 +1374,8 @@ X1048,open edge,Second-class promenade · starboard,model · B Deck exhibit 14b 
 X1049,door,Seamen’s mess,model · 14b crew fit inferred,0.9,C361 C003,1,C,-11.42,-4.315,L
 X1050,door,Crew galley,model · 14b crew fit inferred,0.9,C361 C004,1,C,-7.27,-4.315,L
 X1051,door,Firemen’s mess,model · 14b crew fit inferred,0.9,C362 C005,1,C,-7.27,4.315,L
-X1052,door,Galley store,model · 14b crew fit inferred,0.9,C361 C008,1,C,-3.65,-2.32,L
-X1053,door,Starboard crew hospital,model · 14b crew fit inferred,0.9,C362 C364,1,C,-1.5,2.32,L
+X1052,door,Galley store,model · 14b crew fit inferred,0.9,C361 C008,1,C,-3.97,-2.32,L
+X1053,door,Starboard crew hospital,model · 14b crew fit inferred,0.9,C362 C364,1,C,-2.39,2.32,L
 X1054,door,Port crew washroom,model · comparative D plan · fit inferred,0.9,D002 D004,1,D,-11.72,-6.63,U
 X1055,door,Starboard crew washroom,model · comparative D plan · fit inferred,0.9,D003 D005,1,D,-11.72,6.63,U
 X1056,review,Former bath point within D-46 · closed,old reservation · use the printed bedroom entrance,,D119 D007,1,D,34.71,-5.51,
@@ -1475,8 +1475,8 @@ X1149,open edge,Second-class lift and turn ↔ Library forward stair and lift,in
 X1150,open edge,After stair approach ↔ After stair landing,inferred · circulation study,,C064 C065,1,C,182.88,0.0,
 X1151,door,Cooks’ quarters,model · comparative E plate · fit inferred,0.885,E013 E064,1,E,142.58,-7.2446,E
 X1152,door,Third-class cabin forward of turbine store,model · comparative E plate · fit inferred,0.885,E019 E064,1,E,143.16,7.64,E
-X1153,open edge,Class division lobby · port ↔ Library forward stair and lift,inferred · circulation study,,C054 C057,1,C,160.505,-5.955,
-X1154,open edge,Class division lobby · starboard ↔ Library forward stair and lift,inferred · circulation study,,C055 C057,1,C,160.505,5.955,
+X1153,review,Open promenade return · port ↔ Library forward stair and lift,14b · wall beside second-class entrance · no crossing shown,,C054 C057,1,C,160.505,-5.955,
+X1154,review,Open promenade return · starboard ↔ Library forward stair and lift,14b · wall beside second-class entrance · no crossing shown,,C055 C057,1,C,160.505,5.955,
 X1155,open edge,Officers’ walk and forward boats · port ↔ Forward first-class promenade · port,inferred · circulation study,,Boat010 Boat035,1,Boat,48,-10.447,
 X1156,open edge,Officers’ walk and forward boats · starboard ↔ Forward first-class promenade · starboard,inferred · circulation study,,Boat011 Boat036,1,Boat,48,10.447,
 X1157,review,Former crosswalk · continuous side deck,14b · no opening to the enclosed return here,,Boat035 Boat037,1,Boat,59.75,-10.447,
@@ -1512,8 +1512,8 @@ X1186,open edge,Starboard walk · Lounge crown forward ↔ Starboard walk · Lou
 X1187,review,Former starboard approach · duplicate of X1221,superseded · cross passage meets starboard alley here,,E068 E073,1,E,165.1,4.565,
 X1188,review,Working passage 122.5 ↔ Reciprocating engine access,casing overlap · no through route established,,E012 E063,1,E,125.0908,-5.8646,
 X1189,review,Working passage 146.8 ↔ Turbine access and sanitary rooms,casing overlap · no through route established,,E014 E064,1,E,146.8,-5.8646,
-X1190,open edge,Class division lobby · port ↔ Second-class lift and turn,inferred · circulation study,,C054 C056,1,C,159.1775,-3.06,
-X1191,open edge,Class division lobby · starboard ↔ Second-class lift and turn,inferred · circulation study,,C055 C056,1,C,159.1775,3.06,
+X1190,review,Open promenade return · port ↔ Second-class lift and turn,14b · wall beside second-class entrance · no crossing shown,,C054 C056,1,C,159.1775,-3.06,
+X1191,review,Open promenade return · starboard ↔ Second-class lift and turn,14b · wall beside second-class entrance · no crossing shown,,C055 C056,1,C,159.1775,3.06,
 X1192,open edge,Working passage 122.5 ↔ Working passage 125.09,inferred · circulation study,,E012 E013,1,E,125.0908,-8.54,
 X1193,open edge,Working passage 125.09 ↔ Working passage 146.8,inferred · circulation study,,E013 E014,1,E,146.8,-8.54,
 X1194,open edge,Forward cross passage and gangways ↔ Working passage 15.7,inferred · circulation study,,E010 E011,1,E,15.7,-5.78,
@@ -1792,14 +1792,14 @@ X1463,threshold,Starboard ladies WC 2,model · 14b · inferred,0.65,C301 C357,1,
 X1464,threshold,Starboard ladies WC 3,model · 14b · inferred,0.65,C301 C358,1,C,82.12,1.9062,
 X1465,threshold,Starboard ladies WC 4,model · 14b · inferred,0.65,C301 C359,1,C,82.12,2.6688,
 X1466,threshold,Starboard doctor bedroom,model · 14b · inferred,0.86,C327 C348,1,C,156.96,5.08,
-X1467,door,Port crew passage,model · 14b crew fit inferred,0.9,C361 C011,1,C,0,-3.59,L
+X1467,door,Port crew passage,model · 14b crew fit inferred,0.9,C361 C011,1,C,-1.6764,-2.89,L
 X1468,open edge,Crew passage around No. 1,model · 14b crew fit inferred,2.9,C361 C372,1,C,-16.38,-2.32,L
-X1469,door,Port crew hospital,model · 14b crew fit inferred,0.9,C361 C363,1,C,-1.5,-2.32,L
+X1469,door,Port crew hospital,model · 14b crew fit inferred,0.9,C361 C363,1,C,-2.39,-2.32,L
 X1470,door,Carpenter’s shop,model · 14b crew fit inferred,0.9,C361 C368,1,C,-10.52,-2.32,L
 X1471,door,Deck hands’ cabin,model · 14b crew fit inferred,0.9,C361 C369,1,C,-17.26,-4.315,L
-X1472,door,Starboard crew passage,model · 14b crew fit inferred,0.9,C362 C011,1,C,0,3.59,L
+X1472,door,Starboard crew passage,model · 14b crew fit inferred,0.9,C362 C011,1,C,-1.6764,2.89,L
 X1473,open edge,Crew passage around No. 1,model · 14b crew fit inferred,2.9,C362 C372,1,C,-16.38,2.32,L
-X1474,door,Crew surgery,model · 14b crew fit inferred,0.9,C362 C365,1,C,-3.82,2.32,L
+X1474,door,Crew surgery,model · 14b crew fit inferred,0.9,C362 C365,1,C,-4.22,2.32,L
 X1475,door,Greasers’ mess,model · 14b crew fit inferred,0.9,C362 C370,1,C,-14.45,4.315,L
 X1476,door,Lamp trimmer and storekeeper,model · 14b crew fit inferred,0.9,C362 C371,1,C,-17.26,4.315,L
 X1477,open edge,Firemen’s mess return,model · 14b crew fit inferred,2.225,C005 C010,1,C,-6.46,8.17,L
@@ -2209,7 +2209,8 @@ X1858,door,No. 3 reserve coal · port,Wilding Exhibit 4-a · reserve coal doors 
 X1859,door,No. 3 reserve coal · starboard,Wilding Exhibit 4-a · reserve coal doors · size and swings fitted,0.94,Hold004 Hold005,1,Hold,22.1764,1.74,Pipe
 X1860,flight,Baggage handling,British report · port baggage stair · course and position fitted,0.84,G007 Orlop004,1,G,9.64,-6.69,g
 X1860,flight,Baggage handling,British report · port baggage stair · course and position fitted,0.84,G007 Orlop004,2,Orlop,9.64,-4.72,Baggage
-X1861,open edge,Mail room return,Plate V · shared room · fitted survey crossing,,Orlop005 Orlop007,1,Orlop,14.92,4.02,Mail
+X1861,open edge,Mail room return,Plate V · shared room · fitted crossings forward and aft of mail stair,,Orlop005 Orlop007,1,Orlop,14.92,4.02,Mail
+X1861,open edge,Mail room return,Plate V · shared room · fitted crossings forward and aft of mail stair,,Orlop005 Orlop007,2,Orlop,19.94,4.02,Mail
 X1862,door,E Deck · Turbine casing to electrical store,Plate IV · casing to electrical store · station and breadth fitted,0.885,E064 E065,1,E,146.84,-2.13,E
 X1863,ladder,Turbine inspection landing,Scott 5721 · ascent to working alley · ladder and landing fitted · exit unresolved,0.68,Hold018 E064,1,Hold,143.23,-1.08,ER
 X1863,ladder,Turbine inspection landing,Scott 5721 · ascent to working alley · ladder and landing fitted · exit unresolved,0.68,Hold018 E064,2,E,143.23,-2.13,E
@@ -2226,3 +2227,4 @@ X1872,door,Waiting room to surgery,1911 Plate IV and Titanic medical comparison 
 X1873,flight,Hospital,1911 Plate IV and 14b · connecting stair · ends fitted,1.24,D080 C379,1,D,151.5,9.015,d
 X1873,flight,Hospital,1911 Plate IV and 14b · connecting stair · ends fitted,1.24,D080 C379,2,C,154.38,9.015,C
 X1874,door,Landing to surgery,14b · surgery off landing · fitted,0.86,C379 C259,1,C,155.53,9.7,C
+X1875,door,Hospital stair to promenade,14b and Plate IV · after entrance · width and frame fitted,0.88,C379 C053,1,C,157.85,9.015,C

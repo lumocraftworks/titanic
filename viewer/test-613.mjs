@@ -23,14 +23,22 @@ try{
    assert.equal(start.speed,6)
    assert.equal(start.point.level,k)
    assert(Math.abs(start.point.x-x)<.01&&Math.abs(start.point.station-s)<.01)
-   for(const key of ['w','s']){
+   for(const [key,goal] of [['w',157.1],['w',158.95],['s',151.4]]){
+     if(goal===158.95){
+       const button=page.locator('#doorAction')
+       const open=button.filter({hasText:'Open · Hospital stair to promenade'})
+       if(width===390)await open.tap()
+       else await open.click()
+       await button.filter({hasText:'Close · Hospital stair to promenade'}).waitFor()
+       await page.waitForTimeout(800)
+     }
      await page.keyboard.down(key)
      try{
-       await page.waitForFunction(key=>{
+       await page.waitForFunction(([key,goal])=>{
          const report=JSON.parse(document.querySelector('#stats').dataset.stream)
          const {station,level}=report.point
-         return report.ready&&(key==='w'?level==='C'&&station>154.5:level==='d'&&station<151.4)
-       },key,{timeout:30000})
+         return report.ready&&(key==='w'?level==='C'&&station>goal:level==='d'&&station<goal)
+       },[key,goal],{timeout:30000})
      }finally{await page.keyboard.up(key)}
      const state=await data()
      assert.equal(state.point.level,key==='w'?'C':'d')
@@ -39,7 +47,7 @@ try{
      assert(Math.abs(state.point.x-x)<.01)
    }
    assert.deepEqual(errors,[])
-   console.log(width,'Hospital stair','6× both ways')
+   console.log(width,'Hospital stair and promenade door','6× both ways')
    await page.close()
  }
 }finally{await browser.close()}

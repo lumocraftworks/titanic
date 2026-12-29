@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 394" role="img" aria-labelledby="title desc">
+<title id="title">Cabin doors amidships</title>
+<desc id="desc">The current best local option saves 988 bytes. Paying for two separate shapes saves another 49.</desc>
+<rect width="1040" height="394" fill="#fbf7ec"/>
+<g fill="#173848" font-family="system-ui,sans-serif" font-size="20">
+<text x="42" y="54" font-size="29" font-weight="bold">Amidships cabins · compressed bytes saved</text>
+<text x="42" y="92">Compared with the earlier 308,411-byte local choice</text>
+<text x="42" y="154">Keep shapes in the file</text><path fill="#226762" d="M318 123h385v44H318z"/><text x="641" y="153" fill="white">988</text>
+<text x="42" y="225">Fetch shapes separately</text><path fill="#226762" d="M318 194h404v44H318z"/><text x="644" y="224" fill="white">1,037</text>
+<path fill="#ba7437" d="M722 194h215v44H722z"/><text x="743" y="224" fill="white">550 for shapes</text>
+<path d="M703 172v12h19v-12m-9 12v10" fill="none" stroke="#173848" stroke-width="2"/>
+<text x="42" y="299" font-weight="bold">Only 49 extra bytes saved after paying for the shapes</text>
+<text x="42" y="342">Four other files kept their earlier choices. The viewer still loads each region independently.</text></g></svg>

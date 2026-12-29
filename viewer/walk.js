@@ -166,16 +166,16 @@ for(const [code,name,x,s,yaw,pitch] of [
 views.push(['Lamp room · port',-8.06,.55,-1.03,-.24,'L'])
 shortcuts.push('LAMP')
 for(const [code,id,x,s,yaw] of [
- ['CREWPORT',361,-3.35,-1,0],['CREWSTBD',362,3.35,-1,0],
+ ['CREWPORT',361,-3.35,-2.43,0],['CREWSTBD',362,3.35,-2.43,0],
  ['SEAMEN',3,-5.12,-11.49,-.8],['FIREMESS',5,8.16,-7.3,-.4],
  ['GREASEMESS',370,5.35,-14.45,1.64],['COOK',4,-7.92,-7.28,-2.48],
- ['MEDPORT',363,-1.32,-1.5,.94],['MEDSTBD',364,1.32,-1.5,-.94],
- ['CREWSURGERY',365,1.35,-3.82,-1.1],['CARPENTER',368,-1.18,-10.52,1.59],
- ['DSTORE',8,-1.36,-3.65,1.52],['DECKHANDS',369,-5.22,-17.26,-1.21],
+ ['MEDPORT',363,-1.32,-2.39,2.95],['MEDSTBD',364,1.32,-2.39,-2.95],
+ ['CREWSURGERY',365,1.35,-4.22,-1.1],['CARPENTER',368,-1.18,-10.52,1.59],
+ ['DSTORE',8,-1.36,-3.97,1.52],['DECKHANDS',369,-5.22,-17.26,-1.21],
  ['TRIMMER',371,5.22,-17.26,1.21],['HATCH1',372,0,-16.45,Math.PI/2]
 ]){
  const name=nav.crew45.find(r=>r[0]===id)[2]
- views.push(['C Deck · '+name,x,-s,yaw,-.33,'L'])
+ views.push(['C Deck · '+name,x,-s,yaw,(id===363||id===364) ? .035 : -.33,'L'])
  shortcuts.push(code)
 }
 for(const [code,name,x,s,yaw,pitch,level] of [
@@ -193,7 +193,7 @@ for(const [code,name,x,s,yaw,pitch,level] of [
  ['CIRCULATOR','Turbine room · circulating pump and drive',4.06,143.14,2.27,.32,'ER'],
  ['AIRPUMP','Turbine room · twin air pumps',4.04,149.3,.98,.53,'ER'],
  ['FEEDPUMP','Reciprocating room · main feed pumps',10.84,120.49,2.28,-.21,'ER'],
- ['ASH','No. 5 · ash ejector',-6.30,51.39,-2.335,-.36,'ER'],
+ ['ASH','No. 5 · ash ejector',-6.30,51.39,-2.335,-.69,'ER'],
  ...nav.services52.map(([label,x,t],i)=>[['RETURN52','LINEN52','CASING2','CASING3','KACCESS','ALINEN','PORT79'][i],label+' · inferred',x,t,0,-.25,'E']),
  ['FANS','F Deck · Fan service',-6.91,77.66,0,-.27,'m'],
  ['TANK','Pool tank inspection · inferred',12.77,49,0,-.15,'Bunker'],
@@ -915,6 +915,7 @@ export function zone(x,y,level='W'){
  if(level==='Baggage')return 'Orlop · Baggage hold · partial fit'
  if(level==='g'&&x< -6.68&&x> -7.45&&-y>9.16&&-y<10.12)return 'G Deck · Baggage hold landing'
  if(level==='Mail'&&-y<13.42)return 'Orlop · Mail room beside No. 3 hatch'
+ if(level==='Mail'&&x>5.34&&-y>=15.6)return 'Orlop · Mail hold · Registered sacks'
  if(level==='Mail'&&x<4.02)return 'Orlop · Mail bags and parcels · shared space'
  if(level==='Mail')return 'Orlop · Mail hold · partial fit'
  if(level==='g'&&x>4.38&&x<5.34&&-y>=18.34&&-y<=19.40)return 'G Deck · Mail hold landing'
@@ -1123,7 +1124,7 @@ export function zone(x,y,level='W'){
    }
    for(const [name,[a,b,l,r]] of branchEnds)
      if(s>=a&&s<=b&&x>=l&&x<=r)return 'C Deck · '+name
-   if(s>=151.92&&s<=157.80&&x>=8.33&&x<9.70)return 'C Deck · Starboard surgery landing'
+   if(s>=151.92&&s<=157.85&&x>=8.33&&x<9.70)return 'C Deck · Starboard surgery landing'
    const room=nav.accommodation.find(([,a,b,l,r])=>s>=a&&s<=b&&x>=l&&x<=r)
    if(room)return 'C Deck · '+room[0]+(['C-55','C-62'].includes(room[0])?' · sitting room':'')
  }
@@ -1137,7 +1138,7 @@ export function zone(x,y,level='W'){
  }
  if(level==='C'&&s>=59.75&&s<q.publicA.forward[0]&&ax<8.33)return 'Forward Grand · C Deck'
  if(level==='C'&&((s>=q.publicA.forward[0]&&s<=129)||(s>=136.2&&s<157.85))&&ax>7&&ax<8.4)return 'C Deck · first-class cabin alley'
- if(level==='C'&&s>=157.85&&s<=160.505&&ax>3&&ax<8.85)return 'C Deck · class division lobby'
+ if(level==='C'&&s>=157.85&&s<=160.505&&ax>3&&ax<8.85)return 'C Deck · open promenade return'
  if(level==='C'&&[...q.passenger.crossings,q.passenger.afterCross].some(t=>Math.abs(s-t)<.51)&&ax<=7)return 'C Deck · cross passage'
  const {smoke,library,saloon}=q.secondClass
  if(level==='B'){
@@ -1202,6 +1203,7 @@ export function zone(x,y,level='W'){
    if(s>=-15.50&&s<=-12&&ax>1.95&&ax<2.85)return 'C Deck · No. 1 hatch grating · '+(x<0?'port':'starboard')
    if(s>= -26.8&&Math.abs(s-q.hawser62[0])<2.6&&ax<1.55)return 'C Deck · Centre hawser reel'
    if(s< -18.55)return s< -26.8?'C Deck · Forepeak stores':'C Deck · Windlass engines'
+   if(nav.break616.some(([a,b,l,r])=>s>a&&s<=b&&x>=l&&x<=r))return 'C Deck · Forward well hospital lights'
    const room=nav.crew45.find(([id,,,a,b,l,r])=>![2,7,9].includes(id)&&s>=a&&s<=b&&x>=l&&x<=r)
    if(room)return 'C Deck · '+room[2]
  }
@@ -1334,7 +1336,10 @@ function inside(x,s,[,a,b,l,h],gap){
 }
 function foreDoor(x){
  const {doorX,doorWidth}=q.wellStairs.fore
- return Math.abs(Math.abs(x)-nav.crewEntry)<.45-pad||Math.abs(Math.abs(x)-doorX)<doorWidth/2-pad||Math.abs(x-q.lamp[3])<q.lamp[4]/2-pad
+ // The seam is now open to the passenger stair wall. The working
+ // doors are 66 inches farther forward, both entirely on L.
+ const crew=Math.abs(x)>nav.crewEntry-.45+pad&&Math.abs(x)<nav.break616[1][3]-.045-.26
+ return crew||Math.abs(Math.abs(x)-doorX)<doorWidth/2-pad||Math.abs(x-q.lamp[3])<q.lamp[4]/2-pad
 }
 let doorBlocks
 export function useDoorCollision(fn){doorBlocks=fn}
@@ -1627,6 +1632,7 @@ export function guidance(pos){
  if(pos.level==='Baggage'&&-pos.y<q.cargo37[2][6])return 'Stair to G Deck on the port side · hatch and specie room closed'
  if(pos.level==='Baggage')return 'Forward to the baggage stair · centreline door to the mail room'
  if(pos.level==='Mail'&&-pos.y<13.42)return 'Aft to the post office stair · hatch and specie room closed'
+ if(pos.level==='Mail'&&pos.x>5.34&&-pos.y>=15.6)return 'Forward to the postal stair · round the aft end for the baggage door'
  if(pos.level==='Mail'&&pos.x<4.02)return 'Port door to baggage · forward then starboard to the postal stair'
  if(pos.level==='g'&&zone(pos.x,pos.y,pos.level)==='G Deck · Baggage hold landing')return 'Face starboard for the Orlop · forward for the G Deck door'
  if(pos.level==='Mail')return 'Return up the inclined ladder to the post office · cargo cover closed'
@@ -1834,6 +1840,7 @@ export function guidance(pos){
  }
  if(pos.level==='EP'&&wing573(pos.x,-pos.y))return 'Inspection only · access unknown · leave via Viewpoints'
  if(pos.level==='EP')return -pos.y>158?'Descend the starboard stair aft to the generating sets':'Forward down the port stair · aft flight descends forward on starboard'
+ if(label==='C Deck · Starboard surgery landing')return 'Hospital stairs forward · promenade aft · Grand via alley'
  if(pos.level==='C'&&s>=15.24&&s<157.85&&label.startsWith('C Deck · ')&&!/port suite study|cabin alley/.test(label)){
    if(label.endsWith('doctor bedroom'))return 'Through the doctor’s room to the starboard alley · forward to the after Grand'
    if(s>=136.2)return 'Follow the passage forward to the after Grand · continue forward for the other staircase'
@@ -1859,7 +1866,7 @@ export function guidance(pos){
  if(label.startsWith('B Deck · Return locker'))return 'Step forward to the stewards’ crossing · both cabin alleys are open'
  if(label.startsWith('Crew stair'))return pos.level==='w'?'Cross to starboard to climb · exit port to E passage':'Climb from port · descend from starboard · walk around the aft rail to change sides'
  if(label.includes('Grand Staircase'))return 'Turn outboard to go up or take the centre flight down'
- if(label.includes('class division'))return 'Door open for inspection · first class forward · second-class promenade outboard'
+ if(label.includes('open promenade return'))return 'First class forward · second-class promenade outboard'
  if(label.includes('cabin alley')&&s>136)return 'Forward to after Grand · class division ahead going aft'
  if(label.includes('cabin alley'))return 'Forward and after Grand Staircases at either end'
  if(pos.level==='d'&&s>=59.75&&s<107.44)return 'Forward to the Grand · pass either side of the uptake'
@@ -1958,6 +1965,7 @@ export function guidance(pos){
  if(pos.level==='L'&&s< -26.8)return 'Aft through the starboard door · keep clear of the hatch cover'
  if(pos.level==='L'&&s< -15.65)return 'Forward between the engines · starboard for the stores · aft around No. 1 to the well'
  if(pos.level==='L'&&Math.abs(s+7.27)<.8&&a>4.315&&a<8.4)return 'Face forward at the inboard stair for D Deck · crew passage aft to the well'
+ if(pos.level==='L'&&label==='C Deck · Forward well hospital lights')return 'Between No. 2 hatch and the two crew hospitals · enter either side passage'
  if(pos.level==='L'&&label.startsWith('C Deck · No. 1 hatch grating'))return 'Look down to the covered hatch on G Deck · follow the side passage aft'
  if(pos.level==='L'&&label.startsWith('C Deck · '))return 'Crew passage aft to the forward well · keep clear of No. 1 hatch'
  if(pos.level==='L')return 'Third class · forward down to D, aft to the well'
@@ -2137,13 +2145,13 @@ views.push(['Engine room · after gallery stair',1.365,-130.85,Math.PI,.49,'ER']
 shortcuts.push('EST581')
 views.push(['No. 5 pump room · side door at F',3.15,-55.22,-Math.PI/2,-.18,'ER'])
 shortcuts.push('PUMP586')
-views.push(['No. 4 · forward ash ejector',-7.84,-59.8124,.208,-.54,'ER'])
+views.push(['No. 4 · forward ash ejector',-7.84,-59.8124,.208,-.901,'ER'])
 shortcuts.push('ASH588')
-views.push(['No. 6 · port ash hopper at E',-7.84,-34.8656,3.0975,-.42,'ER'])
+views.push(['No. 6 · port ash hopper at E',-7.84,-34.8656,3.0975,-.823,'ER'])
 shortcuts.push('ASH591E')
-views.push(['No. 3 · port ash hopper at H',-7.07,-86.9364,Math.PI,-.42,'ER'])
+views.push(['No. 3 · port ash hopper at H',-7.07,-86.9364,Math.PI,-.795,'ER'])
 shortcuts.push('ASH591H')
-views.push(['No. 2 · offset ash hoppers at J',-5.29,-105.2244,Math.PI,-.40,'ER'])
+views.push(['No. 2 · offset ash hoppers at J',-5.29,-105.2244,Math.PI,-.745,'ER'])
 shortcuts.push('ASH591J')
 views.push(['No. 4 · aft starboard bunker slide',10.82,-69.5628,Math.PI,-.23,'ER'])
 shortcuts.push('COAL593')
@@ -2173,3 +2181,11 @@ views.push(['C Deck · Surgery off the hospital stair',11.38,-155.53,-1.57,-.25,
 shortcuts.push('ROOM613')
 views.push(['C Deck · Bunker hatch grating',3.34,-9.10,-Math.PI/2,-.762,'W'])
 shortcuts.push('GRATE615')
+views.push(['Orlop · Mail hold · Registered sacks',6.90,-17.32,Math.PI/2,-.6771,'Mail'])
+shortcuts.push('MAIL617')
+views.push(['C Deck · Forward well hospital lights',3.59,.40,-1.43,.02,'L'])
+shortcuts.push('RECESS616')
+views.push(['C Deck · Hospital stair and alley doors',10.30,-161.40,-.49,-.14,'C'])
+shortcuts.push('RETURN618')
+views.push(['No. 2 · starboard ash discharge at J',7.90,-105.2244,3.00,-.77,'ER'])
+shortcuts.push('ASH620')

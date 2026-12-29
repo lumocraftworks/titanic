@@ -1,5 +1,5 @@
 file,brotli_before,brotli_after,brotli_saved
-after-deck-cabins,855445,242762,612683
+after-deck-cabins,863578,248335,615243
 after-deck-engine,532833,167564,365269
 after-deck-fit-e14,42891,25534,17357
 after-deck-fit-e15,59975,32898,27077
@@ -18,7 +18,7 @@ after-deck-fit-g19,56542,13901,42641
 after-deck-fit-g20,85641,22404,63237
 after-deck-hold,1533272,672109,861163
 after-deck-lower,201158,99461,101697
-after-deck-main,1258490,420461,838029
+after-deck-main,1260282,420934,839348
 after-deck-prom,983562,428760,554802
 after-deck-service,262863,58454,204409
 after-deck-upper,907494,357476,550018
@@ -54,7 +54,7 @@ amidships-deck-fit-fire7,214410,79116,135294
 amidships-deck-fit-fire8,108813,49788,59025
 amidships-deck-fit-fire9,108845,49758,59087
 amidships-deck-gym,102590,61158,41432
-amidships-deck-hold,1131940,404821,727119
+amidships-deck-hold,1126227,404789,721438
 amidships-deck-lounge,619523,250516,369007
 amidships-deck-lower,523446,159533,363913
 amidships-deck-main,314297,128972,185325
@@ -62,7 +62,7 @@ amidships-deck-prom,222374,95906,126468
 amidships-deck-service,836869,127569,709300
 amidships-deck-upper,528014,152344,375670
 amidships-deck-weather,808044,330523,477521
-bow,2709218,1211198,1498020
+bow,2719114,1219033,1500081
 bridge-deck-cabins,1240046,426207,813839
 bridge-deck-fit-b10,106573,42766,63807
 bridge-deck-fit-b11,33864,19540,14324
@@ -85,7 +85,7 @@ bridge-deck-fit-fire5,213833,77521,136312
 bridge-deck-fit-t3,102913,54642,48271
 bridge-deck-fit-t4,131323,65698,65625
 bridge-deck-fit-t5,35995,26379,9616
-bridge-deck-hold,471035,196397,274638
+bridge-deck-hold,557612,250408,307204
 bridge-deck-lower,890330,360040,530290
 bridge-deck-main,911285,553949,357336
 bridge-deck-upper,284086,140412,143674
@@ -96,7 +96,7 @@ caps-bridge,314803,142021,172782
 fine-after-high,1576973,696242,880731
 fine-after-low,1326369,546048,780321
 fine-amidships,1770582,616417,1154165
-fine-bow,466285,240585,225700
+fine-bow,465946,240616,225330
 fine-bridge-high,1431157,766909,664248
 fine-bridge-low,1727998,901716,826282
 fine-stern,1179431,610667,568764

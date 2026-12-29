@@ -65,6 +65,7 @@ function edition({d,gate}){
  if(d.brine196)return 196
  if(d.registered174)return 174
  if(d.service170)return 171
+ if(d.gate618)return 618
  if(d.gate613)return 613
  if(d.gate608)return 608
  if(d.gate593)return 593
@@ -107,7 +108,7 @@ for(const {d,level,closed,gate} of rows){
    const pass=closed&&gate?.spaces.length===2&&[-.31,0,.31].every(t=>clear(d.x+t,-d.s,level))
    status=pass?'Partial':'Incorrect'
    basis=pass?(d.gate613?'Surgery door on exhibit 14b, shelf and swing fitted':gate.id==='X573'?
-     'Plate IV alley access, after entrance on 14b differs':'Infectious ward beside hospital stair, return and threshold fitted'):'Check medical threshold'
+     'Plate IV alley opening · folded-back stop fitted · 14b unclear':'Infectious ward beside hospital stair, return and threshold fitted'):'Check medical threshold'
  }else if(['PantryLeaf','ServiceLeaf'].includes(d.family)){
    const pass=closed&&gate?.spaces.length===2&&[-.31,0,.31].every(t=>clear(d.x+t,-d.s,level))
    status=pass?'Partial':'Incorrect'
@@ -131,6 +132,10 @@ for(const {d,level,closed,gate} of rows){
    const pass=closed&&gate?.spaces.length===2&&[-.31,0,.31].every(t=>clear(d.x+t,-d.s,level))
    status=pass?'Partial':'Incorrect'
    basis='Exhibit 14b starboard service opening, leaf and hand fitted'
+ }else if(d.gate618||['X344','X345'].includes(d.gate55)){
+   const pass=closed&&gate?.spaces.length===2&&[-.31,0,.31].every(t=>clear(d.x,-d.s+t,level))
+   status=pass?'Partial':'Incorrect'
+   basis='Exhibit 14b · aft swing onto open return, width and panel fitted'
  }else if(d.gate55){
    const [,s,x]=gate.points[0]
    const pass=closed&&gate.spaces.length>=1&&[-.31,0,.31].every(t=>clear(x+t*d.us,-s+t*d.ux,d.across&&x*t*d.us>0?d.across:level==='L'&&t*d.ux<0?'W':level))

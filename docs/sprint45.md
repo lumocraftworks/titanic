@@ -1,5 +1,7 @@
 # Sprint 45 · Crew spaces beneath the forecastle
 
+[Study 616](sprint616.md) updates the straight well boundary, crew door axes, hospital rooms and adjacent furniture. The two crew starts now sit just inside the recessed entrances.
+
 Start at **CREWPORT** or **CREWSTBD** just inside the forward well doors. Walk forward beside the hospital rooms. The port door marked **Crew galley** and the starboard **Firemen’s mess** door both lead to stairs down to D Deck. Turn inboard at the foot to reach the [crew spiral landing](sprint37.md). For the seamen’s mess keep going forward along the port passage. Cross to starboard ahead of No. 1 hatch. Use **E** or **Open** at a closed door.
 
 ## Evidence and fit

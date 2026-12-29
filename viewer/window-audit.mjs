@@ -306,6 +306,7 @@ const families=[
  [/SuiteLeaf|LobbyLeaf|SuiteLight|BPartition/,'sprint30','suite joinery'],
  [/Salon[.]DoorLeaf|Salon[.]Drum/,'sprint20','public room screen'],
  [/Lounge|Saloon|Reading/,'sprint20','A frontage'],
+ [/Hospital616/,'sprint616','forward well · barred hospital light'],
  [/Officers/,'sprint32','officers’ house'],
  [/Front|Cabin|DoorLights|A[.]Door/,'skin','elevation treatment'],
  [/^shell[.]glass$/,'raised-decks','mixed raised glazing']
@@ -321,7 +322,7 @@ for(const d of nav.leaves.filter(d=>d.roundLight||['Screen55','Glazed55','Galler
 for(const [name,count] of [['InnerLight.glass',0],['StairLight.pane',6],['B.Front.pane',6],['pane',2]])
  assert.equal(rows.filter(r=>r.group==='shell.'+name).length,count)
 assert.equal(rows.filter(r=>r.group==='shell.Sash.pane').length,84)
-assert.equal(tally.component,289+84-7)
+assert.equal(tally.component,289+84-7+2)
 // Retain the coordinates of superseded observations in the public ledger.
 // Window numbers are cited by the port surveys. Keep relocated assemblies in
 // their original slots, record removals, and append newly observed lights.
@@ -384,6 +385,8 @@ for(const [id,s,x,z] of [
  [1382, 125.45, 7.221, 2.364],
  [1403, 127.5, 7.221, 2.369]
 ])retire(id,'Lounge',s,x,z,1.19,1.59)
+// Append the recessed hospital pair without shifting any earlier light IDs.
+for(const [id,x] of [[2060,-1.0668],[2061,1.0668]])relocate(id,'shell.Hospital616.pane',-.8382,x)
 const moved=new Set(slots.values())
 const ordered=rows.filter(r=>r.status!=='other glass'&&!moved.has(r)).sort((a,b)=>(a.sourceStation??a.s)-(b.sourceStation??b.s)||a.x-b.x||a.z-b.z)
 for(const [id,r] of [...slots].sort(([a],[b])=>a-b))ordered.splice(id-1,0,r)

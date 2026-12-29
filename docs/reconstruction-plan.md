@@ -439,6 +439,13 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * Compare the [paired ash hoppers at three bulkheads](sprint591.md). Open the [starboard coal slide](sprint593.md) in No. 4 and return to the firing floor. Locate the upper ladder independently before connecting the bunker to the escape route.
 * Compare [beds and washstands](sprint592.md) in the files that actually reach the viewer. Keep separate measurements for shared downloads, local savings and decoder memory.
 
+## Studies 616–620
+
+* Walk [both returns past the mail stair](sprint617.md) and check the passage behind the registered sacks. Keep the doorway to the specie room under review until a landing can be identified.
+* Trace [the C Deck crew approaches](sprint616.md) between the hatch and the recessed doors. At the other end of the house, follow [the hospital landing out to the promenade](sprint618.md). The turn is still about 1.07 m shorter than the drawings suggest.
+* Inspect [ten ash ejectors](sprint620.md) at firing-plate height. The rungs in the section of boiler room No. 2 still lack a confirmed landing.
+* Compare [wardrobe fronts and cabin doors](sprint619.md) in the files that actually carry them. Preserve independent operation and loading.
+
 ## Studies 611–615
 
 * Inspect [the specie room](sprint612.md) below No. 3. Trace the landing outside its door before opening a route. The gap between Nos. 5 and 6 farther aft crosses a watertight division.

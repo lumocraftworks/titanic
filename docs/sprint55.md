@@ -46,7 +46,7 @@ The [current register](spaces/openings53.csv) preserves the original IDs. **62**
 
 | IDs | What would change the open inspection fit |
 | --- | --- |
-| X346 port, X347 starboard | A late C plan showing a return from the class boundary to each promenade. The nearby second-class stair entrances are separate. |
+| X346 port, X347 starboard | [Study 618](sprint618.md) follows 14b and Plate IV around the open turns to each promenade. The nearby second-class stair entrances are separate. |
 | X350 port, X353 starboard | A section through the D boarding vestibule distinguishing the inboard screen from the hull door. |
 | X351 port, X354 starboard | A view looking aft from each vestibule showing whether the reception return was closed. |
 | X380 port, X381 starboard | The C strip of 14b suggests a central rear library opening. The [comparative C plan](https://titanicverein.ch/wp-content/uploads/2012/12/plancdeck.pdf) was read as two in [Study 23](sprint23.md). Resolve the centreline and the aft stair enclosure together before moving either route. |

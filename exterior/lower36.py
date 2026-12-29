@@ -305,6 +305,8 @@ def build(q,nav,box,batches,deck,face):
     mail_hold(ctx)
     from specie612 import build as specie_room
     specie_room(ctx)
+    from mail617 import build as mail_bags
+    mail_bags(q,nav,batches)
     from casing50 import fit as casing_fit
     casing_fit(ctx)
     from service52 import fit

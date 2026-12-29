@@ -215,7 +215,7 @@ C004,C,Crew galley,S,-8.55,-6.46,-10.05,-4.315,-2.7432,14b · crew arrangement i
 C005,C,Firemen’s mess,P,-13.55,-6.46,4.315,9.55,-2.7432,14b · crew arrangement inferred,X1051 X1477 X1479
 C006,C,Lamp room,H,-2.55,0,-14,-7.325,-2.7432,plan envelope,X800
 C007,C,Third-class port entrance,R,-6.46,0,-7.325,-4.315,-2.7432,14b · crew arrangement inferred,X001 X002 X801
-C008,C,Galley store,S,-4.84,-2.62,-2.32,0,-2.7432,14b · crew arrangement inferred,X1052
+C008,C,Galley store,S,-4.84,-3.14,-2.32,0,-2.7432,14b · crew arrangement inferred,X1052
 C009,C,Third-class starboard entrance,R,-6.46,0,4.315,7.325,-2.7432,14b · crew arrangement inferred,X003 X004 X802
 C010,C,Firemen’s mess return,P,-6.46,0,7.325,9.55,-2.7432,14b · crew arrangement inferred,X1477
 C011,C,Forward well and third-class promenade,O,0,15.24,-14,14,-2.7432,plan envelope,X033 X105 X108 X122 X123 X332 X333 X800 X801 X802 X1467 X1472
@@ -235,9 +235,9 @@ C045,C,First-class after cabin alley · port,R,136.2,157.85,-8.33,-7.03,-2.7432,
 C046,C,First-class after cabin alley · starboard,R,136.2,157.85,7.03,8.33,-2.7432,plan envelope,X343 X345 X567 X568 X571 X572 X573 X657 X658 X659 X660 X661 X662 X663 X664
 C050,C,First-class after cross passage,R,152.68,153.68,-7.03,7.03,-2.7432,plan envelope,X617 X631 X632 X633 X634 X662 X1453 X1454
 C052,C,Second-class covered promenade · port,O,157.8,182.88,-13.3,-8.85,-2.7432,plan envelope,X249 X346 X803 X805 X807 X948 X949 X1173
-C053,C,Second-class covered promenade · starboard,O,157.8,182.88,8.85,13.3,-2.7432,plan envelope,X262 X347 X804 X806 X808 X982 X983 X1174
-C054,C,Class division lobby · port,R,157.85,160.505,-8.85,-3.06,-2.7432,plan envelope,X344 X346 X1153 X1190
-C055,C,Class division lobby · starboard,R,157.85,160.505,3.06,8.85,-2.7432,plan envelope,X345 X347 X1154 X1191
+C053,C,Second-class covered promenade · starboard,O,157.8,182.88,8.85,13.3,-2.7432,plan envelope,X262 X347 X804 X806 X808 X982 X983 X1174 X1875
+C054,C,Open promenade return · port,R,157.85,160.505,-8.85,-3.06,-2.7432,14b · open turn · extent fitted,X344 X346 X1153 X1190
+C055,C,Open promenade return · starboard,R,157.85,160.505,3.06,8.85,-2.7432,14b · open turn · extent fitted,X345 X347 X1154 X1191
 C056,C,Second-class lift and turn,R,157.85,160.505,-3.06,3.06,-2.7432,plan envelope,X028 X029 X1149 X1190 X1191
 C057,C,Library forward stair and lift,R,160.505,165.9,-8.85,8.85,-2.7432,plan envelope,X028 X071 X144 X145 X378 X379 X805 X806 X807 X808 X1149 X1153 X1154
 C058,C,Second-class library,P,165.9,175.9,-8.85,8.85,-2.7432,plan envelope,X378 X379 X904
@@ -930,11 +930,11 @@ D068,D,After stair side return · port,R,198.96,201.24,-4.4,-2.74,-5.9436,compar
 D069,D,Third-class surgery,S,198.96,201.24,0,2.74,-5.9436,1911 Plate IV · Titanic medical comparison · extent and furniture fitted,X1252 X1872
 D070,D,After stair side return · starboard,R,198.96,201.24,2.74,4.4,-5.9436,comparative D plan · extent inferred,X1253
 C360,C,No. 1 hatch trunk,V,-15.65,-11.85,-2.32,2.32,-2.7432,14b · crew arrangement inferred,X121
-C361,C,Port crew passage,R,-18.55,0,-4.315,-2.32,-2.7432,14b · crew arrangement inferred,X1049 X1050 X1052 X1467 X1468 X1469 X1470 X1471
-C362,C,Starboard crew passage,R,-18.55,0,2.32,4.315,-2.7432,14b · crew arrangement inferred,X1051 X1053 X1472 X1473 X1474 X1475 X1476
-C363,C,Port crew hospital,S,-2.62,0,-2.32,0,-2.7432,14b · crew arrangement inferred,X1469
-C364,C,Starboard crew hospital,S,-2.62,0,0,2.32,-2.7432,14b · crew arrangement inferred,X1053
-C365,C,Crew surgery,S,-6.48,-2.62,0,2.32,-2.7432,14b · crew arrangement inferred,X1474
+C361,C,Port crew passage,R,-18.55,-1.6764,-4.315,-2.32,-2.7432,14b · crew arrangement inferred,X1049 X1050 X1052 X1467 X1468 X1469 X1470 X1471
+C362,C,Starboard crew passage,R,-18.55,-1.6764,2.32,4.315,-2.7432,14b · crew arrangement inferred,X1051 X1053 X1472 X1473 X1474 X1475 X1476
+C363,C,Port crew hospital,S,-3.14,-0.8382,-2.32,0,-2.7432,14b · crew arrangement inferred,X1469
+C364,C,Starboard crew hospital,S,-3.14,-0.8382,0,2.32,-2.7432,14b · crew arrangement inferred,X1053
+C365,C,Crew surgery,S,-6.48,-3.14,0,2.32,-2.7432,14b · crew arrangement inferred,X1474
 C366,C,Crew stair enclosure,V,-6.48,-4.84,-2.32,0,-2.7432,14b · crew arrangement inferred,
 C367,C,Forward fan casing,V,-9.42,-6.48,-2.32,2.32,-2.7432,14b · crew arrangement inferred,
 C368,C,Carpenter’s shop,S,-11.85,-9.42,-2.32,2.32,-2.7432,14b · crew arrangement inferred,X1470
@@ -1200,4 +1200,4 @@ Hold023,Hold,No. 2 auxiliary pump room,M,106.3944,109.0444,-0.505,2.044,-22.5,Pl
 Hold024,Hold,No. 6 auxiliary pump room,M,35.9856,38.6356,0.285,2.044,-22.5,Wilding 20468 and Plate V · after pump in No. 6 · limits and equipment fitted,X1866
 Hold025,Hold,No. 3 auxiliary pump room,M,88.1064,90.7564,-0.585,2.044,-22.5,Plate V · No. 3 pump room below coal · second machine position unresolved,X1868
 Hold026,Hold,No. 5 auxiliary pump room,M,52.5592,56.0092,-0.785,2.044,-22.5,Plate V and Barrett · stepped room below coal · steam valve location within room fitted,X1869
-C379,C,Hospital stair and landing,R,151.92,157.8,8.33,9.7,-2.7432,1911 Plate IV and exhibit 14b · stair documented · partitions and landings fitted,X573 X1873 X1874
+C379,C,Hospital stair and landing,R,151.92,157.85,8.33,9.7,-2.7432,1911 Plate IV and exhibit 14b · stair documented · partitions and landings fitted,X573 X1873 X1874 X1875

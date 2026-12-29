@@ -25,6 +25,8 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
        d.turn=Math.sign(((l+r)/2-d.x)*d.us-((a+b)/2-d.s)*d.ux)
      }else if(d.us)d.turn=Math.sign(d.x)||1
    }
+   // Plate IV shows the surgery door swinging into the alley.
+   if(d.stop618)d.turn=1
    // Keep the narrow bath lobbies clear of perpendicular WC approaches.
    if(d.kind==='room'&&/bath lobby|bath passage|bath return|wardrobe (74|76)/i.test(d.label)){
      const lobby=spaces.find(([name,a,b,l,r])=>/bath lobby|bath passage|wardrobe/i.test(name)&&
@@ -86,7 +88,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
      d.shift=(d.slide||0)*eased
      // 506. The chart locker’s outboard lever reaches the port lining
      // before a right angle. Keep the inboard front independent.
-     const stop=d.family==='ChartLocker'&&d.x*d.ux<0?80*Math.PI/180:Math.PI/2
+     const stop=d.family==='ChartLocker'&&d.x*d.ux<0?80*Math.PI/180:(d.stop618??90)*Math.PI/180
      d.angle=d.slide||d.lift?0:d.turn*eased*stop
      const c=Math.cos(d.angle),s=Math.sin(d.angle)
      d.dx=d.ux*c+d.us*s
@@ -117,11 +119,20 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
    const margin=.21*(Math.abs(dx)+Math.abs(ds))
    return along>=-.018-margin&&along<=d.w+.004+margin&&across>=-.105-margin&&across<=.123+margin
  }
+ // The X573 axis lies beyond the panel. Rotate the actual offset
+ // together with the opposing handles and the 420 mm body envelope.
+ function atAlleyLeaf(d,x,s,dx=d.dx,ds=d.ds){
+   const a=x-d.hx,b=s-d.hs
+   const along=a*dx+b*ds,across=a*ds-b*dx-(d.x-d.hx)*d.us
+   const margin=.21*(Math.abs(dx)+Math.abs(ds))
+   return along>=-margin&&along<=d.w+margin&&Math.abs(across)<=.094+margin
+ }
  function inClosedDoor(d,eye){
+   if(d.stop618)return atAlleyLeaf(d,eye.x,eye.z,d.ux,d.us)
    return d.brine196?atBrineLeaf(d,eye.x,eye.z,d.ux,d.us):distance(d,eye.x,eye.z,d.ux,d.us)<.26
  }
  function blockingLeaf(x,s,level){
-   return rooms[level]?.find(d=>!(level==='W'&&s<0&&wellDoor(d))&&!(d.raise>=(d.gate593?d.lift:1.94))&&Math.abs(d.s-s)<1.6+(d.shift||0)&&Math.abs(d.x-x)<1.6+(d.shift||0)&&(d.brine196?atBrineLeaf(d,x,s):distance(d,x,s,d.dx,d.ds,d.shift)<.232))
+   return rooms[level]?.find(d=>!(level==='W'&&s<0&&wellDoor(d))&&!(d.raise>=(d.gate593?d.lift:1.94))&&Math.abs(d.s-s)<1.6+(d.shift||0)&&Math.abs(d.x-x)<1.6+(d.shift||0)&&(d.stop618?atAlleyLeaf(d,x,s):d.brine196?atBrineLeaf(d,x,s):distance(d,x,s,d.dx,d.ds,d.shift)<.232))
  }
  // Keep the original material batches. Only the small batches that move
  // need CPU updates. Assign whole triangles so trim never tears at a seam.
@@ -232,7 +243,7 @@ export function doorSystem(schedule,spaces=[],obstacles=[]){
  function prepare(pos,dx,dy){
    const length=Math.hypot(dx,dy)
    for(const d of rooms[pos.level]??[]){
-     if((!d.gate55&&d.study!==401&&d.gate488!=='X147'&&d.gate500!=='X175'&&d.gate504!=='X170'&&!d.gate508&&!d.gate512&&!d.gate544&&!d.gate551&&!d.gate553&&!d.gate519&&!d.gate520&&!d.gate521&&!d.gate530&&!d.gate593&&!d.gate613&&d.label!=='Starboard surgery'&&d.label!=='Isolation ward'&&d.family!=='AfterAccess')||d.progress===1)continue
+     if((!d.gate55&&d.study!==401&&d.gate488!=='X147'&&d.gate500!=='X175'&&d.gate504!=='X170'&&!d.gate508&&!d.gate512&&!d.gate544&&!d.gate551&&!d.gate553&&!d.gate519&&!d.gate520&&!d.gate521&&!d.gate530&&!d.gate593&&!d.gate613&&!d.gate618&&d.label!=='Starboard surgery'&&d.label!=='Isolation ward'&&d.family!=='AfterAccess')||d.progress===1)continue
      const a=d.hx-pos.x,b=d.hs+pos.y
      const den=dx*d.us+dy*d.ux
      if(Math.abs(den)<1e-8)continue

@@ -89,8 +89,8 @@ for(const [i,axis] of lower.entries()){
 console.log('611 · comparison only',{stations,regOffset,aCheck,fromC,comparisons})
 const hits=(x,s,k,height,d,length)=>cast(x,s,floor(x,-s,k)+height,0,d,0,length)
 const face=(x,s,k,height,d,length,part)=>hits(x,s,k,height,d,length).find(h=>id(h)===part)?.point.z
-const gate=face(-1.11,.5,'W',.45,-1,1,'shell.chalk')
-near(gate,.046)
+const gate=face(-1.11,.5,'W',.45,-1,1.5,'shell.Hospital616.chalk')
+near(gate,-33*inch+.045)
 const fronts=[]
 for(const deck of ['E','f','g'])for(const x of [-2.4,-1.1]){
  const end=face(x,.7,deck,1,-1,1,'shell.chalk')

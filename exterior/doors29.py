@@ -35,7 +35,9 @@ def accommodation(routes,batches,deck):
             # the 2.17 m rough opening. The face is a provisional fit.
             head=Parts(batches,'CabinHead70','shell',t.origin,t.axis[:2])
             if label=='Starboard surgery':
-                leaves[-1]['hingeX']=x+.054
+                # Plate IV. Throw back into the alley, clear of the
+                # stair landing. The exact stop is a clearance fit.
+                leaves[-1].update(hingeX=x-.084,stop618=172)
                 head.box('deck',0,0,2.054,width+.15,.081,.116)
             else:head.box('deck',0,0,2.04,width,.081,.13)
         if level=='B':

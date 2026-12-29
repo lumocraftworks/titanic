@@ -32,10 +32,10 @@ X340,Open alley in model,C,129,-7.68,Cabin alley,C022 C044,model · position inf
 X341,Open alley in model,C,129,7.68,Cabin alley,C023 C044,model · position inferred,,,X340,Check both openings
 X342,Open alley in model,C,136.2,-7.68,Cabin alley,C044 C045,model · position inferred,,,X343,Check both openings
 X343,Open alley in model,C,136.2,7.68,Cabin alley,C044 C046,model · position inferred,,,X342,Check both openings
-X344,Moving assembly,C,157.85,-7.68,Class division,C045 C054,model · position inferred,1310,Panel55,X345,Matching families
-X345,Moving assembly,C,157.85,7.68,Class division,C046 C055,model · position inferred,1311,Panel55,X344,Matching families
-X346,Unconfirmed promenade connection,C,159.18,-8.85,Promenade return,C052 C054,model · position inferred,,,X347,Check both openings
-X347,Unconfirmed promenade connection,C,159.18,8.85,Promenade return,C053 C055,model · position inferred,,,X346,Check both openings
+X344,Moving assembly,C,157.85,-7.68,Class division,C045 C054,model · position inferred · 14b alley door,1310,Panel55,X345,Matching families
+X345,Moving assembly,C,157.85,7.68,Class division,C046 C055,model · position inferred · 14b alley door,1311,Panel55,X344,Matching families
+X346,Open promenade return on 14b,C,159.18,-8.85,Promenade return,C052 C054,model · position inferred · 14b open turn,,,X347,Check both openings
+X347,Open promenade return on 14b,C,159.18,8.85,Promenade return,C053 C055,model · position inferred · 14b open turn,,,X346,Check both openings
 X348,Moving assembly,C,53.39,9.38,Purser,C019 C334,model · position inferred,1312,Panel55,,No reflected match
 X349,Moving assembly,C,57.1,9.38,Enquiry,C021 C334,model · position inferred,1313,Panel55,X435,One side unlinked
 X350,Entrance screen unresolved,D,56.95,-7.6,D entrance,D012 D013,model · position inferred,,,X353,Check both openings
@@ -261,7 +261,7 @@ X569,Moving assembly,C,144.69,12.42,Starboard WC 89,C256 C255,model · 14b · in
 X570,Moving assembly,C,142.76,11.75,Starboard bath 89,C254 C256,model · 14b · inferred,612,RoomLeaf,,No reflected match
 X571,Moving assembly,C,146.18,8.33,C-91,C046 C257,model · 14b · inferred,613,RoomLeaf,X514,Matching families
 X572,Moving assembly,C,149.37,8.33,C-93,C046 C258,model · 14b · inferred,614,RoomLeaf,X515,Matching families
-X573,Moving assembly,C,155.53,8.33,Starboard surgery,C046 C379,1911 Plate IV alley leaf · 14b entrance differs · fitted,615,RoomLeaf,,No reflected match
+X573,Moving assembly,C,155.53,8.33,Starboard surgery,C046 C379,1911 Plate IV alley leaf · 14b unclear · fitted stop,615,RoomLeaf,,No reflected match
 X574,Moving assembly,C,73.63,11.92,Starboard WC 57,C217 C218,14b · inferred lobby threshold,616,RoomLeaf,X525,Matching families
 X575,Moving assembly,C,74.94,11.18,Starboard bath 57,C217 C219,14b · inferred lobby threshold,617,RoomLeaf,X526,Matching families
 X576,Moving assembly,C,82.94,11.92,Starboard WC 61,C224 C225,14b · inferred lobby threshold,618,RoomLeaf,X527,Matching families
@@ -524,8 +524,8 @@ X1040,Moving assembly,B,26.64,-3.06,Gentlemen’s lavatory · port,B010 B006,mod
 X1049,Moving assembly,C,-11.42,-4.315,Seamen’s mess,C361 C003,model · 14b crew fit inferred,413,CrewLeaf,,No reflected match
 X1050,Moving assembly,C,-7.27,-4.315,Crew galley,C361 C004,model · 14b crew fit inferred,414,CrewLeaf,X1051,Matching families
 X1051,Moving assembly,C,-7.27,4.315,Firemen’s mess,C362 C005,model · 14b crew fit inferred,419,CrewLeaf,X1050,Matching families
-X1052,Moving assembly,C,-3.65,-2.32,Galley store,C361 C008,model · 14b crew fit inferred,410,CrewLeaf,,No reflected match
-X1053,Moving assembly,C,-1.5,2.32,Starboard crew hospital,C362 C364,model · 14b crew fit inferred,417,CrewLeaf,X1469,Matching families
+X1052,Moving assembly,C,-3.97,-2.32,Galley store,C361 C008,model · 14b crew fit inferred,410,CrewLeaf,,No reflected match
+X1053,Moving assembly,C,-2.39,2.32,Starboard crew hospital,C362 C364,model · 14b crew fit inferred,417,CrewLeaf,X1469,Matching families
 X1054,Moving assembly,D,-11.72,-6.63,Port crew washroom,D002 D004,model · comparative D plan · fit inferred,754,WatchLeaf,X1055,Matching families
 X1055,Moving assembly,D,-11.72,6.63,Starboard crew washroom,D003 D005,model · comparative D plan · fit inferred,756,WatchLeaf,X1054,Matching families
 X1059,Moving assembly,D,126.11,-8.4,Pantry scullery,D029 D028,model · comparative service fit inferred,396,ServiceLeaf,X1062,Matching families
@@ -758,12 +758,12 @@ X1463,Moving assembly,C,82.12,1.14375,Starboard ladies WC 2,C301 C357,model · 1
 X1464,Moving assembly,C,82.12,1.90625,Starboard ladies WC 3,C301 C358,model · 14b · inferred,715,RoomLeaf,,No reflected match
 X1465,Moving assembly,C,82.12,2.66875,Starboard ladies WC 4,C301 C359,model · 14b · inferred,716,RoomLeaf,,No reflected match
 X1466,Moving assembly,C,156.96,5.08,Starboard doctor bedroom,C327 C348,model · 14b · inferred,717,RoomLeaf,,No reflected match
-X1467,Moving assembly,C,0,-3.59,Port crew passage,C361 C011,model · 14b crew fit inferred,409,CrewLeaf,X1472,Matching families
-X1469,Moving assembly,C,-1.5,-2.32,Port crew hospital,C361 C363,model · 14b crew fit inferred,411,CrewLeaf,X1053,Matching families
+X1467,Moving assembly,C,-1.6764,-2.89,Port crew passage,C361 C011,model · 14b crew fit inferred,409,CrewLeaf,X1472,Matching families
+X1469,Moving assembly,C,-2.39,-2.32,Port crew hospital,C361 C363,model · 14b crew fit inferred,411,CrewLeaf,X1053,Matching families
 X1470,Moving assembly,C,-10.52,-2.32,Carpenter’s shop,C361 C368,model · 14b crew fit inferred,412,CrewLeaf,,No reflected match
 X1471,Moving assembly,C,-17.26,-4.315,Deck hands’ cabin,C361 C369,model · 14b crew fit inferred,415,CrewLeaf,X1476,Matching families
-X1472,Moving assembly,C,0,3.59,Starboard crew passage,C362 C011,model · 14b crew fit inferred,416,CrewLeaf,X1467,Matching families
-X1474,Moving assembly,C,-3.82,2.32,Crew surgery,C362 C365,model · 14b crew fit inferred,418,CrewLeaf,,No reflected match
+X1472,Moving assembly,C,-1.6764,2.89,Starboard crew passage,C362 C011,model · 14b crew fit inferred,416,CrewLeaf,X1467,Matching families
+X1474,Moving assembly,C,-4.22,2.32,Crew surgery,C362 C365,model · 14b crew fit inferred,418,CrewLeaf,,No reflected match
 X1475,Moving assembly,C,-14.45,4.315,Greasers’ mess,C362 C370,model · 14b crew fit inferred,420,CrewLeaf,,No reflected match
 X1476,Moving assembly,C,-17.26,4.315,Lamp trimmer and storekeeper,C362 C371,model · 14b crew fit inferred,421,CrewLeaf,X1471,Matching families
 X1480,Moving assembly,C,-18.55,0,Windlass engines,C372 C002,model · machinery access inferred,750,EndLeaf,,Centreline
@@ -1060,3 +1060,4 @@ X1869,Moving assembly,Hold,55.220001220703125,2.003999948501587,Hold · No. 5 au
 X1870,Moving assembly,Hold,70.7328,10.819999694824219,Hold · No. 4 after starboard bunker,Hold010 Hold009,Cavell 4194–4209 · bunker and access attested · outer boiler alignment and slide fitted,1642,CoalSlide593,,No reflected match
 X1872,Moving assembly,D,200.52,0,Waiting room to surgery,D067 D069,1911 Plate IV and Titanic medical comparison · interconnecting door · width and station fitted,1643,AfterAccess,,Centreline
 X1874,Moving assembly,C,155.53,9.7,Landing to surgery,C379 C259,14b · surgery off landing · fitted,1644,ServiceLeaf,,No reflected match
+X1875,Moving assembly,C,157.85,9.015,Hospital stair to promenade,C379 C053,14b and Plate IV · after entrance · width and frame fitted,1645,Panel55,,No reflected match

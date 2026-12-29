@@ -14309,7 +14309,7 @@
    "kind": "S",
    "box": [
     -4.84,
-    -2.62,
+    -3.14,
     -2.32,
     0
    ],
@@ -14321,16 +14321,16 @@
      -2.545
     ],
     [
-     -3.73,
+     -3.99,
      -2.32,
      0,
-     -2.5905
+     -2.5798
     ],
     [
-     -2.62,
+     -3.14,
      -2.32,
      0,
-     -2.6359
+     -2.6146
     ]
    ],
    "doors": [],
@@ -14551,7 +14551,25 @@
     "X1472"
    ],
    "grade": "plan envelope",
-   "group": "D038"
+   "group": "D038",
+   "returnBox": [
+    -1.6764,
+    0,
+    -4.315,
+    -2.32
+   ],
+   "aftBox": [
+    -1.6764,
+    0,
+    2.32,
+    4.315
+   ],
+   "thirdBox": [
+    -0.8382,
+    0,
+    -2.32,
+    2.32
+   ]
   },
   {
    "id": "C017",
@@ -16378,7 +16396,8 @@
     "X808",
     "X982",
     "X983",
-    "X1174"
+    "X1174",
+    "X1875"
    ],
    "grade": "plan envelope",
    "group": "D038"
@@ -16386,7 +16405,7 @@
   {
    "id": "C054",
    "deck": "C",
-   "name": "Class division lobby · port",
+   "name": "Open promenade return · port",
    "kind": "R",
    "box": [
     157.85,
@@ -16420,13 +16439,13 @@
     "X1153",
     "X1190"
    ],
-   "grade": "plan envelope",
+   "grade": "14b · open turn · extent fitted",
    "group": "D038"
   },
   {
    "id": "C055",
    "deck": "C",
-   "name": "Class division lobby · starboard",
+   "name": "Open promenade return · starboard",
    "kind": "R",
    "box": [
     157.85,
@@ -16460,7 +16479,7 @@
     "X1154",
     "X1191"
    ],
-   "grade": "plan envelope",
+   "grade": "14b · open turn · extent fitted",
    "group": "D038"
   },
   {
@@ -56970,7 +56989,7 @@
    "kind": "R",
    "box": [
     -18.55,
-    0,
+    -1.6764,
     -4.315,
     -2.32
    ],
@@ -56982,82 +57001,76 @@
      -1.9837
     ],
     [
-     -17.1231,
+     -17.1439,
      -4.315,
      -2.32,
-     -2.0421
+     -2.0412
     ],
     [
-     -15.6962,
+     -15.7377,
      -4.315,
      -2.32,
-     -2.1005
+     -2.0988
     ],
     [
-     -14.2692,
+     -14.3316,
      -4.315,
      -2.32,
-     -2.1589
+     -2.1564
     ],
     [
-     -12.8423,
+     -12.9255,
      -4.315,
      -2.32,
-     -2.2174
+     -2.214
     ],
     [
-     -11.4154,
+     -11.5193,
      -4.315,
      -2.32,
-     -2.2758
+     -2.2715
     ],
     [
-     -9.9885,
+     -10.1132,
      -4.315,
      -2.32,
-     -2.3342
+     -2.3291
     ],
     [
-     -8.5615,
+     -8.7071,
      -4.315,
      -2.32,
-     -2.3926
+     -2.3867
     ],
     [
-     -7.1346,
+     -7.3009,
      -4.315,
      -2.32,
-     -2.4511
+     -2.4443
     ],
     [
-     -5.7077,
+     -5.8948,
      -4.315,
      -2.32,
-     -2.5095
+     -2.5018
     ],
     [
-     -4.2808,
+     -4.4887,
      -4.315,
      -2.32,
-     -2.5679
+     -2.5594
     ],
     [
-     -2.8538,
+     -3.0825,
      -4.315,
      -2.32,
-     -2.6263
+     -2.617
     ],
     [
-     -1.4269,
+     -1.6764,
      -4.315,
      -2.32,
-     -2.6848
-    ],
-    [
-     0.0,
-     -4.315,
-     -2.32,
-     -2.7432
+     -2.6746
     ]
    ],
    "doors": [],
@@ -57080,7 +57093,7 @@
    "kind": "R",
    "box": [
     -18.55,
-    0,
+    -1.6764,
     2.32,
     4.315
    ],
@@ -57092,82 +57105,76 @@
      -1.9837
     ],
     [
-     -17.1231,
+     -17.1439,
      2.32,
      4.315,
-     -2.0421
+     -2.0412
     ],
     [
-     -15.6962,
+     -15.7377,
      2.32,
      4.315,
-     -2.1005
+     -2.0988
     ],
     [
-     -14.2692,
+     -14.3316,
      2.32,
      4.315,
-     -2.1589
+     -2.1564
     ],
     [
-     -12.8423,
+     -12.9255,
      2.32,
      4.315,
-     -2.2174
+     -2.214
     ],
     [
-     -11.4154,
+     -11.5193,
      2.32,
      4.315,
-     -2.2758
+     -2.2715
     ],
     [
-     -9.9885,
+     -10.1132,
      2.32,
      4.315,
-     -2.3342
+     -2.3291
     ],
     [
-     -8.5615,
+     -8.7071,
      2.32,
      4.315,
-     -2.3926
+     -2.3867
     ],
     [
-     -7.1346,
+     -7.3009,
      2.32,
      4.315,
-     -2.4511
+     -2.4443
     ],
     [
-     -5.7077,
+     -5.8948,
      2.32,
      4.315,
-     -2.5095
+     -2.5018
     ],
     [
-     -4.2808,
+     -4.4887,
      2.32,
      4.315,
-     -2.5679
+     -2.5594
     ],
     [
-     -2.8538,
+     -3.0825,
      2.32,
      4.315,
-     -2.6263
+     -2.617
     ],
     [
-     -1.4269,
+     -1.6764,
      2.32,
      4.315,
-     -2.6848
-    ],
-    [
-     0.0,
-     2.32,
-     4.315,
-     -2.7432
+     -2.6746
     ]
    ],
    "doors": [],
@@ -57188,29 +57195,29 @@
    "name": "Port crew hospital",
    "kind": "S",
    "box": [
-    -2.62,
-    0,
+    -3.14,
+    -0.8382,
     -2.32,
     0
    ],
    "strip": [
     [
-     -2.62,
+     -3.14,
      -2.32,
      0,
-     -2.6359
+     -2.6146
     ],
     [
-     -1.31,
+     -1.9891,
      -2.32,
      0,
-     -2.6896
+     -2.6618
     ],
     [
-     0.0,
+     -0.8382,
      -2.32,
      0,
-     -2.7432
+     -2.7089
     ]
    ],
    "doors": [],
@@ -57225,29 +57232,29 @@
    "name": "Starboard crew hospital",
    "kind": "S",
    "box": [
-    -2.62,
-    0,
+    -3.14,
+    -0.8382,
     0,
     2.32
    ],
    "strip": [
     [
-     -2.62,
+     -3.14,
      0,
      2.32,
-     -2.6359
+     -2.6146
     ],
     [
-     -1.31,
+     -1.9891,
      0,
      2.32,
-     -2.6896
+     -2.6618
     ],
     [
-     0.0,
+     -0.8382,
      0,
      2.32,
-     -2.7432
+     -2.7089
     ]
    ],
    "doors": [],
@@ -57263,7 +57270,7 @@
    "kind": "S",
    "box": [
     -6.48,
-    -2.62,
+    -3.14,
     0,
     2.32
    ],
@@ -57275,22 +57282,22 @@
      -2.4779
     ],
     [
-     -5.1933,
+     -5.3667,
      0,
      2.32,
-     -2.5306
+     -2.5235
     ],
     [
-     -3.9067,
+     -4.2533,
      0,
      2.32,
-     -2.5832
+     -2.569
     ],
     [
-     -2.62,
+     -3.14,
      0,
      2.32,
-     -2.6359
+     -2.6146
     ]
    ],
    "doors": [],
@@ -68124,7 +68131,7 @@
    "kind": "R",
    "box": [
     151.92,
-    157.8,
+    157.85,
     8.33,
     9.7
    ],
@@ -68136,35 +68143,36 @@
      -4.5318
     ],
     [
-     153.39,
+     153.4025,
      8.33,
      9.7,
-     -4.5205
+     -4.5204
     ],
     [
-     154.86,
+     154.885,
      8.33,
      9.7,
-     -4.5093
+     -4.5091
     ],
     [
-     156.33,
+     156.3675,
      8.33,
      9.7,
-     -4.498
+     -4.4977
     ],
     [
-     157.8,
+     157.85,
      8.33,
      9.7,
-     -4.4867
+     -4.4863
     ]
    ],
    "doors": [],
    "access": [
     "X573",
     "X1873",
-    "X1874"
+    "X1874",
+    "X1875"
    ],
    "grade": "1911 Plate IV and exhibit 14b · stair documented · partitions and landings fitted"
   }
@@ -76312,7 +76320,7 @@
     ]
    ],
    "width": 1.12,
-   "grade": "model · position inferred",
+   "grade": "model · position inferred · 14b alley door",
    "spaces": [
     "C045",
     "C054"
@@ -76330,7 +76338,7 @@
     ]
    ],
    "width": 1.12,
-   "grade": "model · position inferred",
+   "grade": "model · position inferred · 14b alley door",
    "spaces": [
     "C046",
     "C055"
@@ -76347,8 +76355,8 @@
      -8.85
     ]
    ],
-   "width": 1.14,
-   "grade": "model · position inferred",
+   "width": 2.5,
+   "grade": "model · position inferred · 14b open turn",
    "spaces": [
     "C052",
     "C054"
@@ -76365,8 +76373,8 @@
      8.85
     ]
    ],
-   "width": 1.14,
-   "grade": "model · position inferred",
+   "width": 2.5,
+   "grade": "model · position inferred · 14b open turn",
    "spaces": [
     "C053",
     "C055"
@@ -80434,7 +80442,7 @@
     ]
    ],
    "width": 0.86,
-   "grade": "1911 Plate IV alley leaf · 14b entrance differs · fitted",
+   "grade": "1911 Plate IV alley leaf · 14b unclear · fitted stop",
    "spaces": [
     "C046",
     "C379"
@@ -89409,7 +89417,7 @@
    "points": [
     [
      "C",
-     -3.65,
+     -3.97,
      -2.32,
      "L"
     ]
@@ -89428,7 +89436,7 @@
    "points": [
     [
      "C",
-     -1.5,
+     -2.39,
      2.32,
      "L"
     ]
@@ -91342,8 +91350,8 @@
   },
   {
    "id": "X1153",
-   "kind": "open edge",
-   "name": "Class division lobby · port ↔ Library forward stair and lift",
+   "kind": "review",
+   "name": "Open promenade return · port ↔ Library forward stair and lift",
    "points": [
     [
      "C",
@@ -91351,7 +91359,7 @@
      -5.955
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "14b · wall beside second-class entrance · no crossing shown",
    "width": null,
    "spaces": [
     "C054",
@@ -91361,8 +91369,8 @@
   },
   {
    "id": "X1154",
-   "kind": "open edge",
-   "name": "Class division lobby · starboard ↔ Library forward stair and lift",
+   "kind": "review",
+   "name": "Open promenade return · starboard ↔ Library forward stair and lift",
    "points": [
     [
      "C",
@@ -91370,7 +91378,7 @@
      5.955
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "14b · wall beside second-class entrance · no crossing shown",
    "width": null,
    "spaces": [
     "C055",
@@ -92049,8 +92057,8 @@
   },
   {
    "id": "X1190",
-   "kind": "open edge",
-   "name": "Class division lobby · port ↔ Second-class lift and turn",
+   "kind": "review",
+   "name": "Open promenade return · port ↔ Second-class lift and turn",
    "points": [
     [
      "C",
@@ -92058,7 +92066,7 @@
      -3.06
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "14b · wall beside second-class entrance · no crossing shown",
    "width": null,
    "spaces": [
     "C054",
@@ -92068,8 +92076,8 @@
   },
   {
    "id": "X1191",
-   "kind": "open edge",
-   "name": "Class division lobby · starboard ↔ Second-class lift and turn",
+   "kind": "review",
+   "name": "Open promenade return · starboard ↔ Second-class lift and turn",
    "points": [
     [
      "C",
@@ -92077,7 +92085,7 @@
      3.06
     ]
    ],
-   "grade": "inferred · circulation study",
+   "grade": "14b · wall beside second-class entrance · no crossing shown",
    "width": null,
    "spaces": [
     "C055",
@@ -97182,8 +97190,8 @@
    "points": [
     [
      "C",
-     0,
-     -3.59,
+     -1.6764,
+     -2.89,
      "L"
     ]
    ],
@@ -97220,7 +97228,7 @@
    "points": [
     [
      "C",
-     -1.5,
+     -2.39,
      -2.32,
      "L"
     ]
@@ -97277,8 +97285,8 @@
    "points": [
     [
      "C",
-     0,
-     3.59,
+     -1.6764,
+     2.89,
      "L"
     ]
    ],
@@ -97315,7 +97323,7 @@
    "points": [
     [
      "C",
-     -3.82,
+     -4.22,
      2.32,
      "L"
     ]
@@ -104866,10 +104874,17 @@
      14.92,
      4.02,
      "Mail"
+    ],
+    [
+     "Orlop",
+     19.94,
+     4.02,
+     "Mail"
     ]
    ],
+   "face": "s",
    "width": null,
-   "grade": "Plate V · shared room · fitted survey crossing"
+   "grade": "Plate V · shared room · fitted crossings forward and aft of mail stair"
   },
   {
    "id": "X1862",
@@ -105135,6 +105150,25 @@
    ],
    "width": 0.86,
    "grade": "14b · surgery off landing · fitted"
+  },
+  {
+   "id": "X1875",
+   "kind": "door",
+   "name": "Hospital stair to promenade",
+   "spaces": [
+    "C379",
+    "C053"
+   ],
+   "points": [
+    [
+     "C",
+     157.85,
+     9.015,
+     "C"
+    ]
+   ],
+   "width": 0.88,
+   "grade": "14b and Plate IV · after entrance · width and frame fitted"
   }
  ]
 }

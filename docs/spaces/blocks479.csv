@@ -1,5 +1,5 @@
 file,original_br,encoded_br,saved_br,local_matches,local_trial_saved,combined_matches,combined_trial_saved,dependencies
 fine-amidships,1770582,616417,1154165,21,163,21,163,
-fine-stern,1179431,610667,568764,30,285,44,1161,fine-amidships fine-bow
-fine-well,468219,221167,247052,12,2,26,2573,fine-amidships fine-bow fine-stern
-fine-bow,466285,240585,225700,17,-1,21,259,fine-amidships
+fine-stern,1179431,610667,568764,30,285,44,1489,fine-amidships fine-bow
+fine-well,468219,221167,247052,12,2,26,2572,fine-amidships fine-bow fine-stern
+fine-bow,465946,240616,225330,17,-171,21,100,fine-amidships

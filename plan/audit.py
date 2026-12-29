@@ -29,6 +29,12 @@ clinical613='C259 C379 D043 D080 D081'
 record(clinical613,'hospital stair and landings','14b Plate IV S288 S613',
        'ward returns, alley entrance, step count, width, absolute positions and furniture provisional')
 for key in clinical613.split():reviews[key][-2:]=['2026-12-29','2026-12-29']
+returns618='C054 C055'
+record(returns618,'open turns by the second-class entrance','INQ 14b Plate IV S618',
+       'absolute position, radius, panel sizes and access permissions unresolved',
+       historic='about 3.72 m on 14b',model='2.655 m between wall axes')
+for key in returns618.split():reviews[key][-2:]=['2026-12-29','2026-12-29']
+for key in ('C379','C259'):reviews[key][1]+=' S618'
 record('C069 C070 C071 C072 C073 C074 C336 C337 C338','third-class public rooms and entrances','14b S34','stair return dimensions, furniture and swings inferred')
 record('C006','lamp room','14b S11 S33','outboard lining and lamp inventory inferred')
 record('Boat040','gym opening and apparatus study','SB90 S16 S18 S31',

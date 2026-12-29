@@ -2,6 +2,7 @@
 from doors29 import leaves
 from fittings import Parts
 from joinery import door
+from break616 import FACE,GATE,HEAD as WARD,BEND,AXIS as AXIS616,front
 
 FOOT,HEAD,AXIS,SPAN=-10.57,-8.24,5.10,1.10
 ENTRY=3.59
@@ -17,16 +18,16 @@ ROOMS=[
  (4,'S','Crew galley',-8.55,-6.46,-10.05,-OUTER),
  (5,'P','Firemen’s mess',-13.55,-6.46,OUTER,9.55),
  (7,'R','Third-class port entrance',-6.46,0,-7.325,-OUTER),
- (8,'S','Galley store',-4.84,-2.62,-INNER,0),
+ (8,'S','Galley store',-4.84,WARD,-INNER,0),
  (9,'R','Third-class starboard entrance',-6.46,0,OUTER,7.325),
  (10,'P','Firemen’s mess return',-6.46,0,7.325,9.55),
  (335,'S','Crew galley return',-6.46,-2.55,-10.05,-7.325),
  (360,'V','No. 1 hatch trunk',HATCH,-11.85,-INNER,INNER),
- (361,'R','Port crew passage',END,0,-OUTER,-INNER),
- (362,'R','Starboard crew passage',END,0,INNER,OUTER),
- (363,'S','Port crew hospital',-2.62,0,-INNER,0),
- (364,'S','Starboard crew hospital',-2.62,0,0,INNER),
- (365,'S','Crew surgery',-6.48,-2.62,0,INNER),
+ (361,'R','Port crew passage',END,GATE,-OUTER,-INNER),
+ (362,'R','Starboard crew passage',END,GATE,INNER,OUTER),
+ (363,'S','Port crew hospital',WARD,FACE,-INNER,0),
+ (364,'S','Starboard crew hospital',WARD,FACE,0,INNER),
+ (365,'S','Crew surgery',-6.48,WARD,0,INNER),
  (366,'V','Crew stair enclosure',-6.48,-4.84,-INNER,0),
  (367,'V','Forward fan casing',-9.42,-6.48,-INNER,INNER),
  (368,'S','Carpenter’s shop',-11.85,-9.42,-INNER,INNER),
@@ -36,8 +37,8 @@ ROOMS=[
  (372,'R','Crew passage around No. 1',END,HATCH,-INNER,INNER)]
 # Old marker, adjacent volumes, station. Openings onto each passage.
 DOORS=[(1049,361,3,-11.42),(1050,361,4,-7.27),(1051,362,5,-7.27),
-       (1052,361,8,-3.65),(1053,362,364,-1.5),(0,361,363,-1.5),
-       (0,362,365,-3.82),(0,361,368,-10.52),(0,361,369,-17.26),
+       (1052,361,8,-3.97),(1053,362,364,-2.39),(0,361,363,-2.39),
+       (0,362,365,-4.22),(0,361,368,-10.52),(0,361,369,-17.26),
        (0,362,370,-14.45),(0,362,371,-17.26)]
 
 
@@ -52,6 +53,7 @@ def build(q,nav,batches,deck,box):
     links=nav['crewLinks']=[]
     walks=nav['crewWalks']=[]
     fits=nav['crewFit']=[]
+    front(nav,batches,deck,box,z,INNER,OUTER,AXIS616)
     def solid(a,b,l,r,h=0):
         if not h:nav['obstacles'].append(['L',a,b,l,r])
         box('shell','chalk',(l+r)/2,(a+b)/2,z+h,r-l,b-a,2.70-h)
@@ -64,6 +66,7 @@ def build(q,nav,batches,deck,box):
     def cross(s,l,r):solid(s-.045,s+.045,l,r)
     def leaf(x,s,label,turn,axis=(0,1)):
         d=Parts(batches,'CrewLeaf','bow',(x,s,deck(x,s,'L')),axis)
+        if s>-4.5:d.crew616=turn
         door(d,.86,2.02)
         leaves[-1].update(label=label,kind='public',level='L',turn=turn)
     names={i:name for i,_,name,*_ in ROOMS}
@@ -80,10 +83,10 @@ def build(q,nav,batches,deck,box):
             box('shell','deck',(left+right)/2,(u+v)/2,z-.11,right-left,v-u,.11)
     for hand,p in [(-1,361),(1,362)]:
         x=hand*ENTRY
-        leaf(x,0,names[p],-hand,(-hand,0))
-        links.append([0,p,11,0,x,.9])
-        walks.append([[hand*4.05,5.93,'W'],[x,5.93,'W'],[x,1,'W'],[x,-.68,'L'],
-                      [hand*LANE,-.68,'L'],[hand*LANE,-16.38,'L'],[0,-16.38,'L']])
+        leaf(hand*AXIS616,GATE,names[p],hand,(-hand,0))
+        links.append([0,p,11,GATE,hand*AXIS616,.9])
+        walks.append([[hand*4.05,5.93,'W'],[x,5.93,'W'],[x,1,'W'],[x,-.40,'L'],
+                      [hand*AXIS616,-.40,'L'],[hand*AXIS616,-2.39,'L'],[hand*LANE,-2.39,'L'],[hand*LANE,-16.38,'L'],[0,-16.38,'L']])
         walks.append([[0,-16.38,'L'],[hand*LANE,-16.38,'L'],[hand*LANE,-17.26,'L']])
         # The original third-class bulkheads were only bounded by gaps in
         # the walking surface. The crew rooms now meet them on three sides.
@@ -101,7 +104,7 @@ def build(q,nav,batches,deck,box):
                 leaf(u,s,names[i],side*hand*hinge,(0,hinge))
                 links.append([old,c,i,s,u,.9])
                 walks.append([[hand*LANE,s,'L'],[u+side*hand*1.04,s,'L']])
-            if side<0:wall(u,-11.85,0,holes)  # grating528 keeps the passage sides clear
+            if side<0:wall(u,-11.85,FACE-BEND,holes)  # grating528 keeps the passage sides clear
             else:wall(u,END,-6.46,holes)
     # The windlass room bulkhead is in ends46.
     cross(HATCH,-9.16,-OUTER)
@@ -130,9 +133,9 @@ def build(q,nav,batches,deck,box):
     wall(9.55,-13.55,0)
     wall(9.16,HATCH,-13.55)
     for x in (-8.33,8.33):wall(x,END,HATCH)
-    for s in [-11.85,-9.42,-6.48,-2.62]:cross(s,-INNER,INNER)
+    for s in [-11.85,-9.42,-6.48,WARD]:cross(s,-INNER,INNER)
     cross(-4.84,-INNER,0)
-    wall(0,-6.48,0)
+    wall(0,-6.48,FACE-.045)
     links.extend([[1088,4,335,-6.46,-8.14,2.725],[0,5,10,-6.46,8.17,2.225]])
     walks.extend([[[-5.355,-7.27,'L'],[-8.12,-7.27,'L'],[-8.12,-3.42,'L']],
                   [[5.355,-7.27,'L'],[8.16,-7.27,'L'],[8.16,-1.22,'L']]])
@@ -167,7 +170,7 @@ def build(q,nav,batches,deck,box):
                 plank(0,-h/2+.26,height+.13,w-.15,.37,.09,'chalk')
                 for k in (-1,1):plank(0,k*(h/2-.035),height,w,.055,.32)
     for hand in [-1,1]:
-        item('Berth',hand*.57,-1.29,.8,1.97,.47)
+        item('Berth',hand*.57,(WARD+FACE)/2,.8,1.97,.47)
         for x in (6.37,7.64):item('Berth',hand*x,-17.09,.79,1.97,.47)
         station=-13.02 if hand<0 else -11.04
         for dx in (-.86,.86):item('Bench',hand*(6.66+dx),station,.33,3.32,.45)
@@ -179,8 +182,8 @@ def build(q,nav,batches,deck,box):
     item('Bread locker',-4.65,-13.72,.44,2.56)
     item('Table',7.29,-14.68,1.9,.64)
     item('Bench',7.29,-15.32,1.8,.27,.45)
-    item('Rack',-.4,-3.76,.48,1.63)
+    item('Rack',-.4,-3.99,.48,1.38)
     item('Work bench',1.81,-10.63,.71,1.93)
     item('Rack',.46,-5.87,.52,.88)
-    item('Examination table',.57,-3.93,.75,1.93)
+    item('Examination table',.57,-4.32,.75,1.93)
     item('Rack',9.14,-2.24,.49,3.28)

@@ -35,7 +35,7 @@ review55={
     'Reading recess arch': (362,),
     'Floor transition': (389,),
     'Spiral stair approach': (395,),
-    'Unconfirmed promenade connection': (346,347),
+    'Open promenade return on 14b': (346,347),
     'Entrance screen unresolved': (350,351,353,354),
     'Library rear layout disputed': (380,381),
     'Saloon lobby closure unverified': (383,384)

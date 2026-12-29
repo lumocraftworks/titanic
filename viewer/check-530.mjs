@@ -161,7 +161,7 @@ if(!process.argv.includes('--geometry530')){
  const edge=atlas.links.find(g=>g.id==='X1861')
  assert.equal(edge.kind,'open edge')
  assert.deepEqual(edge.spaces,['Orlop005','Orlop007'])
- assert.deepEqual(edge.points,[['Orlop',14.92,4.02,'Mail']])
+ assert.deepEqual(edge.points,[['Orlop',14.92,4.02,'Mail'],['Orlop',19.94,4.02,'Mail']])
  assert(!sys.leaves.some(d=>d.gate530===edge.id))
  const graph=JSON.parse(readFileSync('docs/spaces/paths37.json'))
  const root=graph.findIndex(([x,s,k])=>k==='U'&&s===-113&&x===0)

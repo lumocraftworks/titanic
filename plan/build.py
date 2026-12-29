@@ -493,6 +493,8 @@ for key,k,label,a,b,l,r in nav['crew45']:
         spaces.pop()
         spaces[spaces.index(byid[ident])]=room
     byid[ident]=room
+# Study 616. Two recessed weather bays and the return between them.
+byid['C011'].update(zip(('returnBox','aftBox','thirdBox'),nav['break616']))
 assert links[120]['name']=='No. 1'
 links[120]['spaces']=['C360' if i=='C002' else i for i in links[120]['spaces']]
 assert links[325]['name']=='Chain locker inspection'
@@ -1927,8 +1929,8 @@ leaf530,=[o for o in nav['leaves'] if o.get('gate530')=='X1085']
 door530.update(name=leaf530['label'],width=leaf530['w'],points=[['Orlop',leaf530['s'],leaf530['x'],'Baggage']],
                grade='Plate V · centreline swing · size and fittings inferred')
 links.append(dict(id='X1861',kind='open edge',name='Mail room return',spaces=['Orlop005','Orlop007'],
-                  points=[['Orlop',14.92,4.02,'Mail']],width=None,
-                  grade='Plate V · shared room · fitted survey crossing'))
+                  points=[['Orlop',14.92,4.02,'Mail'],['Orlop',19.94,4.02,'Mail']],face='s',width=None,
+                  grade='Plate V · shared room · fitted crossings forward and aft of mail stair'))
 assert len(links)==1861
 assert links[1212]['id']=='X1213'
 links[1212]['grade']='Model only · store to alley conjectural · no clear swing on Plate IV'
@@ -2049,20 +2051,33 @@ fit282(259,(151.92,157.80,9.70,13.57),deck='C')
 fit282(80,(138.23,154.69,6.52,8.16),(150.14,u,8.16,9.70),(u,154.69,8.16,8.33),deck='D')
 fit282(81,(146.25,150.14,8.16,12.91),(150.14,151.60,10.92,12.91),deck='D')
 fit282(43,(151.60,154.69,9.70,12.91),(150.14,151.60,9.70,10.92),deck='D')
-add('C',151.92,157.8,8.33,9.70,'R','Hospital stair and landing')
+add('C',151.92,157.85,8.33,9.70,'R','Hospital stair and landing')
 assert 'C379' not in byid
 spaces[-1]['id']='C379'
 byid['C379']=spaces[-1]
 for ident in ['D080','D081','D043','C379','C259']:
     byid[ident]['grade']='1911 Plate IV and exhibit 14b · stair documented · partitions and landings fitted'
 assert links[572]['id']=='X573'
-links[572].update(spaces=['C046','C379'],name='Starboard surgery',grade='1911 Plate IV alley leaf · 14b entrance differs · fitted')
+links[572].update(spaces=['C046','C379'],name='Starboard surgery',grade='1911 Plate IV alley leaf · 14b unclear · fitted stop')
 links[818].update(grade='Plate IV infectious ward · return and threshold fitted')
 links.append(dict(id='X1873',kind='flight',name='Hospital',spaces=['D080','C379'],
     points=[['D',u,x,lo],['C',v,x,hi]],width=w,grade='1911 Plate IV and 14b · connecting stair · ends fitted'))
 leaf613,=[d for d in nav['leaves'] if d.get('gate613')]
 links.append(dict(id='X1874',kind='door',name=leaf613['label'],spaces=['C379','C259'],
     points=[['C',round(leaf613['s'],3),9.70,'C']],width=leaf613['w'],grade='14b · surgery off landing · fitted'))
+# 618. Three doors face aft. No cross wall closes either open return.
+leaf618,=[d for d in nav['leaves'] if d.get('gate618')]
+links.append(dict(id=leaf618['gate618'],kind='door',name=leaf618['label'],spaces=['C379','C053'],
+    points=[['C',round(leaf618['s'],3),round(leaf618['x'],3),'C']],width=leaf618['w'],
+    grade='14b and Plate IV · after entrance · width and frame fitted'))
+for i in (344,345,346,347):
+    assert links[i-1]['id']==f'X{i}'
+    links[i-1].update(grade='model · position inferred · 14b '+('alley door' if i<346 else 'open turn'))
+for k in ('C054','C055'):
+    byid[k]['grade']='14b · open turn · extent fitted'
+for i in (1153,1154,1190,1191):
+    assert links[i-1]['id']==f'X{i}' and links[i-1]['kind']=='open edge'
+    links[i-1].update(kind='review',grade='14b · wall beside second-class entrance · no crossing shown')
 # 545. Preserve the cabin contour and step into the lane beside No. 5.
 # E071 is the portion of the stair threshold between the alley and lobby.
 cabin543=byid['E069']

@@ -40,6 +40,8 @@ def build(q,nav,batches):
         panel(s-.07,s+.07,-span,x-w/2,0,tall)
         panel(s-.07,s+.07,x+w/2,span,0,tall)
         panel(s-.07,s+.07,x-w/2,x+w/2,2.09,tall-2.09)
+    import ash620
+    seats=tuple(ash620.centres(GATES))
     def firing_floor(a,b):
         # Follow the forebody on its lower lines. Avoid rectangular slab
         # corners projecting outside the hull near Nos. 5 and 6.
@@ -54,7 +56,7 @@ def build(q,nav,batches):
             a=end
     def flat(a,b,half,H,walk):
         nav['areas'].append(['ER',a,b,-walk,walk])
-        panel(a,b,-half,half,-.12,.12,'port')
+        ash620.floor(panel,a,b,half,seats)
         # Split each overhead at the ladder openings.
         holes=[(GATES[0][1]-9*FT-DEPTH-1.12),*[u+1.06 for _,u in GATES[:5]]] if H==5.63 else []
         cuts=sorted({a,b}|{s+v for s in holes for v in [-.62,.62] if a<s+v<b})

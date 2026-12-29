@@ -2058,3 +2058,5 @@ A,port,52.741,-9.551,2.845,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A D
 A,starboard,52.741,9.551,2.845,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
 A,port,54.570,-9.551,2.811,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
 A,starboard,54.570,9.551,2.811,0.640,0.993,,shell.Cabin.pane,through,8,sprint289,A Deck forward house · local fit
+C,port,-0.838,-1.067,-1.008,0.305,0.305,,shell.Hospital616.pane,component,,sprint616,forward well · barred hospital light
+C,starboard,-0.838,1.067,-1.008,0.305,0.305,,shell.Hospital616.pane,component,,sprint616,forward well · barred hospital light

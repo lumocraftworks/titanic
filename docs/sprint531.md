@@ -1,5 +1,7 @@
 # The Orlop crossing on twelve boiler-room ladders
 
+[Study 620](sprint620.md) enlarges the two sets of rung marks in No. 2 and checks the model obstructions. The hand and transfer level of the aft flight remain unresolved.
+
 [Climb the port ladder in No. 6](https://rmstitanic.app/explore/?start=LADDER6P) or [try the starboard side](https://rmstitanic.app/explore/?start=LADDER6S). On the way up you pass the height marked Orlop between the seventeenth and eighteenth rungs. You cannot step off there. The first place to stand is a small grating 380 mm higher. Walking back toward the opening starts the descent.
 
 ![A section through a model ladder and a comparison with the possible aft flight in No. 2](plan-531.svg)

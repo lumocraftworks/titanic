@@ -1,5 +1,7 @@
 # Study 518 · From the sea post office to the mail hold
 
+[Study 617](sprint617.md) traces an additional return around the after end of the stair and fits a sample of the mail beside that lane.
+
 [Start on the G Deck landing](https://rmstitanic.app/explore/?start=MAIL518). Walk forward down the inclined ladder, continue past the foot, then turn right into the mail hold. To reach F Deck on the return trip, climb back to the landing, move outboard to the adjacent flight and face forward.
 
 ![Plan comparing two 1911 marks with the fitted stair pair and a section through the mail hold above No. 3 cargo](plan-518.svg)

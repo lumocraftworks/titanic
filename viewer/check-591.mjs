@@ -47,10 +47,10 @@ for(const [n,face,lane,code,pair] of [
    const hand=Math.sign(u),s=face+inset
    assert.equal(hoppers.filter(([,a,b])=>Math.abs(a-u)<.001&&Math.abs(b-s)<.001).length,1)
    assert(!clear(u,-s,level))
-   const lip=vertical(u+.39,s,-19.95,-.60)[0]
+   const lip=vertical(u+.39,s,-19.95,-1.55)[0]
    assert(lip?.object.userData.name.includes('.AshEjector.'))
-   near(lip.point.y,-21.35+1.02)
-   // The envelope includes the outboard elbow. The coal screen, return
+   near(lip.point.y,-21.35+.085)
+   // The envelope includes the inclined pipe. The coal screen, return
    // and ladder must all stay clear above the supporting plate.
    const bay=new Box3(new Vector3(u+Math.min(-hand*.43,hand*1.26),-21.349,s-.43),new Vector3(u+Math.max(-hand*.43,hand*1.26),-16.86,s+.55))
    const hits=meshes.filter(m=>!m.userData.name?.includes('AshEjector')&&m.geometry.boundsTree.intersectsBox(bay,m.matrixWorld.clone().invert()))

@@ -166,7 +166,7 @@ def catalog(add,passage,passenger,p,court,bar,second,g,stair,gym,quarters,lamp,b
     one(d,aft-t,aft+t,-edge,edge,'R|First-class after cross passage')
     fore,end,w,_=second['library']
     pair(d,157.8,182.88,8.85,13.3,'O|Second-class covered promenade|!a12.015')
-    pair(d,157.85,160.505,3.06,8.85,'R|Class division lobby')
+    pair(d,157.85,160.505,3.06,8.85,'R|Open promenade return')
     one(d,157.85,160.505,-3.06,3.06,'R|Second-class lift and turn')
     one(d,160.505,165.9,-8.85,8.85,'R|Library forward stair and lift|!p162.6|!s162.6|!p164.76|!s164.76')
     one(d,fore,175.9,-8.85,8.85,'P|Second-class library')

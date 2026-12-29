@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1290" height="945" viewBox="0 0 1290 945" role="img" aria-labelledby="title desc">
+<title id="title">C Deck hospital landing and second-class entrance</title>
+<desc id="desc">Plan of the starboard promenade with the ship heading right. Two doors swing aft from the alley and the landing, opening onto the same return. The route turns around the second-class entrance. The separate alley door is supported by Plate IV alone. A smaller comparison shows one port alley door and the second open return.</desc>
+<defs>
+<marker id="arrow" markerWidth="6" markerHeight="6" refX="4.8" refY="3" orient="auto-start-reverse"><path fill="#007966" d="M0 0L6 3L0 6Z"/></marker>
+</defs>
+<rect width="1290" height="945" fill="#f7f5ed"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#18344b">
+<text x="49" y="45" font-size="16" font-weight="bold" letter-spacing="3">RMS TITANIC   /   STUDY 618</text>
+<text x="47" y="96" font-size="43" font-weight="bold">Two doors beside the hospital stair</text>
+<text x="48" y="133" font-size="19">C Deck   ·   Starboard below   ·   Stations in metres increase aft</text>
+<text x="1241" y="133" font-size="18" text-anchor="end">FORWARD   →</text>
+<path d="M48 153H1242 M48 666H1242 M48 856H1242" stroke="#b4b6ae" stroke-width="1.5"/>
+
+<rect x="52.0" y="175.0" width="854.0000000000011" height="457.0999999999999" fill="#d8ede3"/>
+<rect x="580.5000000000008" y="175.0" width="325.50000000000034" height="107.10000000000002" fill="#e9ddc6"/>
+<rect x="580.5000000000008" y="282.1" width="325.50000000000034" height="91.0" fill="#fcf5e9"/>
+<rect x="580.5000000000008" y="373.1" width="325.50000000000034" height="95.89999999999992" fill="#d9e7e8"/>
+<rect x="580.5000000000008" y="468.99999999999994" width="325.50000000000034" height="163.09999999999997" fill="#e9ddc6"/>
+<path d="M52.00 175.00 L394.65 175.00 L394.65 388.50 Q394.65 409.50 373.65 409.50 L52.00 409.50 Z" fill="#d9e7e8" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<path d="M52.00 175.00L394.65 175.00" fill="none" stroke="#82979e" stroke-width="1" stroke-linejoin="round"/>
+<path d="M394.65 175.00 L394.65 388.50 Q394.65 409.50 373.65 409.50 L289.30 409.50" fill="none" stroke="#18344b" stroke-width="6" stroke-linejoin="round"/>
+<path d="M206.70 409.50L138.10 409.50" fill="none" stroke="#18344b" stroke-width="6" stroke-linejoin="round"/>
+<path d="M55.50 409.50L52.00 409.50" fill="none" stroke="#18344b" stroke-width="6" stroke-linejoin="round"/>
+<path d="M906.00 282.10L580.50 282.10" fill="none" stroke="#18344b" stroke-width="5" stroke-linejoin="round"/>
+<path d="M906.00 373.10L779.30 373.10" fill="none" stroke="#18344b" stroke-width="5" stroke-linejoin="round"/>
+<path d="M706.50 373.10L580.50 373.10" fill="none" stroke="#18344b" stroke-width="5" stroke-linejoin="round"/>
+<path d="M906.00 469.00L775.80 469.00" fill="none" stroke="#18344b" stroke-width="5" stroke-linejoin="round"/>
+<path d="M710.00 469.00L580.50 469.00" fill="none" stroke="#18344b" stroke-width="5" stroke-linejoin="round"/>
+<path d="M580.50 175.00L580.50 288.40" fill="none" stroke="#18344b" stroke-width="6" stroke-linejoin="round"/>
+<path d="M580.50 366.80L580.50 386.05" fill="none" stroke="#18344b" stroke-width="6" stroke-linejoin="round"/>
+<path d="M580.50 456.05L580.50 632.10" fill="none" stroke="#18344b" stroke-width="6" stroke-linejoin="round"/>
+<path d="M285.10 409.50L285.10 483.70" fill="none" stroke="#18344b" stroke-width="4" stroke-linejoin="round"/>
+<path d="M133.90 409.50L133.90 483.70" fill="none" stroke="#18344b" stroke-width="4" stroke-linejoin="round"/>
+<path d="M580.50 292.60L510.50 292.60" fill="none" stroke="#18344b" stroke-width="4" stroke-linejoin="round"/>
+<path d="M580.50 362.60L574.40 362.33L568.34 361.54L562.38 360.21L556.56 358.38L550.92 356.04L545.50 353.22L540.35 349.94L535.50 346.22L531.00 342.10L526.88 337.60L523.16 332.75L519.88 327.60L517.06 322.18L514.72 316.54L512.89 310.72L511.56 304.76L510.77 298.70L510.50 292.60" fill="none" stroke="#18344b" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M580.50 451.85L518.90 451.85" fill="none" stroke="#18344b" stroke-width="4" stroke-linejoin="round"/>
+<path d="M580.50 390.25L575.13 390.48L569.80 391.19L564.56 392.35L559.43 393.96L554.47 396.02L549.70 398.50L545.17 401.39L540.90 404.66L536.94 408.29L533.31 412.25L530.04 416.52L527.15 421.05L524.67 425.82L522.61 430.78L521.00 435.91L519.84 441.15L519.13 446.48L518.90 451.85" fill="none" stroke="#18344b" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M773.00 469.00L773.00 529.20" fill="none" stroke="#18344b" stroke-width="3" stroke-linejoin="round"/>
+<path d="M713.92 367.22L656.52 359.10" fill="none" stroke="#973813" stroke-width="4" stroke-linejoin="round"/>
+<path d="M771.88 367.22L771.74 363.18L771.32 359.15L770.61 355.17L769.63 351.24L768.38 347.40L766.87 343.65L765.10 340.01L763.07 336.51L760.81 333.15L758.32 329.96L755.61 326.96L752.70 324.15L749.60 321.55L746.33 319.17L742.90 317.03L739.33 315.13L735.63 313.48L731.83 312.10L727.94 310.98L723.98 310.14L719.98 309.58L715.94 309.30L711.90 309.30L707.86 309.58L703.86 310.14L699.90 310.98L696.01 312.10L692.21 313.48L688.51 315.13L684.94 317.03L681.51 319.17L678.24 321.55L675.14 324.15L672.23 326.96L669.52 329.96L667.03 333.15L664.77 336.51L662.74 340.01L660.97 343.65L659.46 347.40L658.21 351.24L657.23 355.17L656.52 359.15" fill="none" stroke="#973813" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M823.40 376.60L823.40 465.50" fill="none" stroke="#748f96" stroke-width="2" stroke-linejoin="round"/>
+<path d="M836.84 376.60L836.84 465.50" fill="none" stroke="#748f96" stroke-width="2" stroke-linejoin="round"/>
+<path d="M850.28 376.60L850.28 465.50" fill="none" stroke="#748f96" stroke-width="2" stroke-linejoin="round"/>
+<path d="M863.72 376.60L863.72 465.50" fill="none" stroke="#748f96" stroke-width="2" stroke-linejoin="round"/>
+<path d="M877.16 376.60L877.16 465.50" fill="none" stroke="#748f96" stroke-width="2" stroke-linejoin="round"/>
+<path d="M890.60 376.60L890.60 465.50" fill="none" stroke="#748f96" stroke-width="2" stroke-linejoin="round"/>
+<path d="M904.04 376.60L904.04 465.50" fill="none" stroke="#748f96" stroke-width="2" stroke-linejoin="round"/>
+<text x="738.7000000000002" y="235.20000000000002" font-size="17" font-weight="400" fill="#18344b" text-anchor="middle">Medical staff rooms</text>
+<text x="810.1000000000008" y="333.2" font-size="16" font-weight="400" fill="#18344b" text-anchor="middle">Cabin alley</text>
+<text x="726.8000000000011" y="416.49999999999994" font-size="15" font-weight="700" fill="#18344b" text-anchor="middle">Landing</text>
+<text x="753.4000000000008" y="557.9000000000001" font-size="18" font-weight="700" fill="#18344b" text-anchor="middle">Surgery</text>
+<text x="214.39999999999952" y="227.5" font-size="18" font-weight="700" fill="#18344b" text-anchor="middle">Second-class entrance</text>
+<text x="214.39999999999952" y="257.59999999999997" font-size="15" font-weight="400" fill="#18344b" text-anchor="middle">Stair and lift inboard</text>
+<text x="487.3999999999999" y="213.5" font-size="16" font-weight="700" fill="#007966" text-anchor="middle">Open</text>
+<text x="487.3999999999999" y="234.49999999999997" font-size="16" font-weight="700" fill="#007966" text-anchor="middle">return</text>
+<text x="202.5000000000004" y="569.8000000000001" font-size="17" font-weight="700" fill="#007966" text-anchor="middle">Covered promenade</text>
+<text x="863.3000000000002" y="407.40000000000003" font-size="16" font-weight="700" fill="#18344b" text-anchor="middle">D</text>
+<path d="M840.90 433.30L486.70 433.30L486.70 531.30L248.00 531.30L248.00 313.60" fill="none" stroke="#007966" stroke-width="4" stroke-linejoin="round" stroke-dasharray="7 4" marker-end="url(#arrow)"/>
+<path d="M248.00 296.80L256.40 315.70L239.60 315.70Z" fill="#007966" stroke="#007966" stroke-width="1" stroke-linejoin="round"/>
+<text x="723.3000000000002" y="296.1" font-size="14" font-weight="700" fill="#973813" text-anchor="middle">X573</text>
+<text x="478.9999999999996" y="337.40000000000003" font-size="15" font-weight="400" fill="#18344b" text-anchor="middle">X345</text>
+<text x="532.200000000001" y="488.6" font-size="15" font-weight="400" fill="#18344b" text-anchor="middle">X1875</text>
+<text x="210.90000000000072" y="450.79999999999995" font-size="14" font-weight="400" fill="#18344b" text-anchor="middle">X806</text>
+<text x="480.4000000000003" y="599.2" font-size="15" font-weight="700" fill="#007966" text-anchor="middle">Turn around the corner</text>
+<path d="M580.50 495.60L580.50 594.30" fill="none" stroke="#18344b" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="630.9000000000008" y="618.8" font-size="14" font-weight="400" fill="#18344b" text-anchor="middle">157.85</text>
+<text x="55" y="650" font-size="13" font-weight="700" fill="#18344b" text-anchor="start">1 m</text>
+<path d="M90 640v7h70v-7" fill="none" stroke="#18344b" stroke-width="2" stroke-linejoin="round"/>
+<text x="900" y="650" font-size="15" font-weight="400" fill="#18344b" text-anchor="end">Fitted geometry   /   starboard</text>
+<text x="949" y="199" font-size="21" font-weight="700" fill="#18344b" text-anchor="start">Port comparison</text>
+<rect x="950" y="220" width="292" height="171" fill="#d8ede3"/>
+<rect x="950" y="280" width="100" height="111" fill="#d9e7e8"/>
+<rect x="1132" y="220" width="110" height="60" fill="#e9ddc6"/>
+<rect x="1132" y="280" width="110" height="48" fill="#fcf5e9"/>
+<rect x="1132" y="328" width="110" height="63" fill="#e9ddc6"/>
+<path d="M950 280H1038Q1050 280 1050 292V391M1132 220V280H1242M1132 391V328H1242M1095 321H1132" fill="none" stroke="#18344b" stroke-width="4" stroke-linejoin="round"/>
+<path d="M1132 284Q1095 284 1095 321" fill="none" stroke="#18344b" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="965" y="249" font-size="15" font-weight="700" fill="#007966" text-anchor="start">Promenade</text>
+<text x="1151" y="256" font-size="15" font-weight="400" fill="#18344b" text-anchor="start">C-102</text>
+<text x="1166" y="311" font-size="15" font-weight="400" fill="#18344b" text-anchor="start">Alley</text>
+<text x="1060" y="349" font-size="14" font-weight="700" fill="#18344b" text-anchor="start">X344</text>
+<text x="960" y="332" font-size="14" font-weight="400" fill="#18344b" text-anchor="start">Entrance</text>
+<text x="950" y="428" font-size="17" font-weight="700" fill="#18344b" text-anchor="start">One alley door to port.</text>
+<text x="950" y="454" font-size="16" font-weight="400" fill="#18344b" text-anchor="start">No mirrored hospital door.</text>
+<text x="950" y="501" font-size="21" font-weight="700" fill="#18344b" text-anchor="start">Evidence</text>
+<path d="M950 534h35" fill="none" stroke="#18344b" stroke-width="3" stroke-linejoin="round"/>
+<text x="996" y="539" font-size="16" font-weight="400" fill="#18344b" text-anchor="start">Door on both drawings</text>
+<path d="M950 565h35" fill="none" stroke="#973813" stroke-width="3" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="996" y="570" font-size="16" font-weight="400" fill="#18344b" text-anchor="start">Plate IV only</text>
+<path d="M950 596h35" fill="none" stroke="#007966" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<text x="996" y="601" font-size="16" font-weight="400" fill="#18344b" text-anchor="start">Walk from D via X1875</text>
+<text x="950" y="639" font-size="15" font-weight="400" fill="#18344b" text-anchor="start">Door sizes and stops are fitted.</text>
+<text x="48" y="709" font-size="24" font-weight="700" fill="#18344b" text-anchor="start">The fore-and-aft distances still disagree</text>
+<text x="48" y="747" font-size="16" font-weight="700" fill="#18344b" text-anchor="start">Court 14b</text>
+<rect x="168" y="733" width="360.84000000000003" height="14" fill="#18344b"/>
+<text x="541.84" y="747" font-size="16" font-weight="700" fill="#18344b" text-anchor="start">3.72 m</text>
+<text x="48" y="784" font-size="16" font-weight="700" fill="#18344b" text-anchor="start">Plate IV</text>
+<rect x="168" y="770" width="361.81" height="14" fill="#18344b"/>
+<text x="542.81" y="784" font-size="16" font-weight="700" fill="#18344b" text-anchor="start">3.73 m</text>
+<text x="48" y="821" font-size="16" font-weight="700" fill="#18344b" text-anchor="start">Model</text>
+<rect x="168" y="807" width="257.53499999999997" height="14" fill="#973813"/>
+<text x="438.53499999999997" y="821" font-size="16" font-weight="700" fill="#973813" text-anchor="start">2.655 m</text>
+<text x="664" y="745" font-size="18" font-weight="400" fill="#18344b" text-anchor="start">Distance from the alley doors to the front of the</text>
+<text x="664" y="772" font-size="18" font-weight="400" fill="#18344b" text-anchor="start">second-class entrance. The model keeps the flight</text>
+<text x="664" y="799" font-size="18" font-weight="400" fill="#18344b" text-anchor="start">and adjacent cabins in place. These dimensions</text>
+<text x="664" y="826" font-size="18" font-weight="400" fill="#18344b" text-anchor="start">are a local fit pending registration of the whole house.</text>
+<text x="48" y="893" font-size="16" font-weight="400" fill="#18344b" text-anchor="start">Sources   /   Court exhibit 14b, C Deck    ·    The Shipbuilder, June 1911, Plate IV    ·    British inquiry, Accommodation</text>
+<text x="48" y="919" font-size="15" font-weight="400" fill="#18344b" text-anchor="start">The passage demonstrates possible movement. Passenger permissions and the exact joinery remain unresolved.</text>
+</g></svg>

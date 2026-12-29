@@ -313,7 +313,8 @@ def build(q,nav,floor,wall,box):
             box('shell','chalk',(u+v)/2,(b+48)/2,q.levels['C']+2.537,v-u,48-b,.05)
             edge('s',48,u,v)
             edge('s',b,l if l<0 else v,u if l<0 else r)
-        else:edge('s',b,l,r)
+        # 618. Passenger and afterwell supply the common after face.
+        elif name!='Starboard surgery':edge('s',b,l,r)
         for x in (l,r):
             if name in baths423.LOBBIES and abs(x)==11.18:continue
             if abs(x)>=12.65:

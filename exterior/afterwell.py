@@ -1,4 +1,12 @@
 """Return stair in the second-class entrance at the forward end of the aft well."""
+def corner618():
+    # 14b, C strip. The curve joins the 110 and 120 mm wall bands.
+    from math import cos,sin,pi
+    for i in range(7):
+        a=i*pi/12
+        u,v=sin(a),-cos(a)
+        yield 8.55+.30*u,160.805+.30*v,u,v,.055+.005*i/6
+
 def entrance(q,routes,area,solid,box,face,width):
     # The B deck ends at the outer stairs, but runs on over the C entrance.
     # Carry the covered walks round the library to the lift stair.
@@ -22,16 +30,32 @@ def entrance(q,routes,area,solid,box,face,width):
     end=width(157.95)-.04
     # Passenger doors through the class division are built with the
     # matching first-class alley walls in passenger.rooms.
-    for hand in [-1,1]:wall('C',157.8,157.95,*sorted([hand*8.85,hand*end]))
+    from surgery613 import OUT
+    wall('C',157.8,157.95,-end,-8.85)
+    wall('C',157.8,157.95,OUT,end)
     library_end=q.secondClass['library'][1]
     area('M',157.9,159.5,-3,3)
     box('shell','deck',0,158.7,q.levels['M']-.12,6,1.6,.12)
     block('C',157.9,161.29,-3,3)
     for sign in (-1,1):
         wall('C',157.95,160.56,*sorted([sign*3,sign*3.12]))
-        wall('C',160.45,160.56,*sorted([sign*3,sign*8.85]))
+        wall('C',160.45,160.56,*sorted([sign*3,sign*8.55]))
+        z=q.levels['C']
+        previous=None
+        for x,s,u,v,w in corner618():
+            pair=[(sign*(x+t*u),s+t*v) for t in (-w,w)]
+            if previous:
+                a,b=previous
+                c,d=pair
+                X,S=zip(a,b,c,d)
+                block('C',min(S),max(S),min(X),max(X))
+                for j,k in ((a,c),(d,b)):
+                    face('shell','chalk',[(*j,z),(*k,z),(*k,-.016),(*j,-.016)][::sign])
+                for height,order in ((z,-sign),(-.016,sign)):
+                    face('shell','chalk',[(*p,height) for p in (b,a,c,d)][::order])
+            previous=pair
         wall('C',160.56,161.58,*sorted([sign*3,sign*3.12]))
-        left=160.56
+        left=160.805
         for s in q.libraryDoors:
             wall('C',left,s-.59,sign*8.85-.06,sign*8.85+.06)
             box('shell','chalk',sign*8.85,s,-.59,.12,1.18,.59)

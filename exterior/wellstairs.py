@@ -20,8 +20,8 @@ def entrances(q,routes,box,width):
             lamp_room(q,routes,box)
             x,w=q.lamp[-2:]
             gaps.insert(0,(x-w/2,x+w/2))
-            from crew45 import ENTRY
-            gaps.extend((u-.45,u+.45) for u in (-ENTRY,ENTRY))
+            from crew45 import ENTRY,OUTER
+            gaps.append((-OUTER,OUTER))  # recessed entrances in break616
             gaps.sort()
             routes['crewEntry']=ENTRY
         def panel(a,b):

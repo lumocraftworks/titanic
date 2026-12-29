@@ -1,5 +1,7 @@
 # The six ash hoppers at E, H and J
 
+[Study 620](sprint620.md) supersedes the high hopper, collars and elbow below. The measured positions and firing aisles stay in place.
+
 Stand on the firing floor at [No. 6](https://rmstitanic.app/explore/?start=ASH591E), [No. 3](https://rmstitanic.app/explore/?start=ASH591H) or [No. 2](https://rmstitanic.app/explore/?start=ASH591J). Each view looks aft at a port hopper. At J the port hopper sits about 2.6 m nearer the centreline than its starboard partner.
 
 ![Port and starboard positions relative to the centreline in the three stokeholds](plan-591.svg)
