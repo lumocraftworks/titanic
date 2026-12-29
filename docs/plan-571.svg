@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="680" viewBox="0 0 1140 680" role="img" aria-labelledby="title desc">
+<title id="title">No. 5 hold at O, plan and section</title>
+<desc id="desc">The refrigerated inspection path goes around an insulated casing on the port side. The shaft tunnel roof beneath it stays sealed. Each deck up to F remains continuous.</desc>
+<rect width="1140" height="680" fill="#fffdf6"/>
+<g font-family="Helvetica, Arial, sans-serif" fill="#183848" font-size="18">
+<text x="40" y="48" font-size="30">No. 5   /   A cold-store detour at the port casing</text>
+<text x="40" y="88">Orlop   ·   Looking down   ·   Aft ↑   ·   Port to left</text>
+<text x="660" y="88">Section through the closed casing</text>
+<path d="M40 149H590" stroke="#183848" stroke-width="7"/>
+<text x="40" y="134">Bulkhead O</text>
+<path d="M40 176H590" stroke="#877862" stroke-width="4"/>
+<path d="M297 176H590V201H297Z" fill="#9cbec9" stroke="#183848" stroke-width="2"/>
+<text x="344" y="238">Brine panel</text>
+<path d="M85 176H263V315H85Z" fill="#e2d8ba" stroke="#877862" stroke-width="2"/>
+<rect x="116" y="168" width="116" height="116" fill="#e5eded" stroke="#183848" stroke-width="3"/>
+<path d="M103 215l26 26m0-26l-26 26" stroke="#a54c26" stroke-width="4"/>
+<text x="139" y="211">700 mm</text>
+<text x="139" y="237">square</text>
+<path d="M245 551V452H325V252H580" stroke="#0f736c" stroke-width="7" fill="none"/>
+<path d="M581 252l-18 -10v20Z" fill="#0f736c"/>
+<path d="M245 444V253" stroke="#a54c26" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="43" y="364" fill="#a54c26">Previous walk</text>
+<text x="43" y="392" fill="#a54c26">met this corner</text>
+<text x="343" y="388" fill="#0f736c">1.32 m to port</text>
+<text x="344" y="460">Turn at 192.25 m</text>
+<text x="40" y="589" fill="#a54c26">×   Orlop mark from Plate V</text>
+<text x="40" y="618">The steel outline follows the two decks above.</text>
+<path d="M627 107V627" stroke="#c4c9c2" stroke-width="2"/>
+<rect x="713" y="142" width="44" height="371" fill="#e5eded" stroke="#183848" stroke-width="3"/>
+<path d="M660 142H1090M660 263H1090M660 408H1090" stroke="#183848" stroke-width="6"/>
+<path d="M660 275H1090M660 420H1090M660 432H1090" stroke="#547280" stroke-width="3"/>
+<path d="M700 432V510M769 432V510" stroke="#b49c6a" stroke-width="10"/>
+<path d="M660 514H1090" stroke="#183848" stroke-width="6"/>
+<path d="M660 526H1090" stroke="#a54c26" stroke-width="8"/>
+<text x="780" y="129">F overhead</text>
+<text x="780" y="244">F floor</text>
+<text x="780" y="301">G overhead</text>
+<text x="780" y="396">G floor</text>
+<text x="800" y="456">Insulated cargo</text>
+<text x="800" y="492">Orlop floor</text>
+<text x="682" y="560" fill="#a54c26">Watertight roof   ·   closed</text>
+<text x="682" y="605">Port shaft tunnel</text>
+<text x="40" y="660" font-size="16">Study 571   ·   Diagrammatic. Plate gaps exaggerated for clarity. No upper door, ladder or access from the hold has been established.</text>
+</g></svg>

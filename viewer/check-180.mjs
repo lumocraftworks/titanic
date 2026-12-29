@@ -73,7 +73,11 @@ for(const [i,[name,hand,a,b,l,r,s]] of nav.casing50.entries()){
        // The L slide pocket begins at 140.884. Probe the landing
        // from the 7 mm gap behind its aft face at 140.877.
        const pocket=id===299&&side==='aft'&&sign<0
-       const gap=side==='high'?.122:paired||pocket?.04:.057
+       // Study 569 leaves 3.8 mm between the two 74 mm end walls.
+       // Cast from the gap so the ray reaches the electrical store first.
+       const fan=id===304&&side==='aft'&&sign<0
+       const gap=fan?(nav.lowerRooms[370][1]-b)/2:side==='high'?.122:paired||pocket?.04:.057
+       if(fan)assert(gap>half+.001&&gap<.04)
        for(const h of [.004,1.54,2.396]){
          const d=cast('shell.chalk',X-dx*gap,S-ds*gap,h,dx,ds,0,.18)
          test(side+':'+h+':'+sign,d,gap-half)

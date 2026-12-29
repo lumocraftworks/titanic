@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" role="img" aria-labelledby="title desc">
+<title id="title">Additional savings in the three independent cabin downloads</title>
+<desc id="desc">A combined cabin door and trim trial saved 5796 bytes forward and 649 amidships. The earlier local option was best aft.</desc>
+<rect width="920" height="400" fill="#f7f4ec"/>
+<g font-family="system-ui,sans-serif" fill="#1d3647">
+<text x="34" y="52" font-size="28" font-weight="650">Cabin doors and passage trim</text>
+<text x="34" y="94" font-size="19">Bytes saved over the earlier local door trial</text>
+<path d="M205 119v181h550" fill="none" stroke="#688092"/>
+<path d="M205 151h521.64M205 211h58.41" stroke="#157875" stroke-width="34"/>
+<g font-size="20">
+<text x="34" y="158">Forward</text><text x="747" y="158">5,796</text>
+<text x="34" y="218">Amidships</text><text x="284" y="218">649</text>
+<text x="34" y="278">Aft</text><text x="222" y="278">0</text>
+<text x="34" y="356">Study 572 · Offline transfer estimates only. No decoder cost included.</text>
+</g></g></svg>

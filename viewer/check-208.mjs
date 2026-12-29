@@ -43,7 +43,7 @@ for(const sign of [-1,1]){
    }
    eq(ray(cold,0,s,2.35/17,sign,0,0),width+.003,[s,'board joint'])
    assert(!clear(sign*(width-.10),-s,k))
-   if(s>a+.42&&s<b-.45)assert(clear(sign*lane,-s,k))
+   if(s>a+.42&&s<b-.45)assert(clear(sign<0&&s>=192.25?-1.32:sign*lane,-s,k))
  }
  for(const s of frames){
    const S=s+.032
@@ -56,7 +56,7 @@ for(const sign of [-1,1]){
  eq(ray(cold,sign*4.68,b-1,1,0,1,0),.919,'aft wing')
  eq(ray(bank,1.54+sign*2.87,b-1,1,0,1,0),.919,'backing')
  eq(ray(cold,sign*lane,a+1,1,0,-1,0),.7896,'forward')
- for(const s of [a+.54,b-.54])assert(clear(sign*lane,-s,k))
+ for(const s of [a+.54,b-.54])assert(clear(sign<0&&s>=192.25?-1.32:sign*lane,-s,k))
  assert(!clear(sign*lane,-a-.38,k))
  assert(!clear(sign*4.1,-b+.26,k))
  const mid=(u+v)/2
@@ -68,8 +68,8 @@ for(const sign of [-1,1]){
      eq(ray(cold,sign*x,s,1.7,0,0,1),top-1.7,'recess')
    }
  }
- eq(ray(cold,sign*lane,b-.25,1.7,0,0,1),.65,'raised soffit')
- eq(ray(cold,sign*lane,b-.25,2.24,0,-1,0),.21,'soffit return')
+ eq(ray(cold,sign<0?-1.32:sign*lane,b-.25,1.7,0,0,1),.65,'raised soffit')
+ eq(ray(cold,sign<0?-1.32:sign*lane,b-.25,2.24,0,-1,0),.21,'soffit return')
 }
 assert(clear(-1.8,-185.6,k))
 console.log(rays,'cold hold probes, minimum sampled air gap to channel flange',Math.round(1000*gap),'mm')

@@ -14,7 +14,7 @@ const rows=sys.leaves.map(d=>{
  const level=d.level||levels[d.kind]
  const closed=level&&!clear(d.x,-d.s,level)
  const deck=['Pipe','ER'].includes(level)?'Hold':d.family==='LowerLeaf'?d.label[0]:level==='Racquet'?'G':level==='Bath'?'F':level==='T'?'Boat':['U','V','d','j'].includes(level)?'D':level==='L'?'C':level
- const gate=d.gate565?atlas.links.find(o=>o.id===d.gate565):d.gate553?atlas.links.find(o=>o.id===d.gate553):d.gate551?atlas.links.find(o=>o.id===d.gate551):d.gate544?atlas.links.find(o=>o.id===d.gate544):d.gate530?atlas.links.find(o=>o.id===d.gate530):d.gate521?atlas.links.find(o=>o.id===d.gate521):d.gate520?atlas.links.find(o=>o.id===d.gate520):d.gate519?atlas.links.find(o=>o.name===d.label):d.gate512?atlas.links.find(o=>o.id===d.gate512):d.gate508?atlas.links.find(o=>o.id===d.gate508):d.gate504?atlas.links.find(o=>o.id===d.gate504):d.gate500?atlas.links.find(o=>o.id===d.gate500):d.gate488?atlas.links.find(o=>o.id===d.gate488):d.gate333?atlas.links.find(o=>o.id===d.gate333):d.gate327?atlas.links.find(o=>o.id===d.gate327):d.gate305?atlas.links.find(o=>o.id===d.gate305):d.gate287?atlas.links.find(o=>o.id===d.gate287):d.gate55?atlas.links.find(o=>o.id===d.gate55):d.family==='BunkerLeaf'?atlas.links.find(o=>o.kind==='door'&&o.name===d.label):deck&&atlas.links.find(o=>o.points.some(([k,s,x])=>k===deck&&Math.hypot(s-d.s,x-d.x)<(["LobbyLeaf","ThirdSide","GrandEntry","GrandLobby"].includes(d.family)?.47:.055)))
+ const gate=d.gate569?atlas.links.find(o=>o.id===d.gate569):d.gate565?atlas.links.find(o=>o.id===d.gate565):d.gate553?atlas.links.find(o=>o.id===d.gate553):d.gate551?atlas.links.find(o=>o.id===d.gate551):d.gate544?atlas.links.find(o=>o.id===d.gate544):d.gate530?atlas.links.find(o=>o.id===d.gate530):d.gate521?atlas.links.find(o=>o.id===d.gate521):d.gate520?atlas.links.find(o=>o.id===d.gate520):d.gate519?atlas.links.find(o=>o.name===d.label):d.gate512?atlas.links.find(o=>o.id===d.gate512):d.gate508?atlas.links.find(o=>o.id===d.gate508):d.gate504?atlas.links.find(o=>o.id===d.gate504):d.gate500?atlas.links.find(o=>o.id===d.gate500):d.gate488?atlas.links.find(o=>o.id===d.gate488):d.gate333?atlas.links.find(o=>o.id===d.gate333):d.gate327?atlas.links.find(o=>o.id===d.gate327):d.gate305?atlas.links.find(o=>o.id===d.gate305):d.gate287?atlas.links.find(o=>o.id===d.gate287):d.gate55?atlas.links.find(o=>o.id===d.gate55):d.family==='BunkerLeaf'?atlas.links.find(o=>o.kind==='door'&&o.name===d.label):deck&&atlas.links.find(o=>o.points.some(([k,s,x])=>k===deck&&Math.hypot(s-d.s,x-d.x)<(["LobbyLeaf","ThirdSide","GrandEntry","GrandLobby"].includes(d.family)?.47:.055)))
  return {d,level,closed,gate}
 })
 for(const d of sys.leaves)if(['leisure','public'].includes(d.kind)||levels[d.kind])sys.set(d,true)
@@ -65,6 +65,7 @@ function edition({d,gate}){
  if(d.brine196)return 196
  if(d.registered174)return 174
  if(d.service170)return 171
+ if(d.gate569)return 569
  if(d.gate565)return 565
  if(d.secondary)return d.level==='f'?170:158
  if(d.gate55)return 55
@@ -233,6 +234,9 @@ for(const {d,level,closed,gate} of rows){
    }else if(d.study===349){
      status=gate?.kind==='door'?'Partial':'Incorrect'
      basis='D plan side swing, thresholds and rear returns tested, washroom access uncertain'
+   }else if(d.gate569){
+     status='Partial'
+     basis='Plate IV fan store, single swing to working alley, recess and hand fitted'
    }else if(d.gate565||gate?.id==='X1213'){
      status='Partial'
      basis=d.gate565?'Plate IV casing door, station and width fitted':'Existing fit only, no clear door to working alley on Plate IV'

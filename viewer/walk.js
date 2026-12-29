@@ -915,6 +915,8 @@ export function zone(x,y,level='W'){
    if(s<111.25&&x>3.15&&x<(s>109.83?6.9:5.55))return 'Boat Deck · Officers’ mess'
  }
  const bay=roomsAt(level).find(([k,a,b,l,r])=>level===k&&a<s&&s<b&&l<x&&x<r)
+ if(bay?.[5]==='E Deck · Fan store')return bay[5]+' · Plate IV · dimensions fitted'
+ if(level==='E'&&s>149.4278&&s<151.25&&x> -4.4846&&x<= -2.8)return 'E Deck · Fan store recess · fitted'
  if(bay)return bay[5]+' · inferred'
  if(level==='g'&&s>=-6.08&&s<=-4.98&&x>=-6.48&&x<=4.78)return 'G Deck · Central cabin passage · inferred'
  if(level==='g'&&s>=-.78&&s<=.115&&ax<=5.99)return 'G Deck · No. 2 hatch crossing · inferred'
@@ -1570,6 +1572,8 @@ export function guidance(pos){
  if(pos.level==='g'&&zone(pos.x,pos.y,pos.level)==='G Deck · Mail hold landing')return 'Forward down to the Orlop · turn outboard for the F Deck stair'
  const s=-pos.y,a=Math.abs(pos.x)
  const label=zone(pos.x,pos.y,pos.level)
+ if(pos.level==='E'&&s>149.4278&&s<151.25&&pos.x> -4.4846&&pos.x< -1.31)
+   return pos.x> -2.8?'Fan store · only the port door opens to the working passage':'Fan store ahead to starboard · fitted recess'
  if(label.includes('Service store beside turbine casing'))return 'Forward to turbine casing · port door to working alley is conjectural'
  if(label.includes('Turbine inspection landing'))return 'Forward and starboard to descend · aft to electrical store · fitted route'
  if(label==='A Deck · lounge deck pantry')return 'Starboard to the promenade · inboard to the stewards’ stair'
@@ -2029,3 +2033,7 @@ views.push(['Turbine room · Fitted ladder to E Deck',nav.escape565[0],-nav.esca
 shortcuts.push('TURBINE565')
 views.push(['E Deck · Turbine casing door',-2.13,-145.8,Math.PI,-.14,'E'])
 shortcuts.push('TURBINEDOOR565')
+views.push(['E Deck · Fan store from the working alley',-4.1,-150.06,Math.PI/2,-.12,'E'])
+shortcuts.push('FAN569')
+views.push(['No. 5 · Closed casing by the brine coils',-1.32,-191.67,3.63,-.15,'AftStore'])
+shortcuts.push('CASING571')

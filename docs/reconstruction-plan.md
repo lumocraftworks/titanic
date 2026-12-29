@@ -402,3 +402,10 @@ Use **PEAK370P** or **PEAK370S** for the [aft third-class cabins and deck survey
 * [Turbine climb](sprint565.md) reaches the E Deck landing. Test the location of the working alley against the fan store. The model exit from the electrical store remains conjectural.
 * [Forward door parts](sprint566.md) recur across three delivery files. A separate download would cost more than it saves in the tested combinations.
 * [Baggage stair](sprint568.md) now has survey walks across each landing. Verify the No. 3 platform, hatch and door swings before opening the specie room.
+
+## Studies 569–572
+
+* [No. 6 cargo hold](sprint570.md) now has a floor above the shaft tunnel. The gate rises inside a closed pocket. Locate a crew access on a machinery or hatch detail before allowing a descent from G.
+* [No. 5 refrigerated store](sprint571.md) has a closed casing beside the brine coils. Test its projection at E and look for a separate port tunnel escape.
+* [Fan store](sprint569.md) opens onto the E Deck working passage. Resolve the passage offset and electrical store exit independently of this door.
+* [Cabin doors and passage trim](sprint572.md) can share more geometry within each region. Include passenger tables before choosing an encoding for the aft cabin file.

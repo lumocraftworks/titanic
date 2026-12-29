@@ -94,7 +94,7 @@ const bx=(l,r,a,b,lo,hi)=>new Box3(new Vector3(l,lo,a),new Vector3(r,hi,b))
 // 557. Both full floor returns and the closed casing now occupy the
 // original empty reservation. Neither adjacent passage has a landing.
 assert.deepEqual(affected(bx(-2.58,-1.88,193.27,193.97,-15.829,-9.89)).sort(),
- ['shell.Returns557.chalk','shell.Returns557.deck','shell.Returns557.iron'])
+ ['shell.Casing571.iron','shell.Returns557.chalk','shell.Returns557.deck','shell.Returns557.iron'])
 for(const k of ['l','n']){
  const h=at(-2.97,s,k)
  assert(ray(-2.97,s,h+.04,0,0,-1,.09).some(o=>nam(o)==='shell.deck'))
@@ -108,8 +108,10 @@ for(const k of ['l','n']){
 // cannot continue beside the flange, while a thin lip fits behind it.
 assert(affected(bx(-2.7704,-1.6896,193.0796,193.27,-16.294,-15.831)).includes('stern.HoldFrame204.iron'))
 for(const [a,b,lo,hi] of [[193.0796,193.27,-18.449,-16.296],[193.26,193.27,-16.294,-15.831],[193.27,193.918,-18.449,-16.296]]){
- const box=bx(-2.7704,-1.6896,a,b,lo,hi)
- assert.deepEqual(affected(box),[])
+ // Test one millimetre inside the lining and steel faces so
+   // float rounding on coincident edges cannot affect the result.
+   const box=bx(-2.7694,-1.6906,a+.001,b-.001,lo,hi)
+ assert.deepEqual(affected(box),a===193.27?['shell.Casing571.iron']:[])
 }
 
 // A symmetric 510 mm tread clips the E finish. Shift 52 mm inboard

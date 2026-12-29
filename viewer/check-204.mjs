@@ -101,12 +101,17 @@ for(const [no,k,a,b,inner,H,u,v,offset,r,lane] of q.cargo37){
      eq(ray(bars,h*(B+.06),S+.024,z+t+.0002,-h,0,0),.06,[no,S,h,'outer flange'],.002)
      steel++
    }
+   // No. 5 port turns inboard before the closed 571 casing.
+   const detour=no===5&&h<0
+   if(detour)assert(!clear(h*lane,-b+.54,k))
+   const path=detour?[[h*lane,a+.54],[h*lane,192.25],[-1.32,192.25],[-1.32,b-.54]]:
+     [[h*lane,a+.54],[h*lane,b-.54]]
    for(const multiplier of [1,3,6]){
      const p={x:h*lane,y:-(a+.54),level:k}
-     for(const t of [b-.54,a+.54]){
-       const delta=-t-p.y,time=Math.abs(delta)/travelSpeed(multiplier),n=Math.ceil(time*30)
-       for(let j=0;j<n;j++)walk(p,1,0,delta>0?0:Math.PI,time/n,multiplier)
-       assert(p.level===k&&Math.hypot(p.x-h*lane,p.y+t)<.001,[no,t,p.x,p.y])
+     for(const [x,t] of [...path.slice(1),...path.slice(0,-1).reverse()]){
+       const dx=x-p.x,dy=-t-p.y,time=Math.hypot(dx,dy)/travelSpeed(multiplier),n=Math.ceil(time*30)
+       for(let j=0;j<n;j++)walk(p,1,0,Math.atan2(dx,dy),time/n,multiplier)
+       assert(p.level===k&&Math.hypot(p.x-x,p.y+t)<.001,[no,t,p.x,p.y])
      }
      walks++
    }

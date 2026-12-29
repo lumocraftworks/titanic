@@ -187,8 +187,14 @@ def passage(q,routes,area,solid,box,face):
             else:wall(first,last,x-.041,x+.041)
             for h,H,w,mat in [(0,.114,.076,'iron'),(.945,.055,.109,'deck')]:
                 block(mat,x-w,x if alley_only else x+w,first,last,h,H)
-        for i in range(int((v-u)/3.65)):
-            s=u+(i+.5)*3.65
+        # Keep the original standards aft of the recess, including the
+        # uninterrupted transfer test opposite the turbine cutaway at 153.
+        origin=u
+        if abs(x+fan_edge)<.001 and abs(u-fan_end-.037)<.001:
+            origin=cfg['turns'][1]+cfg['width']
+        for i in range(int((v-origin)/3.65)):
+            s=origin+(i+.5)*3.65
+            if s<u:continue
             for m,z,width,length,h in [('chalk',0,.174,.075,2.624),('iron',.912,.249,.081,.039)]:
                 size=width/2 if alley_only else width
                 box('shell',m,x-(width-size)/2,s,height(q,s)+z,size,length,h)
@@ -234,6 +240,9 @@ def passage(q,routes,area,solid,box,face):
             for _,hand,_,_,_,r,s,_ in BAYS:
                 if abs(inside-hand*r)<.001 and a<s<b:
                     gaps[inside].append((s-WIDTH/2,s+WIDTH/2))
+            from fan569 import A as fan_start,B as fan_end,EDGE as fan_edge
+            if abs(inside+fan_edge)<.001 and a<fan_start<fan_end<b:
+                gaps[inside].append((fan_start-.037,fan_end+.037))
             if abs(inside-ALLEY)<.001:
                 gaps[inside].extend((s-GAP/2,s+GAP/2) for _,_,_,s in ROOMS if a<s<b)
             from lower36 import e_openings

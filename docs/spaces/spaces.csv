@@ -336,7 +336,7 @@ E011,E,Working passage 15.7,R,15.7,122.5,-7.0754,-4.4846,-8.6868,plan envelope,X
 E012,E,Working passage 122.5,R,122.5,125.0908,-9.8354,-4.4846,-8.6868,plan envelope,X840 X1188 X1192 X1195 X1212 X1229 X1532
 E013,E,Working passage 125.09,R,125.0908,146.8,-9.8354,-7.2446,-8.6868,plan envelope,X167 X841 X842 X843 X1106 X1151 X1192 X1193 X1501
 E014,E,Working passage 146.8,R,146.8,149.3908,-9.8354,-4.4846,-8.6868,plan envelope,X844 X1189 X1193 X1196 X1213 X1230
-E015,E,Working passage 149.39,R,149.3908,161.95,-7.0754,-4.4846,-8.6868,plan envelope,X171 X197 X323 X845 X846 X847 X1114 X1196 X1197
+E015,E,Working passage 149.39,R,149.3908,161.95,-7.0754,-4.4846,-8.6868,Plate IV · working passage with fitted fan store recess,X171 X197 X323 X845 X846 X847 X1114 X1196 X1197 X1864
 E016,E,Starboard passenger alley 15.7,R,15.7,55.9,6.18,7.52,-8.6868,Inquiry · comparative E passage · offsets inferred,X848 X849 X1094 X1137 X1744 X1752 X1757 X1769 X1778 X1779 X1780 X1781 X1782
 E017,E,Starboard passenger alley 55.9,R,55.9,122.5,6.18,7.52,-8.6868,plan envelope,X165 X850 X851 X852 X859 X1091 X1112 X1113 X1160 X1176 X1198 X1216
 E018,E,Starboard passenger alley 122.5,R,122.5,123.84,6.18,8.98,-8.6868,plan envelope,X853 X1209 X1214 X1216 X1217
@@ -388,7 +388,7 @@ E063,E,Reciprocating engine access,R,125.0908,141,-7.2446,7.64,-8.6868,plan enve
 E064,E,Turbine access and sanitary rooms,R,141,146.8,-7.2446,7.64,-8.6868,plan envelope,X1071 X1125 X1151 X1152 X1189 X1210 X1501 X1502 X1862 X1863
 E065,E,Turbine access and sanitary rooms,R,146.8,148.14,-4.4846,6.18,-8.6868,plan envelope,X1071 X1125 X1126 X1213 X1215 X1862
 E066,E,Turbine access and sanitary rooms,R,148.14,149.3908,-4.4846,6.18,-8.6868,plan envelope,X1072 X1126 X1127 X1230 X1232
-E067,E,Turbine access and sanitary rooms,R,149.3908,161.95,-4.4846,6.18,-8.6868,plan envelope,X072 X073 X075 X142 X143 X1072 X1114 X1115 X1127 X1128
+E067,E,Turbine access and sanitary rooms,R,149.3908,161.95,-2.8,6.18,-8.6868,Plate IV · fan store fitted · remaining sanitary limits unresolved,X072 X073 X075 X142 X143 X1072 X1114 X1115 X1127 X1128 X1864
 E068,E,"After cross passage, lift and class division",R,161.95,165.1,-14,14,-8.6868,plan envelope,X115 X119 X952 X986 X1128 X1187 X1197 X1199 X1204 X1220 X1221
 E069,E,Third-class after cabins · port,C,165.1,198.96,-14,-6.7,-8.6868,Plate IV · N and O passage fitted · adjoining divisions and aft return inferred,X124 X863 X953
 E070,E,Working passage aft,R,165.1,189.21,-4.5,-2.9,-8.6868,Plate IV · N and O passage fitted · adjoining divisions and aft return inferred,X116 X176 X179 X315 X317 X318 X863 X866 X1073 X1199 X1204 X1205 X1533

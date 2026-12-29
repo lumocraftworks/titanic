@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1210 815" role="img" aria-labelledby="title desc">
+<title id="title">No. 6 cargo space and bulkhead O</title>
+<desc id="desc">A comparison of stair positions on G and the closed hatch. An enlarged transverse section shows the shaft tunnel door raised into a blind pocket clear of the Orlop floor. No connection is made into the hold.</desc>
+<style>
+text{font:16px system-ui,sans-serif;fill:#19384a;text-anchor:middle}.head{font-size:21px;font-weight:650}.title{font-size:30px;font-weight:700}
+.left{text-anchor:start}.small{font-size:14px}.rust{fill:#984422;font-weight:600}.green{fill:#076653;font-weight:600}
+path{fill:none;stroke:#19384a;stroke-width:2}.guide{stroke:#839699;stroke-dasharray:5 5}.gap{stroke:#984422;stroke-dasharray:8 5;stroke-width:3}.edge{stroke:#076653;stroke-width:5}.wall{stroke-width:4}.gate{stroke:#984422;stroke-width:4}
+</style>
+<rect width="1210" height="815" fill="#faf9f3"/>
+<text class="title left" x="38" y="52">No. 6 · The hold above the tunnel</text>
+<text class="left" x="38" y="86">Study 570 · No through door on the Orlop. X178 slides vertically in the shaft tunnel below.</text>
+<path class="guide" d="M719 112V764"/>
+<text class="head left" x="38" y="134">Projection from G onto the Orlop</text>
+<text class="left" x="38" y="165">Bow right · Port above · 33 units per metre along the ship</text>
+<path class="wall" d="M80 208V480M653.3 208V480"/>
+<text x="80" y="201">P</text><text x="653" y="201">O</text>
+<path class="guide" d="M46 344H686"/>
+<rect x="80" y="256" width="44.46" height="176" fill="#f3dfca"/>
+<path class="wall" d="M124.46 256V432"/>
+<rect x="492.4" y="253.5" width="100.6" height="181" fill="#d8e7e9" stroke="#19384a" stroke-width="2"/>
+<path class="edge" d="M503 244H583M503 444H583"/>
+<text class="green" x="543" y="232">21 pairs</text><text class="green" x="543" y="469">21 pairs</text>
+<text x="543" y="318">No. 6</text><text x="543" y="368">Closed</text><text x="543" y="390">boards</text>
+<rect x="235.3" y="303" width="98.01" height="82" fill="#d8e7e9" stroke="#19384a" stroke-width="2"/>
+<path d="M248 303V385M261 303V385M274 303V385M287 303V385M300 303V385M313 303V385M326 303V385"/>
+<path class="gap" d="M247 294H377.6V394H247Z"/>
+<text class="rust" x="315" y="274">Plate V</text><text x="282" y="417">Fitted stair</text>
+<path d="M102 407V506H148"/>
+<text class="left" x="156" y="512">1.35 m behind the lining · escape unresolved</text>
+<path class="gate" d="M653.3 405V435"/>
+<path d="M653.3 420H678V568H575"/>
+<text class="left" x="38" y="573">X178 · centre 2.30 m starboard in the machinery space below</text>
+<text class="left" x="38" y="635">At all 42 paired endpoints the closed hatch still intervenes.</text>
+<text class="left" x="38" y="667">The passenger stair is farther aft. The cargo ceiling remains</text>
+<text class="left" x="38" y="693">continuous beneath both readings of its footprint.</text>
+<text class="head left" x="752" y="134">Gate at O · Fitted recess</text>
+<text class="left" x="752" y="165">Transverse view · 100 units per metre</text>
+<path class="gate" d="M842 387V244H946V387"/>
+<path class="edge" d="M756 387H842M946 387H1160"/>
+<rect x="853.34" y="256" width="81.32" height="204" fill="#d8e7e9" stroke="#19384a" stroke-width="2"/>
+<rect x="853.34" y="473" width="81.32" height="204" fill="none" stroke="#19384a" stroke-dasharray="5 4" stroke-width="2"/>
+<path class="wall" d="M750 677H1160M848 677V249M940 677V249"/>
+<path d="M894 318V259M887 267L894 259L901 267M943 244H982M944 256H982"/>
+<text class="rust left" x="990" y="255">120 mm clear</text>
+<text class="left" x="961" y="329">Raised plate</text>
+<text class="green left" x="961" y="378">Orlop · −18.45</text>
+<text class="left" x="961" y="494">Travel · 2.17 m</text>
+<text class="left" x="961" y="577">Closed position</text>
+<text class="left" x="961" y="705">Tunnel · −21.35</text>
+<text class="left" x="38" y="771">The inspection gate is taller than the reported original. The pocket fits the model and gives no access into the hold.</text>
+</svg>

@@ -36,14 +36,14 @@ for(let c=0;c<2;c++)for(let row=0;row<8;row++){
 }
 assert(Math.abs(depth(0,.12)-.081)<.001)
 for(let i=-18;i<=18;i++){
- assert(clear(i/10,-b+.54,k))
- assert.equal(clear(i/10,-b+.35,k),i<=-18)
+ assert.equal(clear(i/10,-b+.54,k),i>=-14)
+ assert.equal(clear(i/10,-b+.35,k),false)
  assert(!clear(i/10,-b,k))
  // Only the insulated return of the low refrigerator door crosses this face.
  const inGate=Math.abs(i/10+1.2192)<.4572-.21
  assert.equal(clear(i/10,-a,k),inGate)
 }
-const index=graph.findIndex(([x,s,t])=>t===k&&s===1935&&x===-18)
+const index=graph.findIndex(([x,s,t])=>t===k&&s===1935&&x===-13)
 assert(index>=0)
 const component=new Set([index])
 const exits=new Set()

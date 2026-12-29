@@ -57,7 +57,10 @@ def build(q,nav,batches):
         # Split each overhead at the ladder openings.
         holes=[(GATES[0][1]-9*FT-1.12),*[u+1.06 for _,u in GATES[:5]]] if H==5.63 else []
         cuts=sorted({a,b}|{s+v for s in holes for v in [-.62,.62] if a<s+v<b})
-        for u,v in zip(cuts,cuts[1:]):
+        if a<O<b:
+            from flat570 import pocket
+            pocket(panel,O,a,b,half,H)
+        for u,v in (() if a<O<b else zip(cuts,cuts[1:])):
             spans=[(-half,half)]
             if any(abs((u+v)/2-s)<.62 for s in holes):
                 spans=[(-half,-7.55),(-6.53,6.53),(7.55,half)]
@@ -74,7 +77,9 @@ def build(q,nav,batches):
             # Keep the rising plate inside the partition between cargo flats.
             for l,r in [(-span,x-w/2),(x+w/2,span)]:
                 panel(s-.065,s+.065,l,r,0,2.72)
-            panel(s-.076,s-.064,x-w/2,x+w/2,2.09,.63)
+            # At O keep the straps fully clear of the header on the rise.
+            gap=.070 if i==9 else .064
+            panel(s-gap-.012,s-gap,x-w/2,x+w/2,2.09,.63)
         else:cross(s,x,w,13.5 if i<6 else 10.5,5.63 if i<6 else 10.52 if i==6 else 5.7)
         d=part('PlantGate',x,s)
         record(d,w-.025,2.04,'Bulkhead '+letter,'public')

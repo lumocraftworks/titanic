@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1180" role="img" aria-labelledby="title desc">
+<title id="title">569 · The fan store and its door to the alley</title>
+<desc id="desc">The printed door positions at stations 149.76 and 150.01 m both lie within the fan store. The current model has an estimated recess between the port working alley and the fan store. A solid partition separates the electrical store. Its exit onto the alley remains conjectural.</desc>
+<defs>
+ <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10L10 0" stroke="#abc6c5" stroke-width="2"/></pattern>
+ <marker id="arrow" orient="auto-start-reverse" refX="6" refY="3" markerWidth="7" markerHeight="7"><path d="M0 0L6 3L0 6Z" fill="#16675f"/></marker>
+ <style>
+ text{font-family:system-ui,sans-serif;fill:#193845;font-size:18px}
+ .h{font-size:23px;font-weight:700}.b{font-weight:700}.sm{font-size:16px}.fit{fill:#14655f}.risk{fill:#9f4327}
+ .wall{fill:none;stroke:#193845;stroke-width:4}.edge{fill:none;stroke:#799592;stroke-width:1.6}
+ .swing{fill:none;stroke:#16675f;stroke-width:3}.trial{stroke:#a04328;stroke-width:3;fill:none;stroke-dasharray:8 5}
+ </style>
+</defs>
+<rect width="1260" height="1180" fill="#faf8ef"/>
+<text x="54" y="54" style="font-size:32px;font-weight:700">569   /   The fan store and its door to the alley</text>
+<text x="54" y="90">The swing on the working alley belongs to the fan store. It does not establish an exit from the electrical store.</text>
+<path d="M54 114H1206" class="edge"/>
+<text x="54" y="152" class="h">1   /   Fan store wall and door readings</text>
+<text x="1206" y="152" text-anchor="end" class="sm">Stations in metres aft of the forecastle break   ·   Bow →</text>
+<!-- x = 245 + (151.5 − station) × 352 -->
+<g text-anchor="middle" class="sm">
+ <text x="245" y="193">151.5</text><text x="421" y="193">151.0</text><text x="597" y="193">150.5</text>
+ <text x="773" y="193">150.0</text><text x="949" y="193">149.5</text><text x="1125" y="193">149.0</text>
+</g>
+<path d="M245 203V283M245 317V392M421 203V392M597 203V392M773 203V392M949 203V392M1125 203V214M1125 253V283M1125 317V392" class="edge" opacity=".5"/>
+<g fill="#d6e2e3" stroke="#193845" stroke-width="2">
+ <rect x="414" y="218" width="651" height="32"/>
+ <rect x="315" y="285" width="683" height="32"/>
+ <rect x="998" y="285" width="46" height="32" fill="url(#hatch)" stroke-dasharray="4 4"/>
+ <rect x="333" y="352" width="641" height="32" fill="#cce6df" stroke="#14655f"/>
+</g>
+<text x="54" y="241" class="b">1911 Plate IV</text>
+<text x="54" y="308" class="b">Comparative E</text>
+<text x="54" y="375" class="b fit">Model</text>
+<g text-anchor="end">
+ <text x="400" y="241">151.02</text><text x="301" y="308">151.30</text><text x="319" y="375">151.25</text>
+</g>
+<text x="1079" y="241">149.17</text><text x="1058" y="308">149.23–149.36</text><text x="988" y="375">149.43</text>
+<path d="M857 212V256M769 279V323" class="wall"/><path d="M752 346V390" class="swing"/>
+<text x="845" y="240" text-anchor="end" class="b">Door 149.76</text>
+<text x="757" y="307" text-anchor="end" class="b">Door 150.01</text>
+<text x="740" y="374" text-anchor="end" class="b fit">Door 150.06</text>
+<text x="54" y="423" class="sm">Bars span the partition axes. The hatched end represents a one-pixel ambiguity in the comparative plan. The drawings may share a source.</text>
+<path d="M54 448H1206" class="edge"/>
+<text x="54" y="488" class="h">2   /   E Deck in the model</text>
+<text x="778" y="488" class="sm" text-anchor="end">Port ↑   ·   Bow →</text>
+<!-- x = 64 + (151.8 − station) × 144, y = 585 + (4.4846 + x_ship) × 144 -->
+<path d="M64 513H778V585H64Z" fill="#dceae4"/>
+<text x="416" y="556" class="b" text-anchor="middle">Working alley</text>
+<path d="M143 585H405V828H143Z" fill="#e5f0ea"/>
+<rect x="143" y="585" width="262" height="243" fill="url(#hatch)" opacity=".5"/>
+<rect x="143" y="828" width="262" height="214" fill="#d5ebe4"/>
+<rect x="405" y="585" width="373" height="457" fill="#ede9d9"/>
+<path d="M64 585H143V1042H405V585H550M678 585H778V860M778 988V1042M143 828H260M370 828H405" class="wall"/>
+<path d="M260 828A110 110 0 0 1 370 718M370 718V828" class="swing"/>
+<path d="M550 585A128 128 0 0 0 678 713M678 713V585" class="trial"/>
+<path d="M778 860A128 128 0 0 0 650 988M650 988H778" class="wall"/>
+<path d="M143 1062H405M143 1052V1073M405 1052V1073" class="edge"/>
+<text x="274" y="1093" text-anchor="middle" class="sm">1.82 m between wall axes</text>
+<path d="M118 585V828M109 585H127M109 828H127M118 828V1042M109 1042H127" class="edge"/>
+<text transform="translate(98 706) rotate(-90)" text-anchor="middle">1.68 m</text>
+<text transform="translate(98 935) rotate(-90)" text-anchor="middle">1.49 m</text>
+<g text-anchor="middle">
+ <text x="274" y="642" class="b fit">Fitted recess</text>
+ <text x="274" y="668" class="sm">Existing passage lining</text>
+ <text x="274" y="691" class="sm">retained on either side</text>
+ <text x="216" y="781" class="b fit">X1864</text>
+ <text x="274" y="927" class="h">Fan store</text>
+ <text x="274" y="958">R36-371</text>
+ <text x="274" y="989" class="sm">Contents unknown</text>
+ <text x="475" y="646" class="b risk">X1213</text>
+ <text x="475" y="673" class="sm risk">Unconfirmed</text>
+ <text x="591" y="778" class="h">Electrical store</text>
+ <text x="591" y="809">R36-304</text>
+ <text x="509" y="931" class="b risk">No through door</text>
+ <text x="509" y="959" class="sm">Partition retained</text>
+ <text x="725" y="930" class="b">X1862</text>
+ <text x="725" y="956" class="sm">To casing</text>
+</g>
+<path d="M393 923L417 947M393 947L417 923" stroke="#a04328" stroke-width="5"/>
+<path d="M815 507V1098" class="edge"/>
+<text x="851" y="548" class="h fit">X1864   /   Fan store</text>
+<text x="851" y="586">The plan shows a single door</text>
+<text x="851" y="613">opening toward the alley. Its</text>
+<text x="851" y="640">765 mm leaf and hinge are fitted.</text>
+<text x="851" y="691">The recess bridges a difference</text>
+<text x="851" y="718">between the model passage and</text>
+<text x="851" y="745">the position read from Plate IV.</text>
+<text x="851" y="807" class="h risk">X1213   /   Alley exit</text>
+<text x="851" y="845">This older model door remains</text>
+<text x="851" y="872">conjectural. Neither drawing</text>
+<text x="851" y="899">clearly shows it here.</text>
+<text x="851" y="961" class="h">X1862   /   Casing door</text>
+<text x="851" y="999">A separate swing leads into the</text>
+<text x="851" y="1026">electrical store from the casing.</text>
+<text x="851" y="1053">See study 565 for the ladder.</text>
+<path d="M54 1118H1206" class="edge"/>
+<path d="M64 1158V1148H208V1158M136 1148V1158" class="wall"/>
+<text x="226" y="1158" class="sm">1 m in plan view</text>
+<text x="1206" y="1158" text-anchor="end" class="sm">Selected outlines   ·   Shipbuilder Plate IV and the comparative E Deck sheet</text>
+</svg>

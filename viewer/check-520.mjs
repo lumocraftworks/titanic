@@ -107,7 +107,7 @@ function integrated(){
  assert.deepEqual(starboard.at(-1),nav.pass520[0])
  let trips=0
  for(const start of [port,starboard]){
-   const path=[...start,...nav.pass520.slice(1),[-1.8,193.46,k]]
+   const path=[...start,...nav.pass520.slice(1),[-1.8,192.25,k],[-1.32,192.25,k],[-1.32,193.46,k]]
    for(const speed of [1,3,6])for(const hz of [20,30,60])for(const line of [path,[...path].reverse()]){
      for(const g of [d,...other])sys.set(g,false)
      sys.advance(1)

@@ -97,14 +97,16 @@ def build(ctx):
                 for S in [u,v]:t.box('iron',x,-S,H-.18,2*r,.09,.18,True)
                 if no!=6:
                     for j in range(1,7):t.box('iron',x,-u-(v-u)*j/7,H-.064,2*r,.029,.025,True)
-            nav['lowerPaths'].append([[hand*lane,S,k] for S in [a+.54,(a+b)/2,b-.54]])
+            stop=192.25 if no==5 and hand<0 else b-.54
+            nav['lowerPaths'].append([[hand*lane,S,k] for S in [a+.54,(a+b)/2,stop]])
         if not inner:nav['lowerPaths'].append([[-lane,a+.54,k],[lane,a+.54,k]])
         if no==4:
             provision516.build(ctx,H,lane,(a+b)/2)
             cross519.build(ctx,H,lane,(a+b)/2)
         if no==5:
-            # Study 165. Preserve the inspection loop. No crossing at O.
-            nav['lowerPaths'].append([[-lane,b-.54,k],[lane,b-.54,k]])
+            # Preserve the inspection loop around the closed casing.
+            from casing571 import fit
+            fit(ctx,z,H,b,k,lane)
             nav['obstacles'].append([k,b-.238,b,cold208.LEFT-.02,cold208.RIGHT+.02])
             cold_bank(batches,b,z,H)
             cold208.fit(t,nav,k,stations,sections,H,u,v,r)

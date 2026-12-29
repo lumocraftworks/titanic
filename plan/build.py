@@ -1897,6 +1897,20 @@ foot,head,s=nav['escape565']
 links.append(dict(id='X1863',kind='ladder',name='Turbine inspection landing',spaces=['Hold018','E064'],
                   points=[['Hold',s,foot,'ER'],['E',s,head,'E']],width=.68,
                   grade='Scott 5721 · ascent to working alley · ladder and landing fitted · exit unresolved'))
+# 569. Standalone fan store at the edge of E067. A short recess keeps
+# the older working passage and its markers in place.
+assert len(links)==1863
+gate569,=[d for d in nav['leaves'] if d.get('gate569')=='X1864']
+_,a569,b569,l569,r569,label569=nav['lowerRooms'][370]
+a,b,l,r=byid['E015']['box']
+fit282(15,(a,b,l,r),(a569,b569,r,l569),deck='E')
+byid['E015']['grade']='Plate IV · working passage with fitted fan store recess'
+a,b,l,r=byid['E067']['box']
+fit282(67,(a,b,l569,r),(a,a569,l,l569),(b569,b,l,l569),deck='E')
+byid['E067']['grade']='Plate IV · fan store fitted · remaining sanitary limits unresolved'
+links.append(dict(id='X1864',name=label569,kind='door',width=gate569['w'],spaces=['E015','E067'],
+                  points=[['E',round(gate569['s'],4),l569,'E']],
+                  grade='Plate IV · fan store to working alley · recess, size and hand fitted'))
 # 545. Preserve the cabin contour and step into the lane beside No. 5.
 # E071 is the portion of the stair threshold between the alley and lobby.
 cabin543=byid['E069']
